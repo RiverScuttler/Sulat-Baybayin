@@ -1254,14 +1254,14 @@
         .lang-toggle-btn {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 3px;
           background: rgba(245, 200, 66, 0.16);
           border: 1.5px solid rgba(245, 200, 66, 0.5);
           color: #F5C842;
-          padding: 6px 12px;
+          padding: 5px 6px;
           border-radius: 20px;
           font-family: 'Poppins', sans-serif;
-          font-size: 11px;
+          font-size: 10px;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
