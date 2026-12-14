@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sulat Baybayin – Admin Dashboard</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <link rel="stylesheet" href="../shared/offline.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --navy:#1A1F4E; --navy-light:#252b6b; --gold:#C9972B; --gold-light:#F5C842;
+      --cream:#FDF6E3; --white:#fff; --slate:#64748B; --muted:#94A3B8;
+      --green:#15803D; --green-bg:#DCFCE7; --red:#B91C1C; --red-bg:#FEE2E2;
+      --line:#E2E8F0; --amber:#92400E; --amber-bg:#FEF3C7;
+    }
+    body { background:#F1F5F9; color:#1E293B; font-family:BayFont,Inter,sans-serif; }
+    .admin-shell { width:min(100%, 980px); min-height:100vh; margin:auto; background:#F8FAFC; }
+    .admin-header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px clamp(16px,4vw,36px); color:#fff; background:var(--navy); }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:var(--navy); background:linear-gradient(135deg,var(--gold),var(--gold-light)); font-size:22px; font-weight:900; }
+    .brand-title { font-weight:800; font-size:16px; }
+    .brand-subtitle { margin-top:3px; color:var(--gold-light); font-size:11px; }
+    .header-actions { display:flex; align-items:center; gap:8px; }
+    .language-button,.logout-button { border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:9px 12px; color:#fff; background:rgba(255,255,255,.08); font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
+    .logout-button { color:var(--navy); border:0; background:var(--gold-light); }
+    main { padding:24px clamp(16px,4vw,36px) 40px; }
+    .welcome { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    h1 { margin:0; color:var(--navy); font-size:22px; }
+    .welcome p { margin:5px 0 0; color:var(--slate); font-size:12px; }
+    .demo-notice { margin:0 0 16px; padding:11px 13px; border:1px solid #FCD34D; border-radius:12px; color:#78350F; background:#FFFBEB; font-size:11px; line-height:1.55; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
+    .stat-card { padding:14px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 3px 12px rgba(15,23,42,.04); }
+    .stat-label { color:var(--slate); font-size:11px; }
+    .stat-value { margin-top:5px; color:var(--navy); font-size:24px; font-weight:800; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; }
+    .toolbar h2 { margin:0; color:var(--navy); font-size:16px; }
+    .button-primary { border:0; border-radius:10px; padding:10px 13px; color:var(--navy); background:linear-gradient(135deg,var(--gold),var(--gold-light)); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    .button-secondary { border:1px solid var(--line); border-radius:9px; padding:8px 10px; color:var(--navy); background:#fff; font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
+    .filters { display:grid; grid-template-columns:minmax(0,1fr) 150px 140px; gap:8px; margin-bottom:12px; }
+    .filters input,.filters select,.form-field input,.form-field select { width:100%; min-width:0; padding:10px 11px; border:1px solid var(--line); border-radius:10px; color:#1E293B; background:#fff; font:inherit; font-size:12px; }
+    .account-list { display:grid; gap:9px; }
+    .account-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:13px; border:1px solid var(--line); border-radius:13px; background:#fff; }
+    .account-main { display:flex; align-items:center; gap:11px; min-width:0; }
+    .account-avatar { display:grid; place-items:center; width:38px; height:38px; flex:none; border-radius:50%; color:#fff; background:var(--navy); font-size:12px; font-weight:800; }
+    .account-copy { min-width:0; }
+    .account-name { overflow:hidden; color:var(--navy); font-size:13px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+    .account-detail { margin-top:3px; overflow-wrap:anywhere; color:var(--slate); font-size:10px; line-height:1.4; }
+    .account-badges { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+    .badge { display:inline-block; padding:3px 7px; border-radius:20px; color:#334155; background:#F1F5F9; font-size:9px; font-weight:700; }
+    .badge.active { color:var(--green); background:var(--green-bg); }
+    .badge.suspended { color:var(--red); background:var(--red-bg); }
+    .account-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+    .empty-state { padding:25px 14px; border:1px dashed #CBD5E1; border-radius:12px; color:var(--slate); background:#fff; text-align:center; font-size:12px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(15,18,48,.65); }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(100%,480px); max-height:90vh; overflow:auto; padding:20px; border-radius:17px; background:#fff; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+    .modal h2 { margin:0 0 5px; color:var(--navy); font-size:18px; }
+    .modal-intro { margin:0 0 15px; color:var(--slate); font-size:11px; line-height:1.5; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .form-field { display:grid; gap:5px; color:#475569; font-size:10px; font-weight:700; }
+    .form-field.full { grid-column:1 / -1; }
+    .form-field input,.form-field select { font-size:12px; }
+    .password-control { display:flex; gap:6px; }
+    .password-control input { flex:1; min-width:0; }
+    .password-toggle { flex:none; border:1px solid var(--line); border-radius:9px; padding:0 10px; color:var(--navy); background:#fff; font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+    .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:17px; }
+    .form-error { display:none; margin-top:10px; color:var(--red); font-size:11px; }
+    .form-error.visible { display:block; }
+    .toast { position:fixed; z-index:1100; left:50%; bottom:22px; transform:translateX(-50%); max-width:calc(100% - 32px); padding:11px 15px; border-radius:10px; color:white; background:var(--navy); box-shadow:0 5px 18px #0003; font-size:12px; }
+    @media(max-width:520px) {
+      .admin-header { align-items:flex-start; padding-top:16px; padding-bottom:16px; }
+      .header-actions { flex-direction:column; align-items:stretch; }
+      .language-button,.logout-button { padding:8px; font-size:10px; }
+      main { padding-top:18px; }
+      .stats { gap:7px; }
+      .stat-card { padding:11px 9px; }
+      .stat-value { font-size:20px; }
+      .filters { grid-template-columns:1fr 1fr; }
+      .filters input { grid-column:1 / -1; }
+      .account-card { align-items:flex-start; grid-template-columns:minmax(0,1fr); }
+      .account-actions { justify-content:flex-start; padding-left:49px; }
+    }
+    @media(max-width:360px) {
+      .brand-mark { width:36px; height:36px; }
+      .brand-title { font-size:14px; }
+      .stats { grid-template-columns:1fr; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-field.full { grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div class="brand">
+        <div class="brand-mark">ᜐ</div>
+        <div>
+          <div class="brand-title">Sulat Baybayin</div>
+          <div class="brand-subtitle" data-label-fil="Pangangasiwa ng mga Account" data-label-en="Account Administration">Pangangasiwa ng mga Account</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="language-button" id="languageButton">English</button>
+        <button type="button" class="logout-button" id="logoutButton">Lumabas</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <h1 data-label-fil="Admin Dashboard" data-label-en="Admin Dashboard">Admin Dashboard</h1>
+          <p><span data-label-fil="Maligayang pagdating," data-label-en="Welcome,">Maligayang pagdating,</span> <strong id="admin-name">Administrator</strong></p>
+        </div>
+      </section>
+      <p class="demo-notice" data-label-fil="Demo mode: Ang mga account at password ay iniimbak lamang sa browser na ito. Hindi ito ligtas para sa totoong sensitibong account. Gumamit ng server-side authentication bago mag-deploy." data-label-en="Demo mode: Accounts and passwords are stored only in this browser. This is not secure for real accounts. Add server-side authentication before deployment.">
+        Demo mode: Ang mga account at password ay iniimbak lamang sa browser na ito. Hindi ito ligtas para sa totoong sensitibong account. Gumamit ng server-side authentication bago mag-deploy.
+      </p>
+
+      <section class="stats" aria-label="Account summary">
+        <article class="stat-card"><div class="stat-label" data-label-fil="Kabuuang Account" data-label-en="Total Accounts">Kabuuang Account</div><div class="stat-value" id="total-count">0</div></article>
+        <article class="stat-card"><div class="stat-label" data-label-fil="Mga Mag-aaral" data-label-en="Students">Mga Mag-aaral</div><div class="stat-value" id="student-count">0</div></article>
+        <article class="stat-card"><div class="stat-label" data-label-fil="Mga Guro" data-label-en="Teachers">Mga Guro</div><div class="stat-value" id="teacher-count">0</div></article>
+      </section>
+
+      <section aria-labelledby="accounts-title">
+        <div class="toolbar">
+          <h2 id="accounts-title" data-label-fil="Mga Account" data-label-en="Accounts">Mga Account</h2>
+          <div style="display:flex;gap:7px">
+            <button type="button" class="button-secondary" id="exportButton">I-export CSV</button>
+            <button type="button" class="button-primary" id="createButton">+ Gumawa ng Account</button>
+          </div>
+        </div>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="Maghanap ng pangalan o username" aria-label="Search accounts">
+          <select id="roleFilter" aria-label="Filter by role">
+            <option value="all">Lahat ng Papel</option><option value="student">Mag-aaral</option><option value="teacher">Guro</option>
+          </select>
+          <select id="statusFilter" aria-label="Filter by account status">
+            <option value="all">Lahat ng Status</option><option value="active">Aktibo</option><option value="suspended">Suspendido</option>
+          </select>
+        </div>
+        <div class="account-list" id="accountList" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="accountForm">
+      <h2 id="modalTitle">Gumawa ng Account</h2>
+      <p class="modal-intro" id="modalIntro">Ilagay ang detalye ng bagong account.</p>
+      <div class="form-grid">
+        <label class="form-field full"><span data-label-fil="Buong Pangalan" data-label-en="Full Name">Buong Pangalan</span><input id="accountName" required maxlength="80" autocomplete="name"></label>
+        <label class="form-field"><span data-label-fil="Username" data-label-en="Username">Username</span><input id="accountUsername" required maxlength="40" autocomplete="username"></label>
+        <label class="form-field"><span data-label-fil="Papel" data-label-en="Role">Papel</span><select id="accountRole"><option value="student">Mag-aaral</option><option value="teacher">Guro</option></select></label>
+        <label class="form-field"><span data-label-fil="Baitang" data-label-en="Grade">Baitang</span><select id="accountGrade"><option value="">Pumili ng baitang</option><option value="Baitang 11">Baitang 11</option><option value="Baitang 12">Baitang 12</option></select></label>
+        <label class="form-field"><span data-label-fil="Seksyon" data-label-en="Section">Seksyon</span><input id="accountSection" maxlength="60" placeholder="ABM"></label>
+        <label class="form-field full"><span data-label-fil="Pansamantalang Password" data-label-en="Temporary Password">Pansamantalang Password</span><span class="password-control"><input id="accountPassword" type="password" minlength="6" autocomplete="new-password"><button type="button" class="password-toggle" id="passwordToggle" aria-controls="accountPassword" aria-pressed="false">Ipakita</button></span></label>
+      </div>
+      <div class="form-error" id="formError" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="button-secondary" id="cancelButton">Kanselahin</button>
+        <button type="submit" class="button-primary" id="saveButton">I-save</button>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'baybayin_managed_accounts';
+      const DEMO_ACCOUNTS = [
+        { id:'demo-student-1', name:'Maria Reyes', username:'maria.reyes', role:'student', grade:'Baitang 11', section:'ABM', status:'active', password:'student2026' },
+        { id:'demo-student-2', name:'Jose dela Cruz', username:'jose.delacruz', role:'student', grade:'Baitang 11', section:'STEM', status:'active', password:'student2026' },
+        { id:'demo-teacher-1', name:'Maria Santos', username:'maria.santos', role:'teacher', grade:'Senior High School', section:'Filipino', status:'active', password:'teacher2026' },
+      ];
+      const $ = id => document.getElementById(id);
+      let accounts = loadAccounts();
+      let editingId = null;
+      let language = localStorage.getItem('baybayin_lang') === 'en' ? 'en' : 'fil';
+      let toastTimer;
+
+      function loadAccounts() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          return Array.isArray(stored) ? stored : DEMO_ACCOUNTS.map(account => ({...account}));
+        } catch (error) {
+          console.error('Could not load managed accounts', error);
+          return DEMO_ACCOUNTS.map(account => ({...account}));
+        }
+      }
+
+      function saveAccounts() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+      }
+
+      function text(fil, en) { return language === 'en' ? en : fil; }
+      function initials(name) {
+        return name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase();
+      }
+
+      function render() {
+        const query = $('searchInput').value.trim().toLowerCase();
+        const role = $('roleFilter').value;
+        const status = $('statusFilter').value;
+        const filtered = accounts.filter(account =>
+          (role === 'all' || account.role === role) &&
+          (status === 'all' || account.status === status) &&
+          `${account.name} ${account.username} ${account.section || ''}`.toLowerCase().includes(query)
+        );
+        $('total-count').textContent = accounts.length;
+        $('student-count').textContent = accounts.filter(account => account.role === 'student').length;
+        $('teacher-count').textContent = accounts.filter(account => account.role === 'teacher').length;
+        $('accountList').innerHTML = filtered.length ? filtered.map(account => `
+          <article class="account-card">
+            <div class="account-main">
+              <div class="account-avatar">${initials(account.name)}</div>
+              <div class="account-copy">
+                <div class="account-name">${escapeHtml(account.name)}</div>
+                <div class="account-detail">@${escapeHtml(account.username)}${account.grade || account.section ? ` · ${escapeHtml([account.grade, account.section].filter(Boolean).join(' – '))}` : ''}</div>
+                <div class="account-badges">
+                  <span class="badge">${account.role === 'student' ? text('Mag-aaral','Student') : text('Guro','Teacher')}</span>
+                  <span class="badge ${account.status}">${account.status === 'active' ? text('Aktibo','Active') : text('Suspendido','Suspended')}</span>
+                </div>
+              </div>
+            </div>
+            <div class="account-actions">
+              <button type="button" class="button-secondary" data-action="edit" data-id="${escapeHtml(account.id)}">${text('I-edit','Edit')}</button>
+              <button type="button" class="button-secondary" data-action="toggle" data-id="${escapeHtml(account.id)}">${account.status === 'active' ? text('I-suspinde','Suspend') : text('I-activate','Activate')}</button>
+              <button type="button" class="button-secondary" data-action="delete" data-id="${escapeHtml(account.id)}">${text('Burahin','Delete')}</button>
+            </div>
+          </article>
+        `).join('') : `<div class="empty-state">${text('Walang account na tumutugma sa filter.','No accounts match these filters.')}</div>`;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+        })[char]);
+      }
+
+      function showToast(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+      }
+
+      function openForm(account = null) {
+        editingId = account?.id || null;
+        $('accountForm').reset();
+        $('formError').classList.remove('visible');
+        $('modalTitle').textContent = account ? text('I-edit ang Account','Edit Account') : text('Gumawa ng Account','Create Account');
+        $('modalIntro').textContent = account
+          ? text('I-update ang detalye. Maglagay lamang ng password kung papalitan ito.','Update account details. Enter a password only to change it.')
+          : text('Ilagay ang detalye at pansamantalang password ng bagong account.','Enter the new account details and a temporary password.');
+        $('accountName').value = account?.name || '';
+        $('accountUsername').value = account?.username || '';
+        $('accountRole').value = account?.role || 'student';
+        $('accountGrade').value = ['Baitang 11', 'Baitang 12'].includes(account?.grade) ? account.grade : '';
+        $('accountSection').value = account?.section || '';
+        $('accountPassword').required = !account;
+        $('accountPassword').value = '';
+        $('accountPassword').type = 'password';
+        $('passwordToggle').setAttribute('aria-pressed', 'false');
+        $('passwordToggle').textContent = text('Ipakita','Show');
+        $('accountModal').classList.add('open');
+        $('accountName').focus();
+      }
+
+      function closeForm() { $('accountModal').classList.remove('open'); }
+
+      $('createButton').addEventListener('click', () => openForm());
+      $('cancelButton').addEventListener('click', closeForm);
+      $('passwordToggle').addEventListener('click', () => {
+        const passwordInput = $('accountPassword');
+        const isVisible = passwordInput.type === 'text';
+        passwordInput.type = isVisible ? 'password' : 'text';
+        $('passwordToggle').textContent = isVisible ? text('Ipakita','Show') : text('Itago','Hide');
+        $('passwordToggle').setAttribute('aria-pressed', String(!isVisible));
+      });
+      $('accountModal').addEventListener('click', event => { if (event.target === $('accountModal')) closeForm(); });
+      $('searchInput').addEventListener('input', render);
+      $('roleFilter').addEventListener('change', render);
+      $('statusFilter').addEventListener('change', render);
+      $('accountList').addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const account = accounts.find(item => item.id === button.dataset.id);
+        if (!account) return;
+        if (button.dataset.action === 'edit') openForm(account);
+        if (button.dataset.action === 'toggle') {
+          account.status = account.status === 'active' ? 'suspended' : 'active';
+          saveAccounts(); render();
+          showToast(text('Na-update ang status ng account.','Account status updated.'));
+        }
+        if (button.dataset.action === 'delete' && confirm(text(`Burahin ang account ni ${account.name}?`, `Delete the account for ${account.name}?`))) {
+          accounts = accounts.filter(item => item.id !== account.id);
+          saveAccounts(); render();
+          showToast(text('Nabura ang account.','Account deleted.'));
+        }
+      });
+
+      $('accountForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = $('accountName').value.trim();
+        const username = $('accountUsername').value.trim().toLowerCase();
+        const password = $('accountPassword').value;
+        const duplicate = accounts.some(account => account.username.toLowerCase() === username && account.id !== editingId);
+        if (!name || !username) return;
+        if (duplicate) {
+          $('formError').textContent = text('May gumagamit na ng username na ito.','That username is already in use.');
+          $('formError').classList.add('visible');
+          return;
+        }
+        const previous = accounts.find(account => account.id === editingId);
+        const account = {
+          id: editingId || `account-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          name, username, role:$('accountRole').value,
+          grade:$('accountGrade').value || previous?.grade || '',
+          section:$('accountSection').value.trim(),
+          status:previous?.status || 'active',
+          password:password || previous?.password || '',
+        };
+        if (editingId) accounts = accounts.map(item => item.id === editingId ? account : item);
+        else accounts.unshift(account);
+        saveAccounts(); render(); closeForm();
+        showToast(editingId ? text('Na-update ang account.','Account updated.') : text('Nagawa ang account.','Account created.'));
+      });
+
+      $('exportButton').addEventListener('click', () => {
+        const header = ['Name','Username','Role','Grade','Section','Status'];
+        const rows = accounts.map(account => [account.name, account.username, account.role, account.grade || '', account.section || '', account.status]);
+        const csv = [header, ...rows].map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+        link.download = 'sulat-baybayin-accounts.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      function updateLanguage() {
+        document.documentElement.lang = language;
+        document.querySelectorAll('[data-label-fil]').forEach(element => {
+          element.textContent = element.dataset[language === 'en' ? 'labelEn' : 'labelFil'];
+        });
+        $('languageButton').textContent = text('English','Tagalog');
+        $('logoutButton').textContent = text('Lumabas','Log out');
+        $('createButton').textContent = text('+ Gumawa ng Account','+ Create Account');
+        $('exportButton').textContent = text('I-export CSV','Export CSV');
+        $('searchInput').placeholder = text('Maghanap ng pangalan o username','Search name or username');
+        $('roleFilter').options[0].text = text('Lahat ng Papel','All Roles');
+        $('roleFilter').options[1].text = text('Mag-aaral','Student');
+        $('roleFilter').options[2].text = text('Guro','Teacher');
+        $('statusFilter').options[0].text = text('Lahat ng Status','All Statuses');
+        $('statusFilter').options[1].text = text('Aktibo','Active');
+        $('statusFilter').options[2].text = text('Suspendido','Suspended');
+        $('accountRole').options[0].text = text('Mag-aaral','Student');
+        $('accountRole').options[1].text = text('Guro','Teacher');
+        $('accountGrade').options[0].text = text('Pumili ng baitang','Select a grade');
+        $('accountGrade').options[1].text = text('Baitang 11','Grade 11');
+        $('accountGrade').options[2].text = text('Baitang 12','Grade 12');
+        if ($('passwordToggle').getAttribute('aria-pressed') !== 'true') {
+          $('passwordToggle').textContent = text('Ipakita','Show');
+        } else {
+          $('passwordToggle').textContent = text('Itago','Hide');
+        }
+        $('cancelButton').textContent = text('Kanselahin','Cancel');
+        $('saveButton').textContent = text('I-save','Save');
+        $('searchInput').setAttribute('aria-label', text('Maghanap ng mga account','Search accounts'));
+        $('roleFilter').setAttribute('aria-label', text('I-filter ayon sa papel','Filter by role'));
+        $('statusFilter').setAttribute('aria-label', text('I-filter ayon sa status','Filter by status'));
+        render();
+      }
+      $('languageButton').addEventListener('click', () => {
+        language = language === 'fil' ? 'en' : 'fil';
+        localStorage.setItem('baybayin_lang', language);
+        updateLanguage();
+      });
+      $('logoutButton').addEventListener('click', () => {
+        localStorage.removeItem('baybayin_user');
+        window.location.href = '../login/index.html';
+      });
+
+      const currentUser = (() => {
+        try { return JSON.parse(localStorage.getItem('baybayin_user') || 'null'); }
+        catch (error) { console.error('Could not read current user', error); return null; }
+      })();
+      if (!currentUser || currentUser.role !== 'admin') {
+        window.location.replace('../login/index.html');
+      } else {
+        $('admin-name').textContent = currentUser.name || 'Administrator';
+        updateLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

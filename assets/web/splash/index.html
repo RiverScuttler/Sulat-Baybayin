@@ -629,7 +629,9 @@
     function proceedToApp() {
       try {
         const user = JSON.parse(localStorage.getItem('baybayin_user') || 'null');
-        if (user && user.role === 'teacher') {
+        if (user && user.role === 'admin') {
+          window.location.href = '../admin/index.html';
+        } else if (user && user.role === 'teacher') {
           window.location.href = '../teacher/index.html';
         } else if (user && user.role === 'student') {
           window.location.href = '../home/index.html';

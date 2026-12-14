@@ -841,6 +841,9 @@
                 👩‍🏫 <span data-i18n="login.btn_demo_teacher">Demo: Guro</span>
               </button>
             </div>
+            <button type="button" onclick="quickLogin('admin')" style="width: 100%; padding: 9px 8px; border-radius: 10px; background: rgba(245, 200, 66, 0.16); border: 1.5px dashed var(--gold); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: #76520A; cursor: pointer; transition: all 0.15s ease;">
+              🛡️ Demo: Admin
+            </button>
           </div>
 
           <!-- Divider -->
@@ -1035,7 +1038,7 @@
     function selectRole(role) {
       selectedRole = role;
       document.getElementById('role-student').classList.toggle('selected', role === 'student');
-      document.getElementById('role-teacher').classList.toggle('selected', role === 'teacher');
+      document.getElementById('role-teacher').classList.toggle('selected', role === 'teacher' || role === 'admin');
     }
 
     // ── PASSWORD VISIBILITY TOGGLE ──
@@ -1179,12 +1182,66 @@
       setTimeout(() => {
         btn.classList.remove('loading');
         btn.disabled = false;
+        const uVal = username.value.trim();
+        const pVal = password.value;
+        const adminDemoValid = selectedRole === 'admin' && uVal === 'admin.santos' && pVal === 'admin2026';
+        let managedAccount = null;
+        try {
+          const accounts = JSON.parse(localStorage.getItem('baybayin_managed_accounts') || '[]');
+          if (Array.isArray(accounts)) {
+            managedAccount = accounts.find(account => account && account.username && account.username.toLowerCase() === uVal.toLowerCase()) || null;
+          }
+        } catch (error) {
+          console.error('Could not read managed accounts', error);
+        }
+
+        if (selectedRole === 'admin' && !adminDemoValid) {
+          password.classList.add('has-error');
+          passwordErr.textContent = 'Gamitin ang Demo: Admin button upang makapasok sa demo dashboard.';
+          passwordErr.classList.add('visible');
+          return;
+        }
+        if (managedAccount && (
+          managedAccount.password !== pVal ||
+          managedAccount.status !== 'active' ||
+          managedAccount.role !== (selectedRole === 'student' ? 'student' : 'teacher')
+        )) {
+          password.classList.add('has-error');
+          passwordErr.textContent = managedAccount.status !== 'active'
+            ? 'Suspendido ang account na ito. Makipag-ugnayan sa administrator.'
+            : 'Hindi tugma ang username, password, o napiling uri ng account.';
+          passwordErr.classList.add('visible');
+          return;
+        }
         username.classList.add('has-success');
         password.classList.add('has-success');
 
-        const uVal = username.value.trim();
         let user;
-        if (selectedRole === 'teacher') {
+        if (adminDemoValid) {
+          user = {
+            name: 'Admin Santos',
+            username: uVal,
+            role: 'admin'
+          };
+          localStorage.setItem('baybayin_user', JSON.stringify(user));
+          showToast('✓ Matagumpay na naka-log in bilang Admin! Inililipat...', 'success');
+          setTimeout(() => {
+            window.location.href = '../admin/index.html';
+          }, 600);
+        } else if (managedAccount) {
+          user = {
+            name: managedAccount.name,
+            username: managedAccount.username,
+            role: managedAccount.role,
+            grade: managedAccount.grade || '',
+            section: managedAccount.section || ''
+          };
+          localStorage.setItem('baybayin_user', JSON.stringify(user));
+          showToast('✓ Matagumpay na naka-log in! Inililipat...', 'success');
+          setTimeout(() => {
+            window.location.href = managedAccount.role === 'teacher' ? '../teacher/index.html' : '../home/index.html';
+          }, 600);
+        } else if (selectedRole === 'teacher') {
           user = {
             name: 'Gng. Maria Santos',
             username: uVal || 'maria.santos',
@@ -1220,7 +1277,10 @@
       selectRole(role);
       const usernameInput = document.getElementById('login-username');
       const passwordInput = document.getElementById('login-password');
-      if (role === 'teacher') {
+      if (role === 'admin') {
+        usernameInput.value = 'admin.santos';
+        passwordInput.value = 'admin2026';
+      } else if (role === 'teacher') {
         usernameInput.value = 'maria.santos';
         passwordInput.value = 'teacher2026';
       } else {
