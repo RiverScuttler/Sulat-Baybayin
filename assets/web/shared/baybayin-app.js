@@ -30,7 +30,6 @@
       'btn.help': 'Tulong',
       'btn.skip': 'Laktawan',
       'btn.logout': 'Lumabas / Logout',
-      'btn.switch_role': 'Lumipat ng Papel (Role)',
       'btn.practice_now': 'Magsanay — Practice Now',
       'lang.toggle': 'English',
       'lang.current': '🇵🇭 Tagalog',
@@ -152,6 +151,30 @@
       'trace.modal_sub': 'Matagumpay mong naisulat ang karakter na ᜆ (Ta) nang may mataas na kawastuhan.',
       'trace.modal_next_btn': 'Pumunta sa Malayang Pagsulat (Freehand)',
       'trace.ready_btn': 'Handa na Ako sa Pagsusulat',
+      'trace.instruction_main': 'Sundan ang gabay na linya',
+      'trace.instruction_sub': 'Sundan ang mga gabay na linya • Iguhit ang bawat stroke ayon sa pagkakasunod-sunod',
+      'trace.stroke_badge': 'Stroke 1 ng 3',
+      'trace.attempt_unit': '/ 5 Pagsubok',
+      'trace.ready': 'Handa Na',
+      'trace.accuracy': 'Katumpakan',
+      'trace.retry': 'Ulitin',
+      'trace.next': 'Susunod na Karakter',
+      'trace.level_title': 'Antas 3 · Pagsubay sa Guhit',
+      'trace.guided': 'Ginabayang Pagsasanay',
+      'trace.target': 'Tugunan',
+      'trace.main': 'Pangunahing',
+      'trace.curve': 'Kurba',
+      'trace.top': 'Itaas',
+      'trace.hook': 'Kawit',
+      'trace.tail': 'Buntot',
+      'trace.loop': 'Siklo',
+      'trace.legend': 'Palatandaan',
+      'trace.legend_guide': 'Gabay',
+      'trace.legend_correct': 'Tama',
+      'trace.legend_off_path': 'Maling landas',
+      'trace.strokes': 'Mga Guhit',
+      'trace.hint': 'Pahiwatig',
+      'trace.clear': 'I-clear',
 
       // Freehand Practice
       'freehand.top_label': 'Malayang Pagsusulat (Freehand Practice)',
@@ -185,7 +208,7 @@
       'quiz.mode_quiz': 'Pagsusulit (Quiz)',
       'quiz.mode_flash': 'Flashcards',
       'quiz.question_title': 'Anong tunog ang karakter na ito?',
-      'quiz.question_sub': '"What sound does this character make?"',
+      'quiz.question_sub': '"Ano ang tunog ng karakter na ito?"',
       'quiz.flash_hint': 'Pindutin ang kard upang makita ang sagot',
       'quiz.timer': 'Oras',
       'quiz.correct': 'Tama',
@@ -248,7 +271,6 @@
       'teacher.status_active': 'Aktibo',
       'teacher.status_needs_help': 'May Hamon',
       'teacher.btn_view_student': 'Tingnan ang Rekord',
-      'teacher.btn_switch_student': 'Pumunta sa Student View'
     },
 
     en: {
@@ -270,7 +292,6 @@
       'btn.help': 'Help',
       'btn.skip': 'Skip',
       'btn.logout': 'Log Out',
-      'btn.switch_role': 'Switch Role',
       'btn.practice_now': 'Practice Now',
       'lang.toggle': 'Tagalog',
       'lang.current': '🇺🇸 English',
@@ -295,9 +316,9 @@
       'login.tab_register': 'Register',
       'login.choose_role': 'Select your role',
       'login.role_student': 'Student',
-      'login.role_student_sub': 'Mag-aaral',
+      'login.role_student_sub': 'Student',
       'login.role_teacher': 'Teacher / Admin',
-      'login.role_teacher_sub': 'Guro / Tagapangasiwa',
+      'login.role_teacher_sub': 'Teacher / Admin',
       'login.username': 'Username',
       'login.username_placeholder': 'e.g. juan.delacruz',
       'login.password': 'Password',
@@ -379,7 +400,7 @@
       'lesson.cta_btn': 'Continue to Guided Tracing',
 
       // Tracing Screen
-      'trace.top_label': 'tracing',
+      'trace.top_label': 'Tracing',
       'trace.char_name': 'Character: ᜆ (Ta)',
       'trace.instruction': 'Follow the colored guide lines with your finger or mouse.',
       'trace.stroke_count': 'Stroke',
@@ -392,6 +413,30 @@
       'trace.modal_sub': 'You have successfully traced the character ᜆ (Ta) with high accuracy.',
       'trace.modal_next_btn': 'Proceed to Freehand Writing',
       'trace.ready_btn': "I'm Ready to Write",
+      'trace.instruction_main': 'Follow the guide line',
+      'trace.instruction_sub': 'Follow the guide lines • Draw each stroke in order',
+      'trace.stroke_badge': 'Stroke 1 of 3',
+      'trace.attempt_unit': '/ 5 Attempts',
+      'trace.ready': 'Ready',
+      'trace.accuracy': 'Accuracy',
+      'trace.retry': 'Retry',
+      'trace.next': 'Next Character',
+      'trace.level_title': 'Level 3 · Trace It',
+      'trace.guided': 'Guided Tracing',
+      'trace.target': 'Target',
+      'trace.main': 'Main',
+      'trace.curve': 'curve',
+      'trace.top': 'Top',
+      'trace.hook': 'hook',
+      'trace.tail': 'Tail',
+      'trace.loop': 'loop',
+      'trace.legend': 'Legend',
+      'trace.legend_guide': 'Guide',
+      'trace.legend_correct': 'Correct',
+      'trace.legend_off_path': 'Off path',
+      'trace.strokes': 'Strokes',
+      'trace.hint': 'Hint',
+      'trace.clear': 'Clear',
 
       // Freehand Practice
       'freehand.top_label': 'freehand',
@@ -488,9 +533,10 @@
       'teacher.status_active': 'On Track',
       'teacher.status_needs_help': 'Needs Help',
       'teacher.btn_view_student': 'View Record',
-      'teacher.btn_switch_student': 'Switch to Student View'
     }
   };
+
+  const translationTextSources = new WeakMap();
 
   // ─────────────────────────────────────────────────────────────
   // 2. STATE & STORAGE HELPERS
@@ -541,19 +587,7 @@
     logout() {
       localStorage.removeItem('baybayin_user');
       BaybayinApp.playSound('click');
-      window.location.href = BaybayinApp.resolvePath('../login/');
-    },
-
-    switchRole(role) {
-      const u = BaybayinApp.getUser();
-      u.role = role || (u.role === 'student' ? 'teacher' : 'student');
-      BaybayinApp.setUser(u);
-      BaybayinApp.playSound('click');
-      if (u.role === 'teacher') {
-        window.location.href = BaybayinApp.resolvePath('teacher/index.html');
-      } else {
-        window.location.href = BaybayinApp.resolvePath('home/index.html');
-      }
+      window.location.href = new URL('../login/index.html', window.location.href).href;
     },
 
     // ─────────────────────────────────────────────────────────────
@@ -643,7 +677,7 @@
         const utterance = new SpeechSynthesisUtterance(wordText || fallbackText || 'Ta');
         utterance.rate = 0.85;
         utterance.pitch = 1.05;
-        utterance.lang = 'fil-PH';
+        utterance.lang = BaybayinApp.getLang() === 'en' ? 'en-US' : 'fil-PH';
         window.speechSynthesis.speak(utterance);
       } else {
         BaybayinApp.playSound('correct');
@@ -696,6 +730,14 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key]) {
           el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (!key) {
+          const placeholder = el.getAttribute('placeholder');
+          el.dataset.baybayinPlaceholderSource ||= placeholder || '';
         }
       });
 
@@ -800,40 +842,172 @@
         ['Pagsasanay', 'Practice'],
         ['Profile', 'Profile'],
         ['Dashboard', 'Dashboard'],
-        ['Pumunta sa Student View', 'Switch to Student View'],
         ['Bumalik sa Dashboard', 'Return to Dashboard'],
+        ['Matuto, Magsulat, Maglingkod sa Kultura', 'Learn, Write, and Serve the Culture'],
+        ['Matuto at sumulat ng katutubong alpabeto', 'Learn and write the indigenous alphabet'],
+        ['Ilagay ang iyong username', 'Enter your username'],
+        ['Ilagay ang iyong password', 'Enter your password'],
+        ['Ilagay ang buong pangalan', 'Enter your full name'],
+        ['Ilagay ang baitang at pangkat', 'Enter grade and section'],
+        ['Ilagay ang LRN', 'Enter your LRN'],
+        ['Gumawa ng password', 'Create a password'],
+        ['Uliting ilagay ang password', 'Re-enter your password'],
+        ['Ipakita ang password', 'Show password'],
+        ['Itago ang password', 'Hide password'],
+        ['Password', 'Password'],
+        ['PANGALAN NG GUMAGAMIT', 'USERNAME'],
+        ['Pangalan ng Gumagamit', 'Username'],
+        ['Mabilisang Pagsubok (Quick Demo Login):', 'Quick Demo Login:'],
+        ['Demo: Mag-aaral', 'Demo: Student'],
+        ['Demo: Guro', 'Demo: Teacher'],
+        ['Wala ka pang account?', "Don't have an account?"],
+        ['Magparehistro', 'Register'],
+        ['Mag-register', 'Register'],
+        ['Magrehistro', 'Register'],
+        ['Juan dela Cruz', 'John Doe'],
+        ['Malinaw', 'Clear'],
+        ['halimbawa: juan_dc', 'e.g. juan_dc'],
+        ['Minimum 8 na karakter', 'Minimum 8 characters'],
+        ['Ulitin ang password', 'Repeat password'],
+        ['Pakiusap punan ang field na ito.', 'Please fill out this field.'],
+        ['Maling password. Subukan muli.', 'Incorrect password. Try again.'],
+        ['Naglo-load...', 'Loading...'],
+        ['Tandaan ako', 'Remember me'],
+        ['Guro / Tagapangasiwa', 'Teacher / Admin'],
+        ['Sign-in', 'Sign In'],
+        ['Mag-log in', 'Log In'],
+        ['Mag-register', 'Register'],
+        ['Bumalik sa Dashboard', 'Back to Dashboard'],
+        ['Guided Tracing', 'Guided Tracing'],
+        ['Antas 3 · Trace It', 'Level 3 · Trace It'],
+        ['Target', 'Target'],
+        ['TARGET', 'TARGET'],
+        ['Pangunahing kurba', 'Main curve'],
+        ['Itaas na kawit', 'Top hook'],
+        ['Buntot na loop', 'Tail loop'],
+        ['Pangunahing', 'Main'],
+        ['Itaas', 'Top'],
+        ['Buntot', 'Tail'],
+        ['curve', 'curve'],
+        ['hook', 'hook'],
+        ['loop', 'loop'],
+        ['Legend', 'Legend'],
+        ['LEGEND', 'LEGEND'],
+        ['Gabay / Guide', 'Guide'],
+        ['Tama / Correct', 'Correct'],
+        ['Correct / Correct', 'Correct'],
+        ['Mga Stroke', 'Strokes'],
+        ['MGA STROKE', 'STROKES'],
+        ['Mga Pagsubok', 'Attempts'],
+        ['MGA PAGSUBOK', 'ATTEMPTS'],
+        ['Pahiwatig', 'Hint'],
+        ['PAHIWATIG', 'HINT'],
+        ['I-clear', 'Clear'],
+        ['I-CLEAR', 'CLEAR'],
+        ['Handa Na', 'Ready'],
+        ['Katumpakan', 'Accuracy'],
+        ['Nakuhang XP', 'XP Earned'],
+        ['Susunod na Character', 'Next Character'],
+        ['Susunod na Characters', 'Next Characters'],
+        ['Susunod na Characters', 'Next na Characters'],
+        ['Ulitin', 'Retry'],
+        ['Retry', 'Ulitin'],
+        ['Hakbang 2/4', 'Step 2/4'],
+        ['Sundan ang gabay na linya', 'Follow the guide line'],
+        ['Sundan ang gabay sa linya • Iguhit ang bawat stroke ayon sa pagkakasunod-sunod', 'Follow the guide lines • Draw each stroke in order'],
+        ['Stroke 1 ng 3', 'Stroke 1 of 3'],
+        ['3 / 5 Pagsubok', '3 / 5 Attempts'],
+        ['Maling landas / Off path', 'Off path'],
+        ['Mga Stroke', 'Strokes'],
+        ['Mga Pagsubok', 'Attempts'],
+        ['Ipakita ang pahiwatig', 'Show hint'],
+        ['I-clear ang canvas', 'Clear canvas'],
+        ['Magaling! Subukan muli.', 'Great! Try again.'],
+        ['Ang bawat pagsisikap ay nagdadala sa\'yo ng mas malapit sa tagumpay!', 'Every effort brings you closer to success!'],
+        ['Magaling! Patuloy ka!', 'Great! Keep going!'],
+        ['Napakahusay ng iyong pagsubok — isa pang hakbang!', 'Excellent attempt — one more step!'],
+        ['Subukan muli. Kaya mo ito!', 'Try again. You can do it!'],
+        ['Sundan nang mabuti ang gintong gabay na linya.', 'Carefully follow the gold guide line.'],
+        ['Napakagaling! 🎉', 'Excellent! 🎉'],
+        ['Naitrace mo ang karakter na', 'You traced the character'],
+        ['✓ Tama! Magaling!', '✓ Correct! Great!'],
+        ['✗ Subukan muli!', '✗ Try again!'],
         ['Tingnan ang Detalyadong Resulta at Badges →', 'View Detailed Results & Badges →']
       ];
 
-      // Auto-translate matching DOM text nodes
-      const elementsToScan = document.querySelectorAll('button, a, span, p, div, label, h1, h2, h3, h4');
-      elementsToScan.forEach(el => {
-        // Skip script, styles, or elements with child elements (only translate leaf-like text nodes)
-        if (el.children.length > 0 && !el.classList.contains('nav-label') && !el.classList.contains('cta-btn-label') && !el.classList.contains('cta-btn-text')) return;
-
-        const currentText = el.textContent.trim();
-        if (!currentText) return;
-
-        // Remember original Filipino text
-        if (!el.hasAttribute('data-orig-fil')) {
-          el.setAttribute('data-orig-fil', currentText);
+      // Build complete bidirectional maps from the two dictionaries and manual pairs.
+      const filToEn = new Map();
+      const enToFil = new Map();
+      Object.keys(I18N.fil).forEach(key => {
+        const filText = I18N.fil[key];
+        const enText = I18N.en[key];
+        if (filText && enText) {
+          filToEn.set(filText, enText);
+          enToFil.set(enText, filText);
         }
+      });
+      translationPairs.forEach(([filText, enText]) => {
+        filToEn.set(filText, enText);
+        enToFil.set(enText, filText);
+      });
 
-        const origFil = el.getAttribute('data-orig-fil');
-
-        if (lang === 'en') {
-          for (const [filText, enText] of translationPairs) {
-            if (origFil === filText) {
-              el.textContent = enText;
-              break;
-            }
-          }
-        } else {
-          // Restore native Filipino
-          if (origFil) {
-            el.textContent = origFil;
+      const replacePhrase = (text, sourceMap) => {
+        const phrases = [...sourceMap.keys()].sort((a, b) => b.length - a.length);
+        let result = text;
+        for (const phrase of phrases) {
+          if (phrase && result.includes(phrase)) {
+            result = result.split(phrase).join(sourceMap.get(phrase));
           }
         }
+        return result;
+      };
+
+      const translateText = text => {
+        if (!text) return text;
+        const map = lang === 'en' ? filToEn : enToFil;
+
+        if (map.has(text)) return map.get(text);
+
+        // English mode may translate known phrases inside a label.
+        // Filipino mode uses exact known English labels to avoid corrupting mixed Filipino text.
+        if (lang === 'en') return replacePhrase(text, map);
+        return text;
+      };
+
+      // Translate leaf text nodes using their original text as the stable source.
+      // Elements with data-i18n are handled by the exact dictionary above.
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (!textNode.textContent.trim()) continue;
+        if (textNode.parentElement?.closest('script, style, [data-i18n], [data-i18n-placeholder]')) continue;
+
+        let original = translationTextSources.get(textNode);
+        if (!original) {
+          original = textNode.textContent;
+          translationTextSources.set(textNode, original);
+        }
+
+        const translated = translateText(original.trim());
+        const leading = original.match(/^\s*/)?.[0] || '';
+        const trailing = original.match(/\s*$/)?.[0] || '';
+        textNode.textContent = `${leading}${translated}${trailing}`;
+      }
+
+      // Translate placeholders and accessibility text even when no visible text exists.
+      document.querySelectorAll('[placeholder]').forEach(el => {
+        const source = el.dataset.baybayinPlaceholderSource || el.getAttribute('placeholder');
+        el.dataset.baybayinPlaceholderSource ||= source;
+        el.setAttribute('placeholder', translateText(source));
+      });
+      document.querySelectorAll('[title], [aria-label]').forEach(el => {
+        ['title', 'aria-label'].forEach(attr => {
+          if (!el.hasAttribute(attr)) return;
+          const sourceAttr = `baybayin${attr === 'aria-label' ? 'Aria' : 'Title'}Source`;
+          const source = el.dataset[sourceAttr] || el.getAttribute(attr);
+          el.dataset[sourceAttr] ||= source;
+          el.setAttribute(attr, translateText(source));
+        });
       });
     },
 
@@ -1003,11 +1177,6 @@
               <span class="p-badge-current">${lang === 'fil' ? '🇵🇭 Tagalog' : '🇺🇸 English'}</span>
             </button>
 
-            <button class="p-action-btn" id="modalSwitchRoleBtn">
-              <i class="fas fa-users-gear"></i>
-              <span>${user.role === 'teacher' ? (lang === 'fil' ? 'Lumipat sa Student View' : 'Switch to Student View') : (lang === 'fil' ? 'Lumipat sa Teacher / Admin Dashboard' : 'Switch to Teacher / Admin View')}</span>
-            </button>
-
             <button class="p-action-btn logout" id="modalLogoutBtn">
               <i class="fas fa-arrow-right-from-bracket"></i>
               <span>${lang === 'fil' ? 'Lumabas / Mag-log out' : 'Log Out'}</span>
@@ -1032,10 +1201,6 @@
       document.getElementById('modalToggleLangBtn')?.addEventListener('click', () => {
         BaybayinApp.toggleLang();
         BaybayinApp.showProfileModal(); // Refresh modal
-      });
-
-      document.getElementById('modalSwitchRoleBtn')?.addEventListener('click', () => {
-        BaybayinApp.switchRole();
       });
 
       document.getElementById('modalLogoutBtn')?.addEventListener('click', () => {
@@ -1341,6 +1506,20 @@
       BaybayinApp.injectStyles();
       BaybayinApp.injectLanguageToggle();
       BaybayinApp.applyTranslations();
+
+      if (!BaybayinApp.translationObserver) {
+        let translationFrame = null;
+        BaybayinApp.translationObserver = new MutationObserver(() => {
+          if (translationFrame) cancelAnimationFrame(translationFrame);
+          translationFrame = requestAnimationFrame(() => BaybayinApp.applyTranslations());
+        });
+        BaybayinApp.translationObserver.observe(document.body, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+      }
+
       BaybayinApp.wireBottomNavigation();
       BaybayinApp.wireBackButtons();
 

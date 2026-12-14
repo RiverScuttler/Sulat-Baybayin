@@ -749,10 +749,10 @@
       <!-- TAB SWITCHER -->
       <div class="tab-switcher">
         <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">
-          <i class="fas fa-right-to-bracket" style="margin-right:6px; font-size:12px;"></i>Mag-log in
+          <i class="fas fa-right-to-bracket" style="margin-right:6px; font-size:12px;"></i><span data-i18n="login.tab_login">Mag-log in</span>
         </button>
         <button class="tab-btn" id="tab-register" onclick="switchTab('register')">
-          <i class="fas fa-user-plus" style="margin-right:6px; font-size:12px;"></i>Mag-register
+          <i class="fas fa-user-plus" style="margin-right:6px; font-size:12px;"></i><span data-i18n="login.tab_register">Mag-register</span>
         </button>
       </div>
 
@@ -769,14 +769,14 @@
               <div class="role-card selected" id="role-student" onclick="selectRole('student')">
                 <div class="role-check"><i class="fas fa-check"></i></div>
                 <div class="role-icon-wrap">🎒</div>
-                <div class="role-card-title">Mag-aaral</div>
-                <div class="role-card-sub">Student</div>
+                <div class="role-card-title" data-i18n="login.role_student">Mag-aaral</div>
+                <div class="role-card-sub" data-i18n="login.role_student_sub">Student</div>
               </div>
               <div class="role-card" id="role-teacher" onclick="selectRole('teacher')">
                 <div class="role-check"><i class="fas fa-check"></i></div>
                 <div class="role-icon-wrap">📚</div>
-                <div class="role-card-title">Guro / Admin</div>
-                <div class="role-card-sub">Teacher / Admin</div>
+                <div class="role-card-title" data-i18n="login.role_teacher">Guro / Admin</div>
+                <div class="role-card-sub" data-i18n="login.role_teacher_sub">Teacher / Admin</div>
               </div>
             </div>
           </div>

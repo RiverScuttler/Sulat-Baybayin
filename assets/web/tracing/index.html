@@ -693,12 +693,12 @@
       cursor: pointer;
       font-family: BayFont, 'Poppins', sans-serif;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 11px;
       color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 3px;
       box-shadow: 0 6px 20px rgba(201,151,43,0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
       letter-spacing: 0.2px;
@@ -1141,9 +1141,9 @@
           <i class="fas fa-chevron-left"></i>
         </button>
         <div class="top-bar-title-block">
-          <span class="top-bar-label">Antas 3 · Trace It</span>
+          <span class="top-bar-label" data-i18n="trace.level_title">Antas 3 · Trace It</span>
           <div class="top-bar-title">
-            Guided Tracing
+            <span data-i18n="trace.guided">Guided Tracing</span>
             <span class="top-bar-char">ᜃ</span>
             <span style="font-size:13px; font-weight:500; color:rgba(255,255,255,0.65);">(KA)</span>
           </div>
@@ -1172,10 +1172,10 @@
       <div class="instruction-row">
         <div class="instruction-icon">✏️</div>
         <div class="instruction-text">
-          <div class="instruction-main">Sundan ang gabay na linya</div>
-          <div class="instruction-sub">Follow the guide lines • Draw each stroke in order</div>
+          <div class="instruction-main" data-i18n="trace.instruction_main">Sundan ang gabay na linya</div>
+          <div class="instruction-sub" data-i18n="trace.instruction_sub">Sundan ang mga gabay na linya • Iguhit ang bawat stroke ayon sa pagkakasunod-sunod</div>
         </div>
-        <div class="instruction-badge">Stroke 1 of 3</div>
+        <div class="instruction-badge" data-i18n="trace.stroke_badge">Stroke 1 ng 3</div>
       </div>
 
       <!-- CANVAS ROW -->
@@ -1183,7 +1183,7 @@
 
         <!-- Reference + Stroke Order -->
         <div class="reference-panel">
-          <span class="reference-label">Target</span>
+          <span class="reference-label" data-i18n="trace.target">Tugunan</span>
           <div class="reference-thumb">ᜃ</div>
 
           <div style="height:6px;"></div>
@@ -1192,15 +1192,15 @@
           <div class="stroke-order-mini">
             <div class="stroke-mini-item active" id="strokeItem1">
               <div class="stroke-num" id="sNum1">1</div>
-              <div class="stroke-text">Main<br>curve</div>
+              <div class="stroke-text"><span data-i18n="trace.main">Pangunahing</span><br><span data-i18n="trace.curve">Kurba</span></div>
             </div>
             <div class="stroke-mini-item" id="strokeItem2">
               <div class="stroke-num" id="sNum2" style="background:#E2E8F0; color:var(--slate);">2</div>
-              <div class="stroke-text">Top<br>hook</div>
+              <div class="stroke-text"><span data-i18n="trace.top">Itaas</span><br><span data-i18n="trace.hook">Kawit</span></div>
             </div>
             <div class="stroke-mini-item" id="strokeItem3">
               <div class="stroke-num" id="sNum3" style="background:#E2E8F0; color:var(--slate);">3</div>
-              <div class="stroke-text">Tail<br>loop</div>
+              <div class="stroke-text"><span data-i18n="trace.tail">Buntot</span><br><span data-i18n="trace.loop">Siklo</span></div>
             </div>
           </div>
         </div>
@@ -1274,26 +1274,26 @@
 
       <!-- COLOR LEGEND -->
       <div class="color-legend">
-        <span class="legend-label">Legend</span>
+        <span class="legend-label" data-i18n="trace.legend">Legend</span>
         <div class="legend-items">
           <div class="legend-item">
             <div class="legend-swatch guide"></div>
-            <span class="legend-item-text">Gabay / Guide</span>
+            <span class="legend-item-text" data-i18n="trace.legend_guide">Gabay</span>
           </div>
           <div class="legend-item">
             <div class="legend-swatch correct"></div>
-            <span class="legend-item-text">Tama / Correct</span>
+            <span class="legend-item-text" data-i18n="trace.legend_correct">Tama</span>
           </div>
           <div class="legend-item">
             <div class="legend-swatch error"></div>
-            <span class="legend-item-text">Maling landas / Off path</span>
+            <span class="legend-item-text" data-i18n="trace.legend_off_path">Maling landas</span>
           </div>
         </div>
       </div>
 
       <!-- STROKE PROGRESS STRIP -->
       <div class="stroke-strip">
-        <span class="stroke-strip-label">Mga Stroke</span>
+        <span class="stroke-strip-label" data-i18n="trace.strokes">Mga Guhit</span>
         <div class="stroke-pips">
           <div class="stroke-pip current" id="pip1"></div>
           <div class="stroke-pip" id="pip2"></div>
@@ -1316,23 +1316,23 @@
             </div>
           </div>
           <div style="margin-top:5px;">
-            <span class="attempt-text" id="attemptText">3 <span>/ 5 Attempts</span></span>
+            <span class="attempt-text" id="attemptText">3 <span data-i18n="trace.attempt_unit">/ 5 Pagsubok</span></span>
           </div>
         </div>
 
         <div class="controls-buttons">
           <button class="hint-btn" id="hintBtn" title="Ipakita ang pahiwatig">
             <i class="fas fa-lightbulb"></i>
-            <span class="hint-btn-label">Pahiwatig</span>
+            <span class="hint-btn-label" data-i18n="trace.hint">Pahiwatig</span>
           </button>
           <button class="clear-btn" id="clearBtn" title="I-clear ang canvas">
             <i class="fas fa-eraser"></i>
-            <span class="clear-btn-label">I-clear</span>
+            <span class="clear-btn-label" data-i18n="trace.clear">I-clear</span>
           </button>
         </div>
 
         <button class="ready-btn" id="readyBtn">
-          Handa Na <i class="fas fa-arrow-right"></i>
+          <span data-i18n="trace.ready">Handa Na</span> <i class="fas fa-arrow-right"></i>
         </button>
       </div>
 
@@ -1405,20 +1405,20 @@
           <div class="modal-stat">
             <div class="modal-stat-icon">✏️</div>
             <div class="modal-stat-val">3</div>
-            <div class="modal-stat-lbl">Attempts</div>
+            <div class="modal-stat-lbl" data-i18n="trace.attempts">Attempts</div>
           </div>
           <div class="modal-stat">
             <div class="modal-stat-icon">🎯</div>
             <div class="modal-stat-val">87%</div>
-            <div class="modal-stat-lbl">Accuracy</div>
+            <div class="modal-stat-lbl" data-i18n="trace.accuracy">Accuracy</div>
           </div>
         </div>
         <div class="modal-cta-row">
           <button class="modal-retry-btn" id="modalRetryBtn">
-            <i class="fas fa-redo" style="margin-right:6px; font-size:12px;"></i> Ulitin
+            <i class="fas fa-redo" style="margin-right:6px; font-size:12px;"></i> <span data-i18n="trace.retry">Ulitin</span>
           </button>
           <button class="modal-next-btn" id="modalNextBtn">
-            Susunod na Karakter <i class="fas fa-arrow-right"></i>
+            <span data-i18n="trace.next">Susunod na Karakter</span> <i class="fas fa-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -1720,7 +1720,7 @@
 
     function updateAttemptUI() {
       document.getElementById('attemptText').innerHTML =
-        attempts + ' <span>/ ' + maxAttempts + ' Attempts</span>';
+        attempts + ' <span data-i18n="trace.attempt_unit">/ ' + maxAttempts + ' Pagsubok</span>';
 
       const dots = document.querySelectorAll('.attempt-dot');
       dots.forEach((dot, i) => {
