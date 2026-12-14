@@ -1,0 +1,1335 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Quiz Results</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --success-dark: #15803D;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --locked: #CBD5E1;
+      --locked-bg: #F1F5F9;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-baybayin {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.4);
+    }
+
+    /* ── CELEBRATION HEADER ── */
+    .celebration-header {
+      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 60%, #252b6b 100%);
+      padding: 28px 20px 36px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .deco-baybayin-bg {
+      position: absolute;
+      left: -10px;
+      top: 10px;
+      font-size: 80px;
+      font-family: BayFont, serif;
+      color: rgba(245, 200, 66, 0.06);
+      pointer-events: none;
+      letter-spacing: -6px;
+      line-height: 1;
+    }
+
+    .deco-baybayin-bg-right {
+      position: absolute;
+      right: -10px;
+      bottom: 10px;
+      font-size: 80px;
+      font-family: BayFont, serif;
+      color: rgba(245, 200, 66, 0.06);
+      pointer-events: none;
+      letter-spacing: -6px;
+      line-height: 1;
+    }
+
+    .glow-circle-large {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .result-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* SCORE RING */
+    .score-ring-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 16px;
+    }
+
+    .score-ring-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    }
+
+    .score-ring-container svg {
+      filter: drop-shadow(0 0 18px rgba(245,200,66,0.45));
+    }
+
+    .score-inner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .score-fraction {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: var(--gold-light);
+      line-height: 1;
+      display: block;
+    }
+
+    .score-out-of {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* PASSED BADGE */
+    .passed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #16a34a, #22C55E);
+      border-radius: 30px;
+      padding: 7px 18px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .passed-badge i {
+      font-size: 14px;
+    }
+
+    /* LEVEL UNLOCKED BANNER */
+    .level-unlocked-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(201,151,43,0.25) 0%, rgba(245,200,66,0.2) 100%);
+      border: 1.5px solid rgba(245,200,66,0.5);
+      border-radius: 20px;
+      padding: 9px 20px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+      animation: banner-glow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes banner-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,0.2); }
+      50% { box-shadow: 0 0 20px 4px rgba(245,200,66,0.25); }
+    }
+
+    .level-unlocked-banner .unlock-icon {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    /* XP GAINED */
+    .xp-gained-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .xp-gained-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--gold-light);
+      text-shadow: 0 0 24px rgba(245,200,66,0.6);
+      animation: xp-bounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes xp-bounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .xp-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* STARS ROW */
+    .stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .star-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .star-icon-large {
+      font-size: 32px;
+      color: var(--gold-light);
+      filter: drop-shadow(0 0 8px rgba(245,200,66,0.6));
+      animation: star-pop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .star-icon-large:nth-child(1) { animation-delay: 0.3s; }
+
+    .star-item:nth-child(1) .star-icon-large { animation-delay: 0.3s; }
+    .star-item:nth-child(2) .star-icon-large { animation-delay: 0.5s; }
+    .star-item:nth-child(3) .star-icon-large { animation-delay: 0.7s; }
+
+    @keyframes star-pop {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      70% { transform: scale(1.3) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .star-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 20px 16px 100px;
+    }
+
+    /* ── NEW BADGE SECTION ── */
+    .badge-earned-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(26, 31, 78, 0.08);
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(201, 151, 43, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-earned-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+
+    .badge-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,151,43,0.3), transparent);
+    }
+
+    .badge-content-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-icon-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .badge-icon-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1A1F4E 0%, #252b6b 100%);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 0 24px rgba(201,151,43,0.4), 0 0 48px rgba(201,151,43,0.15);
+      animation: badge-appear 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation-delay: 0.5s;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes badge-appear {
+      0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .badge-icon-char {
+      font-family: BayFont, serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .badge-icon-quill {
+      font-size: 10px;
+      color: rgba(245,200,66,0.7);
+      margin-top: 2px;
+    }
+
+    .badge-new-tag {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #EF4444;
+      color: white;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 6px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      border: 2px solid white;
+      z-index: 2;
+    }
+
+    .badge-glow-ring {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245,200,66,0.25);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ring-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes ring-pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.2; }
+    }
+
+    .badge-info {
+      flex: 1;
+    }
+
+    .badge-name {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .badge-name-baybayin {
+      font-family: BayFont, serif;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .badge-desc {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .badge-rarity {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(201,151,43,0.1);
+      border: 1px solid rgba(201,151,43,0.25);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      border: none;
+      border-radius: 16px;
+      padding: 16px 24px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(201, 151, 43, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201, 151, 43, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.3);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 14px 24px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(0);
+    }
+
+    /* ── SCORE BREAKDOWN ── */
+    .score-breakdown-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(26, 31, 78, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .breakdown-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .breakdown-item {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid rgba(201,151,43,0.15);
+    }
+
+    .breakdown-icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .breakdown-val {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1;
+      display: block;
+    }
+
+    .breakdown-lbl {
+      font-size: 9px;
+      color: var(--slate);
+      font-weight: 500;
+      margin-top: 2px;
+      display: block;
+      line-height: 1.3;
+    }
+
+    /* ── REVIEW ACCORDION ── */
+    .review-section-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-count-badge {
+      background: #FEE2E2;
+      color: #DC2626;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .review-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.06);
+      border: 1.5px solid #FEE2E2;
+    }
+
+    .review-item-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .review-item-header:hover {
+      background: #FFF5F5;
+    }
+
+    .review-wrong-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FEE2E2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: #DC2626;
+    }
+
+    .review-item-info {
+      flex: 1;
+    }
+
+    .review-item-q {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .review-item-your-ans {
+      font-size: 11px;
+      color: #DC2626;
+      font-weight: 500;
+    }
+
+    .review-chevron {
+      color: var(--slate-light);
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .review-item.open .review-chevron {
+      transform: rotate(180deg);
+    }
+
+    .review-item-body {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px solid #FEE2E2;
+    }
+
+    .review-item.open .review-item-body {
+      display: block;
+    }
+
+    .review-correct-ans {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--success-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .review-char-display {
+      font-family: BayFont, serif;
+      font-size: 28px;
+      color: var(--success-dark);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .review-correct-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .review-correct-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--success-dark);
+    }
+
+    .review-hint {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confetti-fall linear forwards;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(300px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Score ring animation */
+    .score-ring-path {
+      stroke-dasharray: 408;
+      stroke-dashoffset: 408;
+      animation: ring-draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes ring-draw {
+      to {
+        stroke-dashoffset: 82;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <div class="logo-baybayin">ᜐ</div>
+        <div class="logo-text">
+          <span class="logo-title">Sulat Baybayin</span>
+          <span class="logo-subtitle">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="notif-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+      </div>
+    </div>
+
+    <!-- CELEBRATION HEADER -->
+    <div class="celebration-header" id="celebration-header">
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="deco-baybayin-bg">ᜐᜊᜆ</div>
+      <div class="deco-baybayin-bg-right">ᜋᜈᜎ</div>
+      <div class="glow-circle-large"></div>
+
+      <div class="result-label">Mga Resulta ng Pagsubok · Antas 3</div>
+
+      <!-- Score Ring -->
+      <div class="score-ring-wrap">
+        <div class="score-ring-container">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <defs>
+              <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9972B"></stop>
+                <stop offset="50%" stop-color="#F5C842"></stop>
+                <stop offset="100%" stop-color="#FDE68A"></stop>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Track -->
+            <circle cx="75" cy="75" r="65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
+            <!-- Fill arc -->
+            <circle class="score-ring-path" cx="75" cy="75" r="65" fill="none" stroke="url(#ringGold)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 75 75)" filter="url(#glow)"></circle>
+          </svg>
+          <div class="score-inner-text">
+            <span class="score-fraction">8 / 10</span>
+            <span class="score-out-of">Tamang Sagot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passed Badge -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <div class="passed-badge">
+          <i class="fas fa-circle-check"></i>
+          Pumasa! &nbsp; Passed!
+        </div>
+
+        <!-- Level Unlocked Banner -->
+        <div class="level-unlocked-banner">
+          <div class="unlock-icon">
+            <i class="fas fa-lock-open"></i>
+          </div>
+          <span>🎉 Level 4 Unlocked!</span>
+        </div>
+
+        <!-- XP Gained -->
+        <div class="xp-gained-row">
+          <div style="text-align:center;">
+            <div style="display:flex; align-items:baseline; justify-content:center; gap:4px;">
+              <span class="xp-gained-text">+150 XP</span>
+            </div>
+            <span class="xp-label">Nakuha mo!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stars -->
+      <div class="stars-row">
+        <div class="star-item">
+          <i class="fas fa-star star-icon-large"></i>
+          <span class="star-label">Tama</span>
+        </div>
+        <div class="star-item">
+          <i class="fas fa-star star-icon-large"></i>
+          <span class="star-label">Bilis</span>
+        </div>
+        <div class="star-item">
+          <i class="fas fa-star star-icon-large"></i>
+          <span class="star-label">Galing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- SCORE BREAKDOWN -->
+      <div class="score-breakdown-card">
+        <div class="breakdown-title">
+          <i class="fas fa-chart-bar" style="color:var(--gold); font-size:14px;"></i>
+          Buod ng Pagsubok
+        </div>
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="breakdown-icon">✅</span>
+            <span class="breakdown-val" style="color:var(--success-dark);">8</span>
+            <span class="breakdown-lbl">Tamang Sagot</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-icon">❌</span>
+            <span class="breakdown-val" style="color:#DC2626;">2</span>
+            <span class="breakdown-lbl">Maling Sagot</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-icon">⚡</span>
+            <span class="breakdown-val" style="color:var(--gold);">1:42</span>
+            <span class="breakdown-lbl">Kabuuang Oras</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW BADGE EARNED -->
+      <div class="badge-earned-card">
+        <div class="badge-section-label">
+          <i class="fas fa-award"></i>
+          Bagong Badge na Nakuha!
+        </div>
+        <div class="badge-content-row">
+          <div class="badge-icon-wrap">
+            <div class="badge-glow-ring"></div>
+            <div class="badge-icon-circle">
+              <span class="badge-icon-char">ᜋ</span>
+              <span class="badge-icon-quill"><i class="fas fa-feather-pointed"></i></span>
+            </div>
+            <span class="badge-new-tag">NEW</span>
+          </div>
+          <div class="badge-info">
+            <div class="badge-name">Manunulat</div>
+            <span class="badge-name-baybayin">ᜋᜈᜓᜈᜓᜎᜆ᜔</span>
+            <div class="badge-desc">Nakumpleto ang Guided Tracing level nang may kahusayan at bilis.</div>
+            <div class="badge-rarity">
+              <i class="fas fa-gem" style="font-size:8px;"></i>
+              Bihirang Badge
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons">
+        <button class="btn-primary" onclick="this.style.transform='scale(0.97)'; setTimeout(()=>this.style.transform='',150)">
+          <i class="fas fa-arrow-right"></i>
+          Pumunta sa Susunod na Level
+        </button>
+        <button class="btn-ghost" onclick="this.style.transform='scale(0.97)'; setTimeout(()=>this.style.transform='',150)">
+          <i class="fas fa-trophy"></i>
+          Tingnan ang Mga Parangal
+        </button>
+      </div>
+
+      <!-- REVIEW MISSED ITEMS -->
+      <div class="review-section-label">
+        <span>Suriin ang Mga Pagkakamali</span>
+        <span class="review-count-badge">2 items</span>
+      </div>
+
+      <div class="review-accordion">
+
+        <!-- Review Item 1 -->
+        <div class="review-item" id="review-1">
+          <div class="review-item-header" onclick="toggleReview('review-1')">
+            <div class="review-wrong-icon">
+              <i class="fas fa-times"></i>
+            </div>
+            <div class="review-item-info">
+              <div class="review-item-q">Aling karakter ang kumakatawan sa "Da"?</div>
+              <div class="review-item-your-ans">Iyong sagot: ᜆ (Ta) — Mali</div>
+            </div>
+            <i class="fas fa-chevron-down review-chevron"></i>
+          </div>
+          <div class="review-item-body">
+            <div class="review-correct-ans">
+              <span class="review-char-display">ᜇ</span>
+              <div>
+                <div class="review-correct-label">Tamang Sagot</div>
+                <div class="review-correct-text">ᜇ — "Da"</div>
+              </div>
+            </div>
+            <div class="review-hint">
+              💡 Ang "Da" (ᜇ) at "Ta" (ᜆ) ay magkahawig ng hugis. Pansinin ang kurbang nasa ibaba ng "Da" na mas malaki kaysa sa "Ta".
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Item 2 -->
+        <div class="review-item" id="review-2">
+          <div class="review-item-header" onclick="toggleReview('review-2')">
+            <div class="review-wrong-icon">
+              <i class="fas fa-times"></i>
+            </div>
+            <div class="review-item-info">
+              <div class="review-item-q">Paano isusulat ang pantig na "Gi"?</div>
+              <div class="review-item-your-ans">Iyong sagot: ᜄ — Mali</div>
+            </div>
+            <i class="fas fa-chevron-down review-chevron"></i>
+          </div>
+          <div class="review-item-body">
+            <div class="review-correct-ans">
+              <span class="review-char-display">ᜄᜒ</span>
+              <div>
+                <div class="review-correct-label">Tamang Sagot</div>
+                <div class="review-correct-text">ᜄ + kudlit na ᜒ = "Gi"</div>
+              </div>
+            </div>
+            <div class="review-hint">
+              💡 Ang pantig na "Gi" ay ginagawa sa pamamagitan ng pagdaragdag ng kudlit (ᜒ) sa itaas ng karakter na "Ga" (ᜄ). Ang kudlit sa itaas ay nagbabago ng tunog patungo sa "i".
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="height:16px;"></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item active">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    // Toggle review accordion
+    function toggleReview(id) {
+      const item = document.getElementById(id);
+      item.classList.toggle('open');
+    }
+
+    // Confetti animation
+    function launchConfetti() {
+      const header = document.getElementById('celebration-header');
+      const colors = ['#F5C842', '#C9972B', '#FDE68A', '#FFFFFF', '#22C55E', '#FFF'];
+      const shapes = ['circle', 'square', 'triangle'];
+
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const piece = document.createElement('div');
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          const size = Math.random() * 8 + 5;
+          const startX = Math.random() * 430;
+          const duration = Math.random() * 2 + 1.5;
+          const delay = Math.random() * 0.5;
+
+          piece.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            background: ${color};
+            left: ${startX}px;
+            top: -20px;
+            border-radius: ${Math.random() > 0.5 ? '50%' : Math.random() > 0.5 ? '2px' : '0'};
+            animation: confetti-fall ${duration}s ease-in forwards;
+            animation-delay: ${delay}s;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.9;
+            transform-origin: center;
+          `;
+
+          header.appendChild(piece);
+          setTimeout(() => piece.remove(), (duration + delay) * 1000 + 100);
+        }, i * 30);
+      }
+    }
+
+    // Nav item interaction
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => {
+          i.classList.remove('active');
+          const dot = i.querySelector('.nav-active-dot');
+          if (dot) dot.remove();
+        });
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    // Launch confetti on load & dynamic score populate
+    window.addEventListener('load', () => {
+      setTimeout(launchConfetti, 400);
+      setTimeout(launchConfetti, 1400);
+      if (window.BaybayinApp) BaybayinApp.playSound('streak');
+
+      try {
+        const quizData = JSON.parse(sessionStorage.getItem('baybayin_last_quiz') || 'null');
+        if (quizData) {
+          const frac = document.querySelector('.score-fraction');
+          if (frac) frac.textContent = `${quizData.correct} / ${quizData.total}`;
+          const bCorrect = document.querySelector('.breakdown-item:nth-child(1) .breakdown-val');
+          if (bCorrect) bCorrect.textContent = quizData.correct;
+          const bWrong = document.querySelector('.breakdown-item:nth-child(2) .breakdown-val');
+          if (bWrong) bWrong.textContent = quizData.wrong;
+        }
+      } catch (e) {}
+    });
+
+    // Action buttons
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        window.location.href = '../home/index.html';
+      });
+    });
+
+    document.querySelectorAll('.btn-ghost').forEach(btn => {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        window.location.href = '../quiz/index.html';
+      });
+    });
+  </script>
+
+</body></html>

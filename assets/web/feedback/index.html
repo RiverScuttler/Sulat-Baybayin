@@ -1,0 +1,1299 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Resulta ng Pagsusulat</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --success-dark: #15803D;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-baybayin {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.4);
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      height: 300px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--navy);
+      padding: 4px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header-deco {
+      position: absolute;
+      right: 16px;
+      top: 0;
+      font-size: 72px;
+      color: rgba(245, 200, 66, 0.07);
+      font-family: BayFont, serif;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .page-level-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,151,43,0.2);
+      border: 1px solid rgba(245,200,66,0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 8px;
+    }
+
+    .page-level-tag span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 20px 16px 110px;
+    }
+
+    /* ── RESULT BANNER ── */
+    .result-banner {
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    .result-banner.success {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+      border: 1.5px solid #86EFAC;
+    }
+
+    .result-banner.danger {
+      background: var(--danger-light);
+      border: 1.5px solid #FCA5A5;
+    }
+
+    .result-banner-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .result-banner.success .result-banner-icon {
+      background: #22C55E;
+      color: var(--white);
+    }
+
+    .result-banner.danger .result-banner-icon {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .result-banner-text {
+      flex: 1;
+    }
+
+    .result-banner-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .result-banner.success .result-banner-title { color: var(--success-dark); }
+    .result-banner.danger .result-banner-title { color: #991B1B; }
+
+    .result-banner-desc {
+      font-size: 11.5px;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .result-banner.success .result-banner-desc { color: #166534; }
+    .result-banner.danger .result-banner-desc { color: #B91C1C; }
+
+    .result-banner-badge {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    .result-banner.success .result-banner-badge {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .result-banner.danger .result-banner-badge {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    /* ── ACCURACY SCORE ── */
+    .accuracy-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .accuracy-ring-wrap {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+
+    .accuracy-ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .accuracy-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .accuracy-pct {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .accuracy-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--success-dark);
+      margin-top: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .accuracy-label.below {
+      color: var(--danger);
+    }
+
+    .xp-burst {
+      position: absolute;
+      top: -12px;
+      right: -18px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--navy);
+      box-shadow: 0 4px 12px rgba(201,151,43,0.4);
+      animation: bouncePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+    }
+
+    /* ── COMPARISON CARDS ── */
+    .comparison-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .comparison-card {
+      flex: 1;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(26, 31, 78, 0.08);
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.5s ease-out both;
+    }
+
+    .comparison-card:nth-child(1) { animation-delay: 0.1s; }
+    .comparison-card:nth-child(2) { animation-delay: 0.2s; }
+
+    .comparison-card-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comparison-card:nth-child(1) .comparison-card-header {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-bottom: 1.5px solid #BFDBFE;
+    }
+
+    .comparison-card:nth-child(2) .comparison-card-header {
+      background: linear-gradient(135deg, #FFFBEB 0%, var(--amber-bg) 100%);
+      border-bottom: 1.5px solid var(--gold-pale);
+    }
+
+    .comparison-card-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .comparison-card:nth-child(1) .comparison-card-icon {
+      background: #2563EB;
+      color: var(--white);
+    }
+
+    .comparison-card:nth-child(2) .comparison-card-icon {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .comparison-card-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .comparison-card:nth-child(1) .comparison-card-title { color: #1D4ED8; }
+    .comparison-card:nth-child(2) .comparison-card-title { color: var(--gold); }
+
+    .comparison-card-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .comparison-card:nth-child(1) .comparison-card-sub { color: #3B82F6; }
+    .comparison-card:nth-child(2) .comparison-card-sub { color: var(--amber); }
+
+    .comparison-card-body {
+      padding: 16px 12px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      flex: 1;
+      position: relative;
+      min-height: 120px;
+    }
+
+    .drawn-character {
+      width: 88px;
+      height: 88px;
+      position: relative;
+    }
+
+    .correct-character {
+      font-family: BayFont, serif;
+      font-size: 68px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .comparison-card-footer {
+      padding: 8px 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--white);
+    }
+
+    .comparison-card-footer .char-romanized {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .comparison-card-footer .char-type {
+      font-size: 10px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* ── SCORE BREAKDOWN ── */
+    .score-breakdown {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(26, 31, 78, 0.07);
+      animation: slideUp 0.5s ease-out 0.25s both;
+    }
+
+    .score-breakdown-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .score-breakdown-title i {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .score-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .score-item:last-child { margin-bottom: 0; }
+
+    .score-item-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate);
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .score-bar-track {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      transition: width 1s ease 0.5s;
+    }
+
+    .score-bar-fill.high { background: linear-gradient(90deg, #22C55E, #4ADE80); }
+    .score-bar-fill.mid  { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+    .score-bar-fill.low  { background: linear-gradient(90deg, #F97316, #FB923C); }
+
+    .score-item-pct {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      width: 36px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .score-item-pct.high { color: var(--success-dark); }
+    .score-item-pct.mid  { color: var(--gold); }
+    .score-item-pct.low  { color: #EA580C; }
+
+    /* ── RECOMMENDATION BOX ── */
+    .recommendation-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(26, 31, 78, 0.07);
+      animation: slideUp 0.5s ease-out 0.35s both;
+    }
+
+    .rec-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rec-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .rec-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .rec-title span {
+      color: var(--gold);
+    }
+
+    .rec-body {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .rec-body strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .rec-tip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .rec-tip-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      border: 1px solid rgba(201, 151, 43, 0.25);
+    }
+
+    .rec-tip-chip i {
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: slideUp 0.5s ease-out 0.4s both;
+    }
+
+    .btn-retry {
+      flex: 1;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 12px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-retry:hover {
+      background: #F1F5F9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 31, 78, 0.1);
+    }
+
+    .btn-retry:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-continue {
+      flex: 1.6;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 12px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(201, 151, 43, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-continue::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-continue:hover::before {
+      left: 160%;
+    }
+
+    .btn-continue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201, 151, 43, 0.55);
+    }
+
+    .btn-continue:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.35);
+    }
+
+    /* ── NEXT UP PREVIEW ── */
+    .next-up-card {
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(26, 31, 78, 0.2);
+      animation: slideUp 0.5s ease-out 0.45s both;
+    }
+
+    .next-up-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(26, 31, 78, 0.3);
+    }
+
+    .next-up-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(245, 200, 66, 0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-family: BayFont, serif;
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 200, 66, 0.25);
+      flex-shrink: 0;
+    }
+
+    .next-up-info {
+      flex: 1;
+    }
+
+    .next-up-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    .next-up-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .next-up-desc {
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 2px;
+    }
+
+    .next-up-arrow {
+      width: 34px;
+      height: 34px;
+      background: rgba(245,200,66,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon { color: var(--navy); }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label { color: var(--navy); }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bouncePop {
+      from { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <div class="logo-baybayin">ᜐ</div>
+        <div class="logo-text">
+          <span class="logo-title">Sulat Baybayin</span>
+          <span class="logo-subtitle">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="back-btn" aria-label="Bumalik">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+      </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="page-header-deco">ᜆ</div>
+      <div class="page-level-tag">
+        <i class="fas fa-pencil" style="color:var(--gold-light);font-size:10px;"></i>
+        <span>Antas 3 · Trace It</span>
+      </div>
+      <h1 class="page-title">Resulta ng Pagsusulat</h1>
+      <p class="page-subtitle">ᜇᜓᜎᜆ᜔ ᜈᜄ᜔ ᜉᜄ᜔ᜐᜓᜐᜓᜎᜆ᜔ — Karakter: <strong style="color:var(--gold-light); font-family:BayFont, serif; font-size:14px;">ᜆ</strong> (Ta)</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- RESULT BANNER (success state) -->
+      <div class="result-banner success">
+        <div class="result-banner-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="result-banner-text">
+          <div class="result-banner-title">Pumasa ka! Magaling! 🎉</div>
+          <div class="result-banner-desc">Ang iyong sulat ay nakarating sa pamantayan ng katumpakan.</div>
+        </div>
+        <div class="result-banner-badge">Pumasa</div>
+      </div>
+
+      <!-- ACCURACY SCORE RING -->
+      <div class="accuracy-section">
+        <div class="accuracy-ring-wrap">
+          <div class="xp-burst">+50 XP ⭐</div>
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#C9972B"></stop>
+                <stop offset="100%" stop-color="#F5C842"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Background ring -->
+            <circle cx="65" cy="65" r="56" fill="none" stroke="#E2E8F0" stroke-width="10"></circle>
+            <!-- Success progress ring — 88% = circumference * 0.88 -->
+            <circle cx="65" cy="65" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-dasharray="351.86" stroke-dashoffset="42.22" stroke-linecap="round" id="accuracyRing"></circle>
+            <!-- Outer decorative ring -->
+            <circle cx="65" cy="65" r="60" fill="none" stroke="rgba(201,151,43,0.12)" stroke-width="2"></circle>
+          </svg>
+          <div class="accuracy-inner">
+            <div class="accuracy-pct" id="accuracyNum">88%</div>
+            <div class="accuracy-label">Magaling!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON CARDS -->
+      <div class="comparison-row">
+        <!-- Student's Drawing -->
+        <div class="comparison-card">
+          <div class="comparison-card-header">
+            <div class="comparison-card-icon"><i class="fas fa-pen-nib"></i></div>
+            <div>
+              <div class="comparison-card-title">Iyong Sulat</div>
+              <div class="comparison-card-sub">Isinulat mo</div>
+            </div>
+          </div>
+          <div class="comparison-card-body">
+            <!-- SVG simulating student's drawn Baybayin ᜆ character -->
+            <div class="drawn-character">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+                <!-- Simulated freehand drawn "Ta" character with slight imperfections -->
+                <path d="M44 12 C44 12 44.5 38 44.3 52 C44.1 62 44 70 44 76" stroke="#1A1F4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></path>
+                <path d="M20 28 C26 24 36 21 44 21 C53 21 62 24 68 28" stroke="#1A1F4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></path>
+                <path d="M19.5 28 C19 33 18 39 19 46 C20.5 56 19 62 20 68" stroke="#1A1F4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"></path>
+                <path d="M68 28 C69 34 68.5 41 68 50 C67.5 58 67.2 64 66.8 72" stroke="#1A1F4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"></path>
+                <!-- Slightly wobbly bottom curve — student imperfection -->
+                <path d="M20 68 C28 73 37 77 44 76 C52 75.5 59 72 66.8 72" stroke="#1A1F4E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"></path>
+                <!-- Highlight: weak lower left indicator -->
+                <ellipse cx="22" cy="68" rx="8" ry="6" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.3)" stroke-width="1.5"></ellipse>
+              </svg>
+            </div>
+          </div>
+          <div class="comparison-card-footer">
+            <div>
+              <div class="char-romanized" style="text-align:center;">ᜆ · "Ta"</div>
+              <div class="char-type" style="text-align:center;">Inyong Guhit</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Correct Form -->
+        <div class="comparison-card">
+          <div class="comparison-card-header">
+            <div class="comparison-card-icon"><i class="fas fa-star"></i></div>
+            <div>
+              <div class="comparison-card-title">Tamang Anyo</div>
+              <div class="comparison-card-sub">Perpektong Sulat</div>
+            </div>
+          </div>
+          <div class="comparison-card-body">
+            <div class="correct-character">ᜆ</div>
+          </div>
+          <div class="comparison-card-footer">
+            <div>
+              <div class="char-romanized" style="text-align:center;">ᜆ · "Ta"</div>
+              <div class="char-type" style="text-align:center;">Pamantayan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCORE BREAKDOWN -->
+      <div class="score-breakdown">
+        <div class="score-breakdown-title">
+          <i class="fas fa-chart-bar"></i>
+          Detalye ng Pagsukat
+        </div>
+
+        <div class="score-item">
+          <div class="score-item-label">Hugis</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill high" style="width:0%" data-target="92"></div>
+          </div>
+          <div class="score-item-pct high">92%</div>
+        </div>
+
+        <div class="score-item">
+          <div class="score-item-label">Proporsyon</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill mid" style="width:0%" data-target="86"></div>
+          </div>
+          <div class="score-item-pct mid">86%</div>
+        </div>
+
+        <div class="score-item">
+          <div class="score-item-label">Kaayusan</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill high" style="width:0%" data-target="90"></div>
+          </div>
+          <div class="score-item-pct high">90%</div>
+        </div>
+
+        <div class="score-item">
+          <div class="score-item-label">Ibabang Bahagi</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill low" style="width:0%" data-target="72"></div>
+          </div>
+          <div class="score-item-pct low">72%</div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDATION BOX -->
+      <div class="recommendation-box">
+        <div class="rec-header">
+          <div class="rec-icon">💡</div>
+          <div>
+            <div class="rec-title">Rekomendasyon</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <strong>Palakasin ang ibabang bahagi ng karakter.</strong> Ang ilalim ng "ᜆ" ay dapat mas maikli at mas bilog upang makilala ito nang tama. Subukan ang mas malinaw at tapat na guhit sa bahaging iyon.
+        </div>
+        <div class="rec-tip-row">
+          <div class="rec-tip-chip"><i class="fas fa-lightbulb"></i> Mas malapit na stroke</div>
+          <div class="rec-tip-chip"><i class="fas fa-circle-dot"></i> Bilugin ang dulo</div>
+          <div class="rec-tip-chip"><i class="fas fa-ruler"></i> Pantay na lapad</div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons">
+        <button class="btn-retry" id="retryBtn">
+          <i class="fas fa-rotate-left"></i>
+          Subukan Muli
+        </button>
+        <button class="btn-continue" id="continueBtn">
+          Magpatuloy sa Quiz
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- NEXT UP PREVIEW -->
+      <div class="next-up-card">
+        <div class="next-up-icon">📝</div>
+        <div class="next-up-info">
+          <div class="next-up-label">Susunod Na</div>
+          <div class="next-up-title">Quiz: Pagsusulat ng "ᜆ"</div>
+          <div class="next-up-desc">5 tanong · ~3 minuto · +100 XP</div>
+        </div>
+        <div class="next-up-arrow">
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item active">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    /* ── CONFETTI ── */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 430;
+    canvas.height = 300;
+
+    const confettiColors = [
+      '#C9972B', '#F5C842', '#FDE68A',
+      '#22C55E', '#4ADE80',
+      '#1A1F4E', '#3B82F6',
+      '#F97316', '#EC4899'
+    ];
+
+    const pieces = [];
+    const PIECE_COUNT = 80;
+
+    for (let i = 0; i < PIECE_COUNT; i++) {
+      pieces.push({
+        x: Math.random() * 430,
+        y: Math.random() * -200 - 10,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 14 + 5,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.12,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: Math.random() * 2.5 + 1.5,
+        opacity: 1,
+        shape: Math.random() > 0.5 ? 'rect' : 'circle'
+      });
+    }
+
+    let animFrame;
+    let startTime = Date.now();
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, 430, 300);
+      const elapsed = (Date.now() - startTime) / 1000;
+
+      let allDone = true;
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        if (elapsed > 2) p.opacity -= 0.008;
+        p.opacity = Math.max(0, p.opacity);
+        if (p.y < 310) allDone = false;
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      });
+
+      if (!allDone || elapsed < 4) {
+        animFrame = requestAnimationFrame(drawConfetti);
+      } else {
+        ctx.clearRect(0, 0, 430, 300);
+      }
+    }
+
+    drawConfetti();
+
+    /* ── ANIMATE SCORE BARS ── */
+    setTimeout(() => {
+      document.querySelectorAll('.score-bar-fill').forEach(bar => {
+        const target = bar.getAttribute('data-target');
+        bar.style.width = target + '%';
+      });
+    }, 400);
+
+    /* ── ANIMATE ACCURACY RING ── */
+    const ring = document.getElementById('accuracyRing');
+    const circumference = 2 * Math.PI * 56;
+    ring.style.strokeDashoffset = circumference.toString();
+    setTimeout(() => {
+      ring.style.transition = 'stroke-dashoffset 1s ease 0.2s';
+      const offset = circumference * (1 - 0.88);
+      ring.style.strokeDashoffset = offset.toString();
+    }, 200);
+
+    /* ── NAV INTERACTIONS ── */
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function () {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.nav-active-dot').forEach(d => d.remove());
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    /* ── RETRY BUTTON ── */
+    document.getElementById('retryBtn').addEventListener('click', function () {
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ire-reset…';
+      this.disabled = true;
+      setTimeout(() => {
+        window.location.href = '../freehand/index.html';
+      }, 400);
+    });
+
+    /* ── CONTINUE BUTTON ── */
+    document.getElementById('continueBtn').addEventListener('click', function () {
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Inihahanda ang Quiz…';
+      this.disabled = true;
+      setTimeout(() => {
+        window.location.href = '../quiz/index.html';
+      }, 500);
+    });
+
+    /* ── NEXT UP CARD ── */
+    const nextUpCard = document.querySelector('.next-up-card');
+    if (nextUpCard) {
+      nextUpCard.style.cursor = 'pointer';
+      nextUpCard.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        window.location.href = '../quiz/index.html';
+      });
+    }
+
+    /* ── POPULATE USER'S DRAWING IF AVAILABLE ── */
+    window.addEventListener('load', () => {
+      if (window.BaybayinApp) BaybayinApp.playSound('correct');
+      try {
+        const lastDrawing = sessionStorage.getItem('baybayin_last_drawing');
+        if (lastDrawing) {
+          const drawnContainer = document.querySelector('.drawn-character');
+          if (drawnContainer) {
+            drawnContainer.innerHTML = `<img src="${lastDrawing}" style="width:84px; height:84px; object-fit:contain; border-radius:10px;" alt="Iyong Sulat">`;
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+
+</body></html>

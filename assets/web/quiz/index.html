@@ -1,0 +1,1581 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Pagtatasa Level 3</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --error: #EF4444;
+      --error-light: #FEF2F2;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-baybayin {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .notif-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.4);
+    }
+
+    /* ── QUIZ HEADER SECTION ── */
+    .quiz-header-section {
+      background: var(--navy);
+      padding: 0 20px 20px;
+      position: relative;
+    }
+
+    .quiz-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quiz-level-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .quiz-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .quiz-header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .score-tracker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    .score-correct {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #4ADE80;
+    }
+
+    .score-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .score-wrong {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #F87171;
+    }
+
+    .quiz-counters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .question-counter {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(245, 200, 66, 0.15);
+      border: 1px solid rgba(245, 200, 66, 0.3);
+      border-radius: 20px;
+      padding: 5px 10px;
+    }
+
+    .counter-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.5px;
+    }
+
+    .counter-value {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 5px 10px;
+      transition: background 0.3s;
+    }
+
+    .timer-badge.warning {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      animation: timer-pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes timer-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15); }
+    }
+
+    .timer-icon {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .timer-value {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--white);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .timer-badge.warning .timer-value {
+      color: #F87171;
+    }
+
+    /* Progress bar */
+    .quiz-progress-wrap {
+      margin-top: 4px;
+    }
+
+    .quiz-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .quiz-progress-text {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .quiz-progress-pct {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .quiz-progress-track {
+      height: 6px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      width: 30%;
+      transition: width 0.6s ease;
+      position: relative;
+    }
+
+    .quiz-progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 16px;
+      height: 100%;
+      background: rgba(255,255,255,0.4);
+      border-radius: 0 20px 20px 0;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 20px 16px 100px;
+      flex: 1;
+    }
+
+    /* ── FLASHCARD TOGGLE ── */
+    .mode-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .mode-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      border: 1.5px solid rgba(26, 31, 78, 0.12);
+      border-radius: 20px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      font-family: BayFont, 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .mode-toggle-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 10px rgba(201, 151, 43, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .mode-toggle-btn i {
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1.5px solid rgba(26, 31, 78, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(26, 31, 78, 0.06);
+    }
+
+    .toggle-option {
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 18px;
+      margin: 2px;
+    }
+
+    .toggle-option.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .toggle-option:hover:not(.active) {
+      background: rgba(26, 31, 78, 0.06);
+    }
+
+    /* ── QUIZ CARD ── */
+    .quiz-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 8px 32px rgba(26, 31, 78, 0.1), 0 2px 8px rgba(26, 31, 78, 0.06);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(201, 151, 43, 0.12);
+    }
+
+    .quiz-card-deco {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 100px;
+      font-family: BayFont, serif;
+      color: rgba(201, 151, 43, 0.05);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .quiz-card-deco-left {
+      position: absolute;
+      bottom: -15px;
+      left: -15px;
+      font-size: 70px;
+      font-family: BayFont, serif;
+      color: rgba(26, 31, 78, 0.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .quiz-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(201, 151, 43, 0.1);
+      border: 1px solid rgba(201, 151, 43, 0.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 20px;
+    }
+
+    .baybayin-character-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(135deg, var(--cream) 0%, #FEF9EC 100%);
+      border-radius: 24px;
+      border: 2px solid rgba(201, 151, 43, 0.25);
+      box-shadow: 0 4px 20px rgba(201, 151, 43, 0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+      position: relative;
+    }
+
+    .baybayin-char-main {
+      font-size: 80px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      line-height: 1;
+      user-select: none;
+      filter: drop-shadow(0 2px 4px rgba(26, 31, 78, 0.15));
+    }
+
+    .char-hint-dot {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .char-hint-dot:hover {
+      transform: scale(1.1);
+      box-shadow: 0 3px 10px rgba(201, 151, 43, 0.4);
+    }
+
+    .char-hint-dot i {
+      font-size: 10px;
+      color: var(--white);
+    }
+
+    .quiz-question-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question-sub {
+      font-size: 12px;
+      color: var(--slate);
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+
+    /* ── ANSWER GRID ── */
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .answer-btn {
+      background: var(--white);
+      border: 2px solid rgba(26, 31, 78, 0.1);
+      border-radius: 16px;
+      padding: 16px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .answer-btn:hover:not(.selected):not(.correct):not(.wrong) {
+      border-color: rgba(201, 151, 43, 0.4);
+      background: rgba(201, 151, 43, 0.04);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.12);
+    }
+
+    .answer-btn:active:not(.selected):not(.correct):not(.wrong) {
+      transform: translateY(0);
+    }
+
+    .answer-btn.selected {
+      background: linear-gradient(135deg, rgba(201, 151, 43, 0.12) 0%, rgba(245, 200, 66, 0.15) 100%);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 151, 43, 0.15), 0 4px 16px rgba(201, 151, 43, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.correct {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+    }
+
+    .answer-btn.wrong {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FEE2E2 100%);
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .answer-letter {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--navy);
+      transition: color 0.2s ease;
+    }
+
+    .answer-btn.selected .answer-letter {
+      color: var(--gold);
+    }
+
+    .answer-btn.correct .answer-letter {
+      color: #15803D;
+    }
+
+    .answer-btn.wrong .answer-letter {
+      color: var(--error);
+    }
+
+    .answer-romaji {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--slate-light);
+      letter-spacing: 0.5px;
+    }
+
+    .answer-btn.selected .answer-romaji {
+      color: var(--amber);
+    }
+
+    .answer-state-icon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .answer-btn.selected .answer-state-icon {
+      background: var(--gold);
+      color: var(--white);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .answer-btn.correct .answer-state-icon {
+      background: var(--success);
+      color: var(--white);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .answer-btn.wrong .answer-state-icon {
+      background: var(--error);
+      color: var(--white);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Feedback banner */
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: all 0.3s ease;
+    }
+
+    .feedback-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feedback-banner.correct-fb {
+      background: var(--success-light);
+      border: 1.5px solid #A7F3D0;
+    }
+
+    .feedback-banner.wrong-fb {
+      background: var(--error-light);
+      border: 1.5px solid #FECACA;
+    }
+
+    .feedback-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .feedback-text {
+      flex: 1;
+    }
+
+    .feedback-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 1px;
+    }
+
+    .correct-fb .feedback-title { color: #15803D; }
+    .wrong-fb .feedback-title { color: #B91C1C; }
+
+    .feedback-desc {
+      font-size: 11px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* ── NEXT BUTTON ── */
+    .next-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 4px 16px rgba(201, 151, 43, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 151, 43, 0.4);
+    }
+
+    .next-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.3);
+    }
+
+    .next-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 4px 16px rgba(201, 151, 43, 0.15);
+    }
+
+    .next-btn i {
+      font-size: 14px;
+    }
+
+    /* ── FLASHCARD LINK ── */
+    .flashcard-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flashcard-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      border: 1px solid rgba(26, 31, 78, 0.1);
+      background: var(--white);
+    }
+
+    .flashcard-link:hover {
+      color: var(--gold);
+      border-color: rgba(201, 151, 43, 0.3);
+      background: rgba(201, 151, 43, 0.04);
+      transform: translateY(-1px);
+    }
+
+    .flashcard-link i {
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── XP POPUP ── */
+    .xp-popup {
+      position: fixed;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(201, 151, 43, 0.4);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    .xp-popup.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .xp-popup.hide {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-30px);
+    }
+
+    /* ── RESULT OVERLAY ── */
+    .result-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 31, 78, 0.7);
+      z-index: 400;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .result-overlay.visible {
+      display: flex;
+    }
+
+    .result-sheet {
+      background: var(--white);
+      border-radius: 28px 28px 0 0;
+      padding: 32px 24px 40px;
+      width: 430px;
+      max-width: 100%;
+      text-align: center;
+      animation: slide-up 0.4s ease;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .result-emoji {
+      font-size: 60px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .result-sub {
+      font-size: 14px;
+      color: var(--slate);
+      margin-bottom: 24px;
+    }
+
+    .result-stats {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .result-stat-box {
+      flex: 1;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 16px 10px;
+      border: 1.5px solid rgba(201, 151, 43, 0.15);
+    }
+
+    .result-stat-val {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--navy);
+      display: block;
+    }
+
+    .result-stat-lbl {
+      font-size: 11px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .result-btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(201, 151, 43, 0.3);
+      margin-bottom: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .result-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 151, 43, 0.4);
+    }
+
+    .result-btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--slate);
+      border: 1.5px solid rgba(26,31,78,0.12);
+      border-radius: 16px;
+      padding: 14px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .result-btn-secondary:hover {
+      border-color: rgba(26,31,78,0.25);
+      background: rgba(26,31,78,0.03);
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <div class="logo-baybayin">ᜐ</div>
+        <div class="logo-text">
+          <span class="logo-title">Sulat Baybayin</span>
+          <span class="logo-subtitle">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="notif-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+      </div>
+    </div>
+
+    <!-- QUIZ HEADER -->
+    <div class="quiz-header-section">
+      <div class="quiz-header-row">
+        <div class="quiz-header-left">
+          <span class="quiz-level-label">📋 Pagtatasa</span>
+          <span class="quiz-title">Antas 3 – Trace It</span>
+        </div>
+        <div class="quiz-header-meta">
+          <div class="score-tracker">
+            <div class="score-correct">
+              <i class="fas fa-check"></i>
+              <span id="score-correct-count">2</span>
+            </div>
+            <div class="score-divider"></div>
+            <div class="score-wrong">
+              <i class="fas fa-times"></i>
+              <span id="score-wrong-count">0</span>
+            </div>
+          </div>
+          <div class="quiz-counters">
+            <div class="question-counter">
+              <span class="counter-label">Tanong</span>
+              <span class="counter-value" id="question-counter">3 / 10</span>
+            </div>
+            <div class="timer-badge" id="timer-badge">
+              <i class="fas fa-clock timer-icon"></i>
+              <span class="timer-value" id="timer-display">0:45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-labels">
+          <span class="quiz-progress-text">PATO NG PAGTATASA</span>
+          <span class="quiz-progress-pct" id="progress-pct">30% kumpleto</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- MODE TOGGLE -->
+      <div class="mode-toggle-row">
+        <button class="mode-toggle-btn" id="mode-toggle-btn">
+          <i class="fas fa-layer-group"></i>
+          <span>Flashcard Mode</span>
+        </button>
+        <div class="toggle-switch">
+          <div class="toggle-option active" id="toggle-quiz" onclick="switchMode('quiz')">Quiz</div>
+          <div class="toggle-option" id="toggle-flash" onclick="switchMode('flash')">Flashcard</div>
+        </div>
+      </div>
+
+      <!-- QUIZ CARD -->
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-card-deco">ᜋ</div>
+        <div class="quiz-card-deco-left">ᜊ</div>
+
+        <div class="quiz-type-tag">
+          <i class="fas fa-eye"></i>
+          Kilalanin ang Karakter
+        </div>
+
+        <div class="baybayin-character-display">
+          <span class="baybayin-char-main" id="current-char">ᜋ</span>
+          <div class="char-hint-dot" id="hint-btn" title="Pahiwatig">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+        </div>
+
+        <div class="quiz-question-text" id="quiz-question">Anong tunog ang karakter na ito?</div>
+        <div class="quiz-question-sub" id="quiz-question-sub">"What sound does this character make?"</div>
+      </div>
+
+      <!-- FEEDBACK BANNER -->
+      <div class="feedback-banner" id="feedback-banner">
+        <div class="feedback-icon" id="feedback-icon">✅</div>
+        <div class="feedback-text">
+          <div class="feedback-title" id="feedback-title">Tama!</div>
+          <div class="feedback-desc" id="feedback-desc">Ang 'ᜋ' ay may tunog na 'MA'. Magaling!</div>
+        </div>
+      </div>
+
+      <!-- ANSWER GRID -->
+      <div class="answer-grid" id="answer-grid">
+        <button class="answer-btn" data-value="MA" onclick="selectAnswer(this)">
+          <div class="answer-state-icon"><i class="fas fa-check" id="icon-ma"></i></div>
+          <span class="answer-letter">MA</span>
+          <span class="answer-romaji">ma</span>
+        </button>
+        <button class="answer-btn" data-value="BA" onclick="selectAnswer(this)">
+          <div class="answer-state-icon"><i class="fas fa-check" id="icon-ba"></i></div>
+          <span class="answer-letter">BA</span>
+          <span class="answer-romaji">ba</span>
+        </button>
+        <button class="answer-btn" data-value="NA" onclick="selectAnswer(this)">
+          <div class="answer-state-icon"><i class="fas fa-check" id="icon-na"></i></div>
+          <span class="answer-letter">NA</span>
+          <span class="answer-romaji">na</span>
+        </button>
+        <button class="answer-btn" data-value="SA" onclick="selectAnswer(this)">
+          <div class="answer-state-icon"><i class="fas fa-check" id="icon-sa"></i></div>
+          <span class="answer-letter">SA</span>
+          <span class="answer-romaji">sa</span>
+        </button>
+      </div>
+
+      <!-- NEXT BUTTON -->
+      <button class="next-btn" id="next-btn" disabled="" onclick="nextQuestion()">
+        <span>Susunod</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <!-- FLASHCARD LINK -->
+      <div class="flashcard-link-row">
+        <a class="flashcard-link" href="#" onclick="switchMode('flash'); return false;">
+          <i class="fas fa-clone"></i>
+          Lumipat sa Flashcard Mode
+        </a>
+      </div>
+
+    </div>
+
+    <!-- XP POPUP -->
+    <div class="xp-popup" id="xp-popup">
+      <i class="fas fa-star"></i>
+      <span>+10 XP</span>
+    </div>
+
+    <!-- RESULT OVERLAY -->
+    <div class="result-overlay" id="result-overlay">
+      <div class="result-sheet">
+        <span class="result-emoji">🎉</span>
+        <div class="result-title">Pagtatasa Tapos!</div>
+        <div class="result-sub">Napakahusay mo, Juan! Level 3 kumpleto.</div>
+        <div class="result-stats">
+          <div class="result-stat-box">
+            <span class="result-stat-val" id="final-correct">8</span>
+            <span class="result-stat-lbl">Tama</span>
+          </div>
+          <div class="result-stat-box">
+            <span class="result-stat-val" id="final-wrong">2</span>
+            <span class="result-stat-lbl">Mali</span>
+          </div>
+          <div class="result-stat-box">
+            <span class="result-stat-val" id="final-xp">+80</span>
+            <span class="result-stat-lbl">XP</span>
+          </div>
+        </div>
+        <button class="result-btn-primary" id="btnGoToResults">
+          Tingnan ang Detalyadong Resulta at Badges →
+        </button>
+        <button class="result-btn-secondary" id="btnGoToDashboard">
+          Bumalik sa Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+      </a>
+      <a class="nav-item active">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    // ── Quiz Data ──
+    const questions = [
+      { char: 'ᜀ', sound: 'A',  options: ['A', 'E', 'I', 'O'],  hint: "Ito ang unang patinig sa Baybayin." },
+      { char: 'ᜊ', sound: 'BA', options: ['BA', 'KA', 'DA', 'GA'], hint: "Ang tunog na ito ay nagsisimula sa letra B." },
+      { char: 'ᜋ', sound: 'MA', options: ['MA', 'BA', 'NA', 'SA'], hint: "Ang tunog na ito ay nagsisimula sa letra M." },
+      { char: 'ᜃ', sound: 'KA', options: ['KA', 'HA', 'LA', 'PA'], hint: "Ang tunog na ito ay katulad ng 'Ka-on'." },
+      { char: 'ᜆ', sound: 'TA', options: ['TA', 'NA', 'DA', 'SA'], hint: "Ang tunog na ito ay nagsisimula sa letra T." },
+      { char: 'ᜈ', sound: 'NA', options: ['NA', 'MA', 'LA', 'BA'], hint: "Ang tunog na ito ay katulad ng Filipino 'Na'." },
+      { char: 'ᜎ', sound: 'LA', options: ['LA', 'RA', 'WA', 'GA'], hint: "Ang tunog na ito ay nagsisimula sa letra L." },
+      { char: 'ᜉ', sound: 'PA', options: ['PA', 'BA', 'FA', 'TA'], hint: "Ang tunog na ito ay katulad ng 'Pag'." },
+      { char: 'ᜐ', sound: 'SA', options: ['SA', 'HA', 'ZA', 'GA'], hint: "Ang unang letra ng 'Sulat Baybayin'." },
+      { char: 'ᜄ', sound: 'GA', options: ['GA', 'KA', 'HA', 'JA'], hint: "Ang tunog na ito ay nagsisimula sa letra G." },
+    ];
+
+    let currentQuestion = 2; // Start at question 3 (index 2) to match the design
+    let correctCount = 2;
+    let wrongCount = 0;
+    let selectedAnswer = null;
+    let answered = false;
+    let timerSeconds = 45;
+    let timerInterval = null;
+    let currentMode = 'quiz';
+
+    // Init
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('quiz-progress-fill').style.width = '30%';
+      }, 300);
+      loadQuestion(currentQuestion);
+      startTimer();
+    });
+
+    function loadQuestion(idx) {
+      const q = questions[idx];
+      document.getElementById('current-char').textContent = q.char;
+      document.querySelector('.quiz-card-deco').textContent = q.char;
+
+      selectedAnswer = null;
+      answered = false;
+
+      // Shuffle options
+      const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+      const btns = document.querySelectorAll('.answer-btn');
+      btns.forEach((btn, i) => {
+        btn.className = 'answer-btn';
+        btn.dataset.value = shuffled[i];
+        btn.disabled = false;
+        btn.querySelector('.answer-letter').textContent = shuffled[i];
+        btn.querySelector('.answer-romaji').textContent = shuffled[i].toLowerCase();
+        const icon = btn.querySelector('.answer-state-icon i');
+        icon.className = 'fas fa-check';
+      });
+
+      // Update counters
+      document.getElementById('question-counter').textContent = `${idx + 1} / ${questions.length}`;
+      document.getElementById('score-correct-count').textContent = correctCount;
+      document.getElementById('score-wrong-count').textContent = wrongCount;
+      const pct = Math.round((idx / questions.length) * 100);
+      document.getElementById('quiz-progress-fill').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '% kumpleto';
+
+      // Hide feedback
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner';
+
+      // Disable next
+      document.getElementById('next-btn').disabled = true;
+
+      // Reset timer
+      resetTimer();
+    }
+
+    function selectAnswer(btn) {
+      if (answered) return;
+      answered = true;
+      selectedAnswer = btn.dataset.value;
+      stopTimer();
+
+      const q = questions[currentQuestion];
+      const correct = q.sound;
+      const allBtns = document.querySelectorAll('.answer-btn');
+
+      allBtns.forEach(b => { b.disabled = true; });
+
+      if (selectedAnswer === correct) {
+        if (window.BaybayinApp) BaybayinApp.playSound('correct');
+        btn.className = 'answer-btn correct';
+        const icon = btn.querySelector('.answer-state-icon i');
+        icon.className = 'fas fa-check';
+        correctCount++;
+        showFeedback(true, correct);
+        showXP();
+      } else {
+        if (window.BaybayinApp) BaybayinApp.playSound('error');
+        btn.className = 'answer-btn wrong';
+        const icon = btn.querySelector('.answer-state-icon i');
+        icon.className = 'fas fa-times';
+        wrongCount++;
+        // Show correct answer
+        allBtns.forEach(b => {
+          if (b.dataset.value === correct) {
+            b.className = 'answer-btn correct';
+          }
+        });
+        showFeedback(false, correct);
+      }
+
+      document.getElementById('score-correct-count').textContent = correctCount;
+      document.getElementById('score-wrong-count').textContent = wrongCount;
+      document.getElementById('next-btn').disabled = false;
+    }
+
+    function showFeedback(isCorrect, correct) {
+      const banner = document.getElementById('feedback-banner');
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const desc = document.getElementById('feedback-desc');
+      const q = questions[currentQuestion];
+
+      if (isCorrect) {
+        banner.className = 'feedback-banner correct-fb visible';
+        icon.textContent = '✅';
+        title.textContent = 'Tama! Mahusay!';
+        desc.textContent = `Ang '${q.char}' ay may tunog na '${correct}'. Patuloy nang ganyan!`;
+      } else {
+        banner.className = 'feedback-banner wrong-fb visible';
+        icon.textContent = '❌';
+        title.textContent = 'Mali, pero okay lang!';
+        desc.textContent = `Ang tamang sagot ay '${correct}'. Subukan ulit!`;
+      }
+    }
+
+    function showXP() {
+      const popup = document.getElementById('xp-popup');
+      popup.className = 'xp-popup show';
+      setTimeout(() => {
+        popup.className = 'xp-popup hide';
+        setTimeout(() => { popup.className = 'xp-popup'; }, 400);
+      }, 1500);
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion >= questions.length) {
+        // Show result
+        document.getElementById('final-correct').textContent = correctCount;
+        document.getElementById('final-wrong').textContent = wrongCount;
+        document.getElementById('final-xp').textContent = '+' + (correctCount * 10);
+        document.getElementById('result-overlay').className = 'result-overlay visible';
+        stopTimer();
+        if (window.BaybayinApp) BaybayinApp.playSound('success');
+
+        try {
+          const quizResult = {
+            correct: correctCount,
+            wrong: wrongCount,
+            total: questions.length,
+            scorePct: Math.round((correctCount / questions.length) * 100),
+            xp: correctCount * 10
+          };
+          sessionStorage.setItem('baybayin_last_quiz', JSON.stringify(quizResult));
+        } catch (e) {}
+
+        const btnRes = document.getElementById('btnGoToResults');
+        if (btnRes) {
+          btnRes.onclick = () => {
+            if (window.BaybayinApp) BaybayinApp.playSound('click');
+            window.location.href = '../results/index.html';
+          };
+        }
+
+        const btnDash = document.getElementById('btnGoToDashboard');
+        if (btnDash) {
+          btnDash.onclick = () => {
+            if (window.BaybayinApp) BaybayinApp.playSound('click');
+            window.location.href = '../home/index.html';
+          };
+        }
+        return;
+      }
+      loadQuestion(currentQuestion);
+    }
+
+    function closeResult() {
+      document.getElementById('result-overlay').className = 'result-overlay';
+    }
+
+    // Timer
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds < 0) timerSeconds = 0;
+        updateTimerDisplay();
+        if (timerSeconds === 0 && !answered) {
+          timeUp();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timerSeconds = 45;
+      updateTimerDisplay();
+      startTimer();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timer-display').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+      const badge = document.getElementById('timer-badge');
+      if (timerSeconds <= 10) {
+        badge.className = 'timer-badge warning';
+      } else {
+        badge.className = 'timer-badge';
+      }
+    }
+
+    function timeUp() {
+      if (!answered) {
+        answered = true;
+        stopTimer();
+        const q = questions[currentQuestion];
+        const allBtns = document.querySelectorAll('.answer-btn');
+        allBtns.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.value === q.sound) {
+            b.className = 'answer-btn correct';
+          }
+        });
+        wrongCount++;
+        document.getElementById('score-wrong-count').textContent = wrongCount;
+        showFeedback(false, q.sound);
+        document.getElementById('next-btn').disabled = false;
+      }
+    }
+
+    // Mode switch
+    function switchMode(mode) {
+      currentMode = mode;
+      const quizToggle = document.getElementById('toggle-quiz');
+      const flashToggle = document.getElementById('toggle-flash');
+      if (mode === 'quiz') {
+        quizToggle.className = 'toggle-option active';
+        flashToggle.className = 'toggle-option';
+        document.getElementById('answer-grid').style.display = 'grid';
+        document.getElementById('quiz-question').textContent = 'Anong tunog ang karakter na ito?';
+        document.getElementById('quiz-question-sub').textContent = '"What sound does this character make?"';
+      } else {
+        quizToggle.className = 'toggle-option';
+        flashToggle.className = 'toggle-option active';
+        document.getElementById('answer-grid').style.display = 'none';
+        document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
+        document.getElementById('quiz-question-sub').textContent = '"Tap the character to reveal the answer"';
+        document.getElementById('quiz-card').style.cursor = 'pointer';
+      }
+    }
+
+    // Flashcard flip
+    document.getElementById('quiz-card').addEventListener('click', function() {
+      if (currentMode === 'flash') {
+        const charEl = document.getElementById('current-char');
+        const q = questions[currentQuestion];
+        if (charEl.textContent === q.char) {
+          charEl.textContent = q.sound;
+          charEl.style.fontSize = '48px';
+          charEl.style.fontFamily = "'Poppins', sans-serif";
+          charEl.style.color = 'var(--gold)';
+          document.getElementById('quiz-question').textContent = `Tunog: "${q.sound}"`;
+        } else {
+          charEl.textContent = q.char;
+          charEl.style.fontSize = '80px';
+          charEl.style.fontFamily = 'serif';
+          charEl.style.color = 'var(--navy)';
+          document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
+        }
+      }
+    });
+
+    // Hint
+    document.getElementById('hint-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      const q = questions[currentQuestion];
+      const fb = document.getElementById('feedback-banner');
+      document.getElementById('feedback-icon').textContent = '💡';
+      document.getElementById('feedback-title').textContent = 'Pahiwatig';
+      document.getElementById('feedback-desc').textContent = q.hint;
+      fb.className = 'feedback-banner correct-fb visible';
+    });
+
+    // Nav interaction
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.nav-active-dot').forEach(d => d.remove());
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    // Mode toggle button
+    document.getElementById('mode-toggle-btn').addEventListener('click', function() {
+      const newMode = currentMode === 'quiz' ? 'flash' : 'quiz';
+      switchMode(newMode);
+    });
+  </script>
+
+</body></html>

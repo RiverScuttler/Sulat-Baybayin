@@ -1,0 +1,37 @@
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-italic.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-italic.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-italic.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-italic.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/poppins-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:800;font-display:swap;src:url(fonts/poppins-latin-800-italic.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/poppins-latin-900-normal.woff2) format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:900;font-display:swap;src:url(fonts/poppins-latin-900-italic.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:BayFont;src:url(fonts/NotoSansTagalog.ttf);unicode-range:U+1700-171F;}
+/* Responsive fit for real phone viewports (including 360 x 800). */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;height:100%!important;min-height:100vh!important;min-height:100dvh!important;margin:0!important;background:#fff!important;overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.phone-frame{width:100%!important;max-width:100%!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;border-radius:0!important;box-shadow:none!important}
+.bottom-nav{width:100%!important;left:0!important;right:0!important;transform:none!important;padding-left:max(4px,env(safe-area-inset-left))!important;padding-right:max(4px,env(safe-area-inset-right))!important;padding-bottom:max(22px,env(safe-area-inset-bottom))!important}
+.modal-sheet,.result-sheet,.bottom-sheet,.character-sheet,.quiz-sheet{width:100%!important;max-width:100%!important}
+.overlay,.ref-overlay,#confettiCanvas{width:100%!important;max-width:100%!important;left:0!important;transform:none!important}
+.detail-sheet{width:100%!important;max-width:100%!important;left:0!important;transform:translateY(100%)!important}
+.detail-sheet.open{transform:translateY(0)!important}
+@media (max-width:380px){
+  .top-bar{padding-left:14px!important;padding-right:14px!important}
+  .greeting-section,.content-area,.main-content{padding-left:14px!important;padding-right:14px!important}
+  .hero-header{padding-left:16px!important;padding-right:16px!important}
+  .card-sheet{border-radius:22px 22px 0 0!important}
+  .bottom-section{padding-left:20px!important;padding-right:20px!important}
+  .center-glow{width:min(300px,90vw)!important;height:min(300px,90vw)!important}
+  .hero-ring-outer{width:180px!important;height:180px!important}
+  .hero-ring-mid{width:144px!important;height:144px!important}
+  .hero-char-badge{width:112px!important;height:112px!important}
+  .nav-item{min-width:48px!important;padding-left:6px!important;padding-right:6px!important}
+}

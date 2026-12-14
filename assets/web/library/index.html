@@ -1,0 +1,1507 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Karakter na Baybayin</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --locked: #CBD5E1;
+      --locked-bg: #F1F5F9;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-baybayin {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.4);
+    }
+
+    /* ── LIBRARY HEADER ── */
+    .library-header {
+      background: var(--navy);
+      padding: 4px 20px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .library-header-deco {
+      position: absolute;
+      right: 10px;
+      top: -10px;
+      font-size: 80px;
+      color: rgba(245, 200, 66, 0.07);
+      font-family: BayFont, serif;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+
+    .library-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .library-title-baybayin {
+      font-family: BayFont, serif;
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .library-subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-wrap {
+      background: var(--navy);
+      padding: 0 16px 0;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 11px 16px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--gold-light);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .search-bar i {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .search-bar input {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: BayFont, 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      width: 100%;
+      font-weight: 500;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(255,255,255,0.45);
+    }
+
+    .search-bar .search-clear {
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      transition: color 0.2s;
+    }
+
+    .search-bar .search-clear:hover {
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── FILTER TABS ── */
+    .filter-tabs-wrap {
+      background: var(--navy);
+      padding: 14px 16px 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .filter-tab {
+      flex: 1;
+      padding: 9px 4px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .filter-tab:hover {
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .filter-tab.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.35);
+    }
+
+    .filter-tab .tab-baybayin {
+      display: block;
+      font-family: BayFont, serif;
+      font-size: 13px;
+      line-height: 1.1;
+      margin-bottom: 1px;
+    }
+
+    /* ── NAVY BOTTOM CURVE ── */
+    .navy-curve {
+      background: var(--navy);
+      height: 20px;
+      border-radius: 0 0 0 0;
+      position: relative;
+    }
+
+    .navy-curve::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: var(--cream);
+      border-radius: 24px 24px 0 0;
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      padding: 16px 16px 4px;
+    }
+
+    .stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 7px 12px;
+      box-shadow: 0 2px 8px rgba(26,31,78,0.07);
+      border: 1.5px solid rgba(26,31,78,0.06);
+    }
+
+    .stat-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stat-chip .dot.green { background: var(--success); }
+    .stat-chip .dot.yellow { background: var(--gold-light); }
+    .stat-chip .dot.grey { background: var(--locked); }
+
+    .stat-chip span {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .stat-chip small {
+      font-size: 10px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* ── MAIN GRID AREA ── */
+    .main-content {
+      padding: 0 12px 110px;
+    }
+
+    .section-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      margin: 16px 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(201,151,43,0.3) 0%, transparent 100%);
+      border-radius: 2px;
+    }
+
+    /* ── CHARACTER GRID ── */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .char-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 2px 8px rgba(26,31,78,0.07);
+      border: 1.5px solid transparent;
+    }
+
+    .char-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26,31,78,0.12);
+      border-color: rgba(201, 151, 43, 0.3);
+    }
+
+    .char-card:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .char-card.selected {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.2), 0 4px 16px rgba(201,151,43,0.2);
+      transform: translateY(-2px);
+    }
+
+    .char-card.mastered {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .char-card.mastered.selected {
+      border-color: var(--gold);
+    }
+
+    .char-symbol {
+      font-family: BayFont, serif;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .char-card.in-progress .char-symbol { color: var(--navy); }
+    .char-card.mastered .char-symbol { color: #166534; }
+    .char-card.locked-char .char-symbol { color: var(--locked); }
+
+    .char-roman {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    .char-card.locked-char .char-roman { color: var(--slate-light); }
+
+    .mastery-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--white);
+    }
+
+    .mastery-dot.green { background: var(--success); }
+    .mastery-dot.yellow { background: var(--gold-light); }
+    .mastery-dot.grey { background: var(--locked); }
+
+    /* ── BOTTOM SHEET OVERLAY ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 48, 0.55);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      width: 430px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── DETAIL BOTTOM SHEET ── */
+    .detail-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 430px;
+      background: var(--white);
+      border-radius: 28px 28px 0 0;
+      z-index: 400;
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 -8px 40px rgba(26,31,78,0.18);
+      overflow: hidden;
+    }
+
+    .detail-sheet.open {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    .sheet-inner {
+      padding: 16px 20px 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .sheet-char-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      background: linear-gradient(135deg, var(--cream) 0%, #FEF3C7 100%);
+      border-radius: 20px;
+      border: 2px solid rgba(201,151,43,0.3);
+      box-shadow: 0 4px 16px rgba(201,151,43,0.15);
+    }
+
+    .sheet-char-symbol {
+      font-family: BayFont, serif;
+      font-size: 56px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .sheet-char-info {
+      flex: 1;
+      padding-left: 16px;
+      padding-top: 4px;
+    }
+
+    .sheet-char-type {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .sheet-char-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .sheet-mastery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sheet-mastery-badge.mastered {
+      background: var(--success-light);
+      color: #15803D;
+    }
+
+    .sheet-mastery-badge.in-progress {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .sheet-mastery-badge.locked {
+      background: var(--locked-bg);
+      color: var(--slate);
+    }
+
+    .sheet-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--locked-bg);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate);
+      font-size: 13px;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .sheet-close:hover {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    .sheet-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .sheet-section-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    /* ── KUDLIT ROW ── */
+    .kudlit-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kudlit-card {
+      flex: 1;
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid rgba(201,151,43,0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .kudlit-card:hover {
+      border-color: var(--gold);
+      background: #FEF3C7;
+      transform: translateY(-1px);
+    }
+
+    .kudlit-card.base {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    }
+
+    .kudlit-symbol {
+      font-family: BayFont, serif;
+      font-size: 30px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .kudlit-sound {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .kudlit-meaning {
+      font-size: 9.5px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* ── EXAMPLE WORD ── */
+    .example-wrap {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .example-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .example-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .example-word-baybayin {
+      font-family: BayFont, serif;
+      font-size: 28px;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .example-word-roman {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--white);
+    }
+
+    .example-translation {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1px;
+    }
+
+    .example-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .example-play-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.05);
+    }
+
+    /* ── PRACTICE BUTTON ── */
+    .practice-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 16px rgba(201,151,43,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .practice-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,151,43,0.45);
+    }
+
+    .practice-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 8px rgba(201,151,43,0.3);
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      gap: 12px;
+    }
+
+    .empty-state.visible {
+      display: flex;
+    }
+
+    .empty-char {
+      font-family: BayFont, serif;
+      font-size: 56px;
+      color: var(--locked);
+    }
+
+    .empty-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .empty-sub {
+      font-size: 13px;
+      color: var(--slate);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <div class="logo-baybayin">ᜐ</div>
+        <div class="logo-text">
+          <span class="logo-title">Sulat Baybayin</span>
+          <span class="logo-subtitle">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="notif-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+      </div>
+    </div>
+
+    <!-- LIBRARY HEADER -->
+    <div class="library-header">
+      <div class="library-header-deco">ᜃᜊᜆ</div>
+      <span class="library-title-baybayin">ᜃᜇᜃᜆᜒᜇ᜔</span>
+      <h1 class="library-title">Karakter na Baybayin</h1>
+      <p class="library-subtitle">Pag-aralan ang bawat karakter at kudlit</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap" style="padding: 14px 16px 0;">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Maghanap ng karakter (hal. 'Ka', 'Ba')…">
+        <i class="fas fa-times search-clear" id="searchClear"></i>
+      </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs-wrap">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">
+          <span class="tab-baybayin">ᜎ</span>
+          Lahat
+        </button>
+        <button class="filter-tab" data-filter="patinig">
+          <span class="tab-baybayin">ᜀ</span>
+          Patinig
+        </button>
+        <button class="filter-tab" data-filter="katinig">
+          <span class="tab-baybayin">ᜊ</span>
+          Katinig
+        </button>
+        <button class="filter-tab" data-filter="kudlit">
+          <span class="tab-baybayin">᜔</span>
+          Kudlit
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVY CURVE TRANSITION -->
+    <div class="navy-curve"></div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="dot green"></div>
+        <span>12</span>
+        <small>Naisakatuparan</small>
+      </div>
+      <div class="stat-chip">
+        <div class="dot yellow"></div>
+        <span>5</span>
+        <small>Sa Proseso</small>
+      </div>
+      <div class="stat-chip">
+        <div class="dot grey"></div>
+        <span>17</span>
+        <small>Naka-lock</small>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- VOWELS SECTION -->
+      <div class="section-label" id="patinig-label">Mga Patinig — Vowels</div>
+      <div class="char-grid" id="patinig-grid">
+        <!-- A – mastered -->
+        <div class="char-card mastered" data-id="a" data-type="patinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜀ</div>
+          <div class="char-roman">A</div>
+        </div>
+        <!-- E/I – mastered -->
+        <div class="char-card mastered" data-id="e" data-type="patinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜁ</div>
+          <div class="char-roman">E / I</div>
+        </div>
+        <!-- O/U – in progress -->
+        <div class="char-card in-progress" data-id="o" data-type="patinig">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜂ</div>
+          <div class="char-roman">O / U</div>
+        </div>
+      </div>
+
+      <!-- CONSONANTS SECTION -->
+      <div class="section-label" id="katinig-label">Mga Katinig — Consonants</div>
+      <div class="char-grid" id="katinig-grid">
+        <!-- BA – mastered -->
+        <div class="char-card mastered" data-id="ba" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜊ</div>
+          <div class="char-roman">BA</div>
+        </div>
+        <!-- KA – mastered -->
+        <div class="char-card mastered" data-id="ka" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜃ</div>
+          <div class="char-roman">KA</div>
+        </div>
+        <!-- DA/RA – mastered -->
+        <div class="char-card mastered" data-id="da" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜇ</div>
+          <div class="char-roman">DA / RA</div>
+        </div>
+        <!-- GA – mastered -->
+        <div class="char-card mastered" data-id="ga" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜄ</div>
+          <div class="char-roman">GA</div>
+        </div>
+        <!-- HA – mastered -->
+        <div class="char-card mastered" data-id="ha" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜑ</div>
+          <div class="char-roman">HA</div>
+        </div>
+        <!-- LA – mastered -->
+        <div class="char-card mastered" data-id="la" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜎ</div>
+          <div class="char-roman">LA</div>
+        </div>
+        <!-- MA – mastered -->
+        <div class="char-card mastered" data-id="ma" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜋ</div>
+          <div class="char-roman">MA</div>
+        </div>
+        <!-- NA – mastered -->
+        <div class="char-card mastered" data-id="na" data-type="katinig">
+          <div class="mastery-dot green"></div>
+          <div class="char-symbol">ᜈ</div>
+          <div class="char-roman">NA</div>
+        </div>
+        <!-- NGA – in progress -->
+        <div class="char-card in-progress" data-id="nga" data-type="katinig">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜅ</div>
+          <div class="char-roman">NGA</div>
+        </div>
+        <!-- PA – in progress -->
+        <div class="char-card in-progress" data-id="pa" data-type="katinig">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜉ</div>
+          <div class="char-roman">PA</div>
+        </div>
+        <!-- SA – in progress -->
+        <div class="char-card in-progress" data-id="sa" data-type="katinig">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜐ</div>
+          <div class="char-roman">SA</div>
+        </div>
+        <!-- TA – in progress -->
+        <div class="char-card in-progress" data-id="ta" data-type="katinig">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜆ</div>
+          <div class="char-roman">TA</div>
+        </div>
+        <!-- WA – locked -->
+        <div class="char-card locked-char" data-id="wa" data-type="katinig">
+          <div class="mastery-dot grey"></div>
+          <div class="char-symbol">ᜏ</div>
+          <div class="char-roman">WA</div>
+        </div>
+        <!-- YA – locked -->
+        <div class="char-card locked-char" data-id="ya" data-type="katinig">
+          <div class="mastery-dot grey"></div>
+          <div class="char-symbol">ᜌ</div>
+          <div class="char-roman">YA</div>
+        </div>
+        <!-- CA/QA – locked -->
+        <div class="char-card locked-char" data-id="ca" data-type="katinig">
+          <div class="mastery-dot grey"></div>
+          <div class="char-symbol">ᜊ</div>
+          <div class="char-roman">CA / QA</div>
+        </div>
+        <!-- reserved locked -->
+        <div class="char-card locked-char" data-id="lock1" data-type="katinig">
+          <div class="mastery-dot grey"></div>
+          <div class="char-symbol">ᜋ</div>
+          <div class="char-roman">MGA</div>
+        </div>
+      </div>
+
+      <!-- KUDLIT SECTION -->
+      <div class="section-label" id="kudlit-label">Mga Kudlit — Diacritics</div>
+      <div class="char-grid" id="kudlit-grid">
+        <!-- Kudlit E/I (above dot) -->
+        <div class="char-card in-progress" data-id="kudlit-i" data-type="kudlit">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜊᜒ</div>
+          <div class="char-roman">BI / BE</div>
+        </div>
+        <!-- Kudlit O/U (below dot) -->
+        <div class="char-card in-progress" data-id="kudlit-u" data-type="kudlit">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜊᜓ</div>
+          <div class="char-roman">BO / BU</div>
+        </div>
+        <!-- Virama / pamudpod – locked -->
+        <div class="char-card locked-char" data-id="kudlit-virama" data-type="kudlit">
+          <div class="mastery-dot grey"></div>
+          <div class="char-symbol">ᜊ᜔</div>
+          <div class="char-roman">B (virama)</div>
+        </div>
+        <!-- KI/KE kudlit -->
+        <div class="char-card in-progress" data-id="kudlit-ki" data-type="kudlit">
+          <div class="mastery-dot yellow"></div>
+          <div class="char-symbol">ᜃᜒ</div>
+          <div class="char-roman">KI / KE</div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-char">ᜐ</div>
+        <div class="empty-text">Walang nahanap</div>
+        <div class="empty-sub">Subukan ang ibang salita o piliin ang ibang kategorya.</div>
+      </div>
+
+      <div style="height: 16px;"></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item" data-nav=".\library\home\index.html">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item active" data-nav="karakter">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item" data-nav="pagsasanay">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+      </a>
+      <a class="nav-item" data-nav="pagtatasa">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item" data-nav="profile">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- DETAIL BOTTOM SHEET -->
+    <div class="detail-sheet" id="detailSheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div class="sheet-char-display">
+            <div class="sheet-char-symbol" id="sheetSymbol">ᜊ</div>
+          </div>
+          <div class="sheet-char-info">
+            <span class="sheet-char-type" id="sheetType">Katinig</span>
+            <div class="sheet-char-title" id="sheetTitle">BA</div>
+            <div class="sheet-mastery-badge mastered" id="sheetMastery">
+              <i class="fas fa-check-circle"></i> Naisakatuparan
+            </div>
+          </div>
+          <button class="sheet-close" id="sheetClose">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="sheet-desc" id="sheetDesc">
+          Ang <strong>BA</strong> ay isa sa mga pangunahing katinig ng Baybayin. Ito ay kinakatawan ng isang bilog na simbolo na may bahagyang kurba sa kanang bahagi. Ginagamit sa simula ng mga salitang tulad ng <em>bata</em> at <em>bahay</em>.
+        </div>
+
+        <div class="sheet-section-label">Mga Kudlit Variation</div>
+        <div class="kudlit-row" id="kudlitRow">
+          <div class="kudlit-card base">
+            <div class="kudlit-symbol" id="kudlit0">ᜊ</div>
+            <div class="kudlit-sound" id="kudlitS0">BA</div>
+            <div class="kudlit-meaning">Base</div>
+          </div>
+          <div class="kudlit-card">
+            <div class="kudlit-symbol" id="kudlit1">ᜊᜒ</div>
+            <div class="kudlit-sound" id="kudlitS1">BI / BE</div>
+            <div class="kudlit-meaning">Kudlit sa itaas</div>
+          </div>
+          <div class="kudlit-card">
+            <div class="kudlit-symbol" id="kudlit2">ᜊᜓ</div>
+            <div class="kudlit-sound" id="kudlitS2">BO / BU</div>
+            <div class="kudlit-meaning">Kudlit sa ibaba</div>
+          </div>
+        </div>
+
+        <div class="sheet-section-label">Halimbawang Salita</div>
+        <div class="example-wrap">
+          <div class="example-left">
+            <span class="example-label">Halimbawa</span>
+            <div class="example-word-baybayin" id="exampleBaybayin">ᜊᜆ</div>
+            <div class="example-word-roman" id="exampleRoman">Bata</div>
+            <div class="example-translation" id="exampleTranslation">Child / Young person</div>
+          </div>
+          <div class="example-play-btn">
+            <i class="fas fa-volume-up"></i>
+          </div>
+        </div>
+
+        <button class="practice-btn" id="practiceBtn">
+          <i class="fas fa-pencil"></i>
+          Magsanay — Practice Now
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ─── Character Data ───
+    const charData = {
+      a:   { symbol: 'ᜀ', title: 'A', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>A</strong> ay ang unang patinig ng Baybayin. Ito ang pundasyon ng lahat ng karakter. Simpleng simbolo ngunit mahalaga sa bawat salita.', kudlits: ['ᜀ','ᜀᜒ','ᜀᜓ'], kudlitSounds: ['A','I / E','O / U'], exBaybayin: 'ᜀᜐᜓ', exRoman: 'Aso', exTrans: 'Dog' },
+      e:   { symbol: 'ᜁ', title: 'E / I', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>E/I</strong> ay ginagamit para sa dalawang tunog na magkauri. Sa Baybayin, ang "e" at "i" ay iisang karakter lamang.', kudlits: ['ᜁ','ᜁᜒ','ᜁᜓ'], kudlitSounds: ['I / E','—','—'], exBaybayin: 'ᜁᜐᜇ᜔', exRoman: 'Isd​a', exTrans: 'Fish' },
+      o:   { symbol: 'ᜂ', title: 'O / U', type: 'Patinig', mastery: 'in-progress', desc: 'Ang <strong>O/U</strong> ay ang ikatlong patinig ng Baybayin. Tulad ng E/I, ang dalawang tunog ay iisang simbolo sa tradisyunal na pagsulat.', kudlits: ['ᜂ','ᜂᜒ','ᜂᜓ'], kudlitSounds: ['O / U','—','—'], exBaybayin: 'ᜂᜎᜓ', exRoman: 'Ulo', exTrans: 'Head' },
+      ba:  { symbol: 'ᜊ', title: 'BA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>BA</strong> ay isa sa mga pangunahing katinig ng Baybayin. Bilog ang hugis at may kurba. Ginagamit sa salitang tulad ng <em>bata</em> at <em>bahay</em>.', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA','BI / BE','BO / BU'], exBaybayin: 'ᜊᜆ', exRoman: 'Bata', exTrans: 'Child / Young person' },
+      ka:  { symbol: 'ᜃ', title: 'KA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>KA</strong> ay isang mahalagang katinig na matatagpuan sa maraming salitang Filipino. Ito ang panimula ng salitang <em>kamay</em> at <em>kalayaan</em>.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE','KO / KU'], exBaybayin: 'ᜃᜋᜌ᜔', exRoman: 'Kamay', exTrans: 'Hand' },
+      da:  { symbol: 'ᜇ', title: 'DA / RA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>DA/RA</strong> ay kinakatawan ng iisang simbolo sa Baybayin. Maaaring maging "da" o "ra" depende sa pagbigkas at posisyon sa salita.', kudlits: ['ᜇ','ᜇᜒ','ᜇᜓ'], kudlitSounds: ['DA / RA','DI / RI','DO / RO'], exBaybayin: 'ᜇᜀᜄ᜔', exRoman: 'Daan', exTrans: 'Road / Path' },
+      ga:  { symbol: 'ᜄ', title: 'GA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>GA</strong> ay isang katinig na may malakas na tunog. Matatagpuan ito sa mga salitang may kaugnayan sa lakas at sigla tulad ng <em>ganda</em>.', kudlits: ['ᜄ','ᜄᜒ','ᜄᜓ'], kudlitSounds: ['GA','GI / GE','GO / GU'], exBaybayin: 'ᜄᜈ᜔ᜇ', exRoman: 'Ganda', exTrans: 'Beauty' },
+      ha:  { symbol: 'ᜑ', title: 'HA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>HA</strong> ay isang malambot na katinig na parang hininga. Ginagamit sa mga salitang may expressive na tunog tulad ng <em>hangin</em>.', kudlits: ['ᜑ','ᜑᜒ','ᜑᜓ'], kudlitSounds: ['HA','HI / HE','HO / HU'], exBaybayin: 'ᜑᜈ᜔ᜄᜒᜈ᜔', exRoman: 'Hangin', exTrans: 'Wind / Air' },
+      la:  { symbol: 'ᜎ', title: 'LA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>LA</strong> ay isang malambot na katinig na madalas gamitin. Makikita ito sa mga salitang tulad ng <em>lupa</em> at <em>langit</em>.', kudlits: ['ᜎ','ᜎᜒ','ᜎᜓ'], kudlitSounds: ['LA','LI / LE','LO / LU'], exBaybayin: 'ᜎᜓᜉ', exRoman: 'Lupa', exTrans: 'Earth / Land' },
+      ma:  { symbol: 'ᜋ', title: 'MA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>MA</strong> ay isa sa mga pinakakaraniwang katinig. Matatagpuan ito sa halos lahat ng uri ng salita — pangalan, pandiwa, at pang-uri.', kudlits: ['ᜋ','ᜋᜒ','ᜋᜓ'], kudlitSounds: ['MA','MI / ME','MO / MU'], exBaybayin: 'ᜋᜓᜎ', exRoman: 'Mundo', exTrans: 'World' },
+      na:  { symbol: 'ᜈ', title: 'NA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>NA</strong> ay isang katinig na may napakayamang gamit sa Filipino. Ito rin ay isang salitang nangangahulugang "na" o "already" sa Tagalog.', kudlits: ['ᜈ','ᜈᜒ','ᜈᜓ'], kudlitSounds: ['NA','NI / NE','NO / NU'], exBaybayin: 'ᜈᜒᜎᜀ', exRoman: 'Nila', exTrans: 'Theirs / Of them' },
+      nga: { symbol: 'ᜅ', title: 'NGA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>NGA</strong> ay isang natatanging katinig sa Filipino. Nagsisimula ito sa dulo ng lalamunan. Ginagamit sa mga salitang tulad ng <em>ngalan</em>.', kudlits: ['ᜅ','ᜅᜒ','ᜅᜓ'], kudlitSounds: ['NGA','NGI / NGE','NGO / NGU'], exBaybayin: 'ᜅᜎᜈ᜔', exRoman: 'Ngalan', exTrans: 'Name' },
+      pa:  { symbol: 'ᜉ', title: 'PA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>PA</strong> ay isang katinig na may malinaw na tunog. Ginagamit sa maraming salitang Tagalog tulad ng <em>puso</em> at <em>paaralan</em>.', kudlits: ['ᜉ','ᜉᜒ','ᜉᜓ'], kudlitSounds: ['PA','PI / PE','PO / PU'], exBaybayin: 'ᜉᜓᜐᜓ', exRoman: 'Puso', exTrans: 'Heart' },
+      sa:  { symbol: 'ᜐ', title: 'SA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>SA</strong> ay isa sa mga pinakakilalang karakter ng Baybayin — ito ang simbolo ng Sulat Baybayin app! Ginagamit sa <em>salamat</em> at <em>sining</em>.', kudlits: ['ᜐ','ᜐᜒ','ᜐᜓ'], kudlitSounds: ['SA','SI / SE','SO / SU'], exBaybayin: 'ᜐᜎᜋᜆ᜔', exRoman: 'Salamat', exTrans: 'Thank you' },
+      ta:  { symbol: 'ᜆ', title: 'TA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>TA</strong> ay isang matibay na katinig na ginagamit sa mga salitang tulad ng <em>tao</em> at <em>tahimik</em>. Kasalukuyan kang natututo nito sa Antas 3!', kudlits: ['ᜆ','ᜆᜒ','ᜆᜓ'], kudlitSounds: ['TA','TI / TE','TO / TU'], exBaybayin: 'ᜆᜀᜂ', exRoman: 'Tao', exTrans: 'Person / Human' },
+      wa:  { symbol: 'ᜏ', title: 'WA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>WA</strong> ay naka-lock pa. Tapusin ang kasalukuyang antas upang ma-unlock ang karakter na ito.', kudlits: ['ᜏ','ᜏᜒ','ᜏᜓ'], kudlitSounds: ['WA','WI / WE','WO / WU'], exBaybayin: 'ᜏᜎᜅ᜔', exRoman: 'Walang', exTrans: 'None / Without' },
+      ya:  { symbol: 'ᜌ', title: 'YA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>YA</strong> ay naka-lock pa. Patuloy sa pag-aaral upang ma-unlock ang mas maraming karakter.', kudlits: ['ᜌ','ᜌᜒ','ᜌᜓ'], kudlitSounds: ['YA','YI / YE','YO / YU'], exBaybayin: 'ᜌᜓᜋ', exRoman: 'Yumi', exTrans: 'Bow (weapon)' },
+      'kudlit-i': { symbol: 'ᜊᜒ', title: 'BI / BE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa itaas</strong> ay isang maliit na tuldok o pahilis na minarkahan sa itaas ng base na karakter. Binabago nito ang tunog mula "a" patungong "i" o "e".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE (+kudlit)','BO / BU'], exBaybayin: 'ᜊᜒᜑᜒᜈ᜔', exRoman: 'Bihin', exTrans: 'To buy' },
+      'kudlit-u': { symbol: 'ᜊᜓ', title: 'BO / BU', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa ibaba</strong> ay isang maliit na tuldok na minarkahan sa ibaba ng base na karakter. Binabago nito ang tunog mula "a" patungong "o" o "u".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE','BO / BU (+kudlit)'], exBaybayin: 'ᜊᜓᜃᜒᜇ᜔', exRoman: 'Bukid', exTrans: 'Farm / Field' },
+      'kudlit-virama': { symbol: 'ᜊ᜔', title: 'Virama (B)', type: 'Kudlit', mastery: 'locked', desc: 'Ang <strong>virama</strong> o pamudpod ay isang espesyal na kudlit na nagtatanggal ng kasamang patinig sa katinig. Naka-lock pa ito — tapusin ang kasalukuyang antas.', kudlits: ['ᜊ','ᜊ᜔','ᜊᜒ'], kudlitSounds: ['BA','B (no vowel)','BI / BE'], exBaybayin: 'ᜊ᜔ᜊᜌ᜔', exRoman: 'Bahay', exTrans: 'House / Home' },
+      'kudlit-ki': { symbol: 'ᜃᜒ', title: 'KI / KE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang kudlit sa itaas na ginagamit sa karakter na <strong>KA</strong> upang mabuo ang tunog na "ki" o "ke". Isa ito sa mga pinaka-ginagamit na kudlit.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE (+kudlit)','KO / KU'], exBaybayin: 'ᜃᜒᜎᜀᜎ', exRoman: 'Kilaala', exTrans: 'To recognize / Know' },
+    };
+
+    // ─── State ───
+    let selectedCard = null;
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    // ─── Elements ───
+    const overlay = document.getElementById('overlay');
+    const detailSheet = document.getElementById('detailSheet');
+    const sheetClose = document.getElementById('sheetClose');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const allCards = document.querySelectorAll('.char-card');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const emptyState = document.getElementById('emptyState');
+
+    // ─── Open Detail Sheet ───
+    function openSheet(card) {
+      const id = card.dataset.id;
+      const data = charData[id];
+      if (!data) return;
+
+      // Deselect previous
+      if (selectedCard) selectedCard.classList.remove('selected');
+      card.classList.add('selected');
+      selectedCard = card;
+
+      // Populate sheet
+      document.getElementById('sheetSymbol').textContent = data.symbol;
+      document.getElementById('sheetType').textContent = data.type;
+      document.getElementById('sheetTitle').textContent = data.title;
+
+      const masteryEl = document.getElementById('sheetMastery');
+      if (data.mastery === 'mastered') {
+        masteryEl.className = 'sheet-mastery-badge mastered';
+        masteryEl.innerHTML = '<i class="fas fa-check-circle"></i> Naisakatuparan';
+      } else if (data.mastery === 'in-progress') {
+        masteryEl.className = 'sheet-mastery-badge in-progress';
+        masteryEl.innerHTML = '<i class="fas fa-circle-half-stroke"></i> Sa Proseso';
+      } else {
+        masteryEl.className = 'sheet-mastery-badge locked';
+        masteryEl.innerHTML = '<i class="fas fa-lock"></i> Naka-lock';
+      }
+
+      document.getElementById('sheetDesc').innerHTML = data.desc;
+
+      // Kudlits
+      document.getElementById('kudlit0').textContent = data.kudlits[0];
+      document.getElementById('kudlit1').textContent = data.kudlits[1];
+      document.getElementById('kudlit2').textContent = data.kudlits[2];
+      document.getElementById('kudlitS0').textContent = data.kudlitSounds[0];
+      document.getElementById('kudlitS1').textContent = data.kudlitSounds[1];
+      document.getElementById('kudlitS2').textContent = data.kudlitSounds[2];
+
+      // Example
+      document.getElementById('exampleBaybayin').textContent = data.exBaybayin;
+      document.getElementById('exampleRoman').textContent = data.exRoman;
+      document.getElementById('exampleTranslation').textContent = data.exTrans;
+
+      // Show sheet
+      overlay.classList.add('visible');
+      detailSheet.classList.add('open');
+    }
+
+    function closeSheet() {
+      overlay.classList.remove('visible');
+      detailSheet.classList.remove('open');
+      if (selectedCard) {
+        selectedCard.classList.remove('selected');
+        selectedCard = null;
+      }
+    }
+
+    // ─── Card Click ───
+    allCards.forEach(card => {
+      card.addEventListener('click', () => openSheet(card));
+    });
+
+    overlay.addEventListener('click', closeSheet);
+    sheetClose.addEventListener('click', closeSheet);
+
+    // ─── Filter Tabs ───
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    // ─── Search ───
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      searchClear.style.display = searchQuery ? 'block' : 'none';
+      applyFilters();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.style.display = 'none';
+      applyFilters();
+    });
+
+    // ─── Apply Filters ───
+    function applyFilters() {
+      let anyVisible = false;
+
+      allCards.forEach(card => {
+        const type = card.dataset.type;
+        const id = card.dataset.id;
+        const data = charData[id];
+        const roman = data ? data.title.toLowerCase() : '';
+        const symbol = data ? data.symbol : '';
+
+        // Type filter
+        let typeMatch = activeFilter === 'all' || type === activeFilter;
+
+        // Search filter
+        let searchMatch = !searchQuery ||
+          roman.includes(searchQuery) ||
+          symbol.includes(searchQuery) ||
+          (id && id.toLowerCase().includes(searchQuery));
+
+        const visible = typeMatch && searchMatch;
+        card.style.display = visible ? '' : 'none';
+        if (visible) anyVisible = true;
+      });
+
+      // Section labels visibility
+      const patinigCards = [...document.querySelectorAll('.char-card[data-type="patinig"]')];
+      const katinigCards = [...document.querySelectorAll('.char-card[data-type="katinig"]')];
+      const kudlitCards = [...document.querySelectorAll('.char-card[data-type="kudlit"]')];
+
+      document.getElementById('patinig-label').style.display =
+        patinigCards.some(c => c.style.display !== 'none') ? '' : 'none';
+      document.getElementById('katinig-label').style.display =
+        katinigCards.some(c => c.style.display !== 'none') ? '' : 'none';
+      document.getElementById('kudlit-label').style.display =
+        kudlitCards.some(c => c.style.display !== 'none') ? '' : 'none';
+
+      // Empty state
+      emptyState.classList.toggle('visible', !anyVisible);
+    }
+
+    // ─── Nav ───
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function () {
+        document.querySelectorAll('.nav-item').forEach(i => {
+          i.classList.remove('active');
+          const dot = i.querySelector('.nav-active-dot');
+          if (dot) dot.remove();
+        });
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    // ─── Practice button ───
+    document.getElementById('practiceBtn').addEventListener('click', () => {
+      closeSheet();
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      setTimeout(() => {
+        window.location.href = '../tracing/index.html';
+      }, 250);
+    });
+
+    // ─── Audio Playback on Example Words ───
+    document.querySelectorAll('.example-play-btn').forEach(btn => {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const word = document.getElementById('exampleRoman')?.textContent || 'Bata';
+        if (window.BaybayinApp) BaybayinApp.speakWord(word);
+        this.style.transform = 'scale(0.85)';
+        setTimeout(() => { this.style.transform = ''; }, 150);
+      });
+    });
+
+    // Audio on Kudlit Cards in bottom sheet
+    document.querySelectorAll('.kudlit-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function() {
+        const sound = this.querySelector('.kudlit-sound')?.textContent || 'BA';
+        if (window.BaybayinApp) BaybayinApp.speakWord(sound);
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => { this.style.transform = ''; }, 150);
+      });
+    });
+
+    // ─── Ripple ───
+    const style = document.createElement('style');
+    style.textContent = `@keyframes ripple-out { to { transform: scale(20); opacity: 0; } }`;
+    document.head.appendChild(style);
+
+    allCards.forEach(card => {
+      card.addEventListener('click', function(e) {
+        const ripple = document.createElement('div');
+        ripple.style.cssText = `
+          position: absolute; border-radius: 50%;
+          background: rgba(201,151,43,0.2);
+          width: 10px; height: 10px;
+          top: ${e.offsetY - 5}px; left: ${e.offsetX - 5}px;
+          animation: ripple-out 0.4s ease-out forwards;
+          pointer-events: none; z-index: 1;
+        `;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 400);
+      });
+    });
+  </script>
+
+</body></html>

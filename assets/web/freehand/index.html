@@ -1,0 +1,1226 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Freehand Writing</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --error: #EF4444;
+      --error-light: #FEE2E2;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 15px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-2px);
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    .header-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .header-title .char-highlight {
+      color: var(--gold-light);
+    }
+
+    .reference-thumbnail {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 200, 66, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .reference-thumbnail:hover {
+      background: rgba(255,255,255,0.18);
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.3);
+    }
+
+    .reference-char {
+      font-family: BayFont, serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .reference-label {
+      font-size: 8px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* ── LEVEL PROGRESS STRIP ── */
+    .level-strip {
+      background: var(--navy-light);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .level-strip-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .level-strip-bar {
+      flex: 1;
+      height: 5px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .level-strip-fill {
+      height: 100%;
+      width: 45%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .level-strip-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    /* ── ATTEMPT NOTICE BAR ── */
+    .attempt-bar {
+      background: var(--white);
+      border-bottom: 1px solid rgba(26,31,78,0.07);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .attempt-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .attempt-badge {
+      background: rgba(201, 151, 43, 0.12);
+      border: 1.5px solid rgba(201, 151, 43, 0.35);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .attempt-desc {
+      font-size: 12px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .motivational-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .motivational-text .moji {
+      font-size: 14px;
+    }
+
+    /* ── INSTRUCTION BAND ── */
+    .instruction-band {
+      background: var(--cream);
+      padding: 12px 20px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid rgba(201,151,43,0.15);
+    }
+
+    .instruction-icon {
+      width: 30px;
+      height: 30px;
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .instruction-content {}
+
+    .instruction-main {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .instruction-sub {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* ── CANVAS AREA ── */
+    .canvas-wrapper {
+      flex: 1;
+      padding: 14px 16px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-container {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 0 0 1.5px rgba(201,151,43,0.25),
+        0 8px 32px rgba(26,31,78,0.1),
+        inset 0 0 0 1px rgba(255,255,255,0.8);
+      flex: 1;
+    }
+
+    #drawingCanvas {
+      display: block;
+      width: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Corner labels */
+    .canvas-corner {
+      position: absolute;
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(100,116,139,0.35);
+      letter-spacing: 0.3px;
+      pointer-events: none;
+    }
+    .canvas-corner.tl { top: 10px; left: 12px; }
+    .canvas-corner.tr { top: 10px; right: 12px; }
+    .canvas-corner.bl { bottom: 10px; left: 12px; }
+    .canvas-corner.br { bottom: 10px; right: 12px; }
+
+    /* Pen cursor indicator */
+    .pen-indicator {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(26,31,78,0.06);
+      border-radius: 20px;
+      padding: 4px 10px 4px 8px;
+      pointer-events: none;
+    }
+
+    .pen-indicator i {
+      font-size: 11px;
+      color: var(--slate-light);
+    }
+
+    .pen-indicator span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-light);
+    }
+
+    /* Empty state hint */
+    .canvas-hint {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .canvas-hint-char {
+      font-family: BayFont, serif;
+      font-size: 80px;
+      color: rgba(26,31,78,0.04);
+      line-height: 1;
+    }
+
+    .canvas-hint-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(100,116,139,0.35);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .canvas-hint.hidden {
+      opacity: 0;
+    }
+
+    /* ── STROKE COLOR + SIZE TOOLBAR ── */
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 6px;
+      gap: 10px;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .color-swatch.active {
+      border-color: var(--navy);
+      transform: scale(1.15);
+    }
+
+    .swatch-black { background: #1A1F4E; }
+    .swatch-navy { background: #334155; }
+    .swatch-gold { background: var(--gold); }
+
+    .size-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 6px 12px;
+      border: 1.5px solid rgba(26,31,78,0.1);
+    }
+
+    .size-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .size-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(26,31,78,0.15);
+      background: var(--cream);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: background 0.2s ease, transform 0.2s ease;
+      line-height: 1;
+    }
+
+    .size-btn:hover {
+      background: rgba(201,151,43,0.15);
+      transform: scale(1.1);
+    }
+
+    .size-display {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* ── CONTROL BUTTONS ── */
+    .controls-row {
+      padding: 6px 16px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96) translateY(1px);
+    }
+
+    .btn-clear {
+      background: var(--white);
+      color: var(--error);
+      border: 1.5px solid rgba(239,68,68,0.25);
+      box-shadow: 0 2px 10px rgba(239,68,68,0.08);
+    }
+
+    .btn-clear:hover {
+      background: var(--error-light);
+      border-color: rgba(239,68,68,0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(239,68,68,0.15);
+    }
+
+    .btn-undo {
+      background: var(--white);
+      color: var(--slate);
+      border: 1.5px solid rgba(100,116,139,0.2);
+      box-shadow: 0 2px 10px rgba(26,31,78,0.06);
+    }
+
+    .btn-undo:hover {
+      background: var(--cream);
+      border-color: rgba(100,116,139,0.35);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(26,31,78,0.1);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      box-shadow: 0 4px 16px rgba(201,151,43,0.35);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,151,43,0.5);
+    }
+
+    .ctrl-btn i {
+      font-size: 14px;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── TOAST FEEDBACK ── */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(26,31,78,0.3);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success-toast {
+      background: linear-gradient(135deg, #15803D, #22C55E);
+    }
+
+    .toast.error-toast {
+      background: linear-gradient(135deg, #991B1B, var(--error));
+    }
+
+    /* ── OVERLAY MODAL (Reference zoom) ── */
+    .ref-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 48, 0.75);
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+    }
+
+    .ref-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .ref-modal {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transform: scale(0.9);
+      transition: transform 0.25s ease;
+      box-shadow: 0 24px 64px rgba(15,18,48,0.35);
+    }
+
+    .ref-overlay.open .ref-modal {
+      transform: scale(1);
+    }
+
+    .ref-modal-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .ref-modal-char {
+      width: 160px;
+      height: 160px;
+      background: var(--cream);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, serif;
+      font-size: 100px;
+      color: var(--navy);
+      border: 2px solid rgba(201,151,43,0.3);
+      line-height: 1;
+    }
+
+    .ref-modal-info {
+      text-align: center;
+    }
+
+    .ref-modal-phonetic {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .ref-modal-desc {
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .ref-close-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ref-close-btn:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    /* Tip strip */
+    .tip-strip {
+      margin: 0 16px 8px;
+      background: rgba(201,151,43,0.08);
+      border: 1px solid rgba(201,151,43,0.2);
+      border-radius: 12px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tip-icon {
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .tip-text {
+      font-size: 11.5px;
+      color: var(--navy);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .tip-text strong {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="back-btn" aria-label="Bumalik">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="header-info">
+          <span class="header-label">Freehand Writing · Antas 3</span>
+          <span class="header-title">Isulat ang <span class="char-highlight">ᜃ</span> (KA)</span>
+        </div>
+      </div>
+      <div class="reference-thumbnail" id="refThumb" title="Tingnan ang karakter">
+        <span class="reference-char">ᜃ</span>
+        <span class="reference-label">Sanggunian</span>
+      </div>
+    </div>
+
+    <!-- LEVEL PROGRESS STRIP -->
+    <div class="level-strip">
+      <span class="level-strip-label">Antas 3 – Trace It</span>
+      <div class="level-strip-bar">
+        <div class="level-strip-fill" id="levelFill"></div>
+      </div>
+      <span class="level-strip-pct">45%</span>
+    </div>
+
+    <!-- ATTEMPT + MOTIVATIONAL BAR -->
+    <div class="attempt-bar">
+      <div class="attempt-info">
+        <span class="attempt-badge">2nd Attempt</span>
+        <span class="attempt-desc">sa 3 pagkakataon</span>
+      </div>
+      <div class="motivational-text">
+        <span class="moji">💪</span>
+        Kaya mo iyan!
+      </div>
+    </div>
+
+    <!-- INSTRUCTION BAND -->
+    <div class="instruction-band">
+      <div class="instruction-icon">✍️</div>
+      <div class="instruction-content">
+        <div class="instruction-main">Isulat ang karakter nang walang gabay</div>
+        <div class="instruction-sub">Gumamit ng iyong daliri o stylus upang isulat ang ᜃ (KA) sa canvas</div>
+      </div>
+    </div>
+
+    <!-- CANVAS AREA -->
+    <div class="canvas-wrapper">
+      <!-- TIP STRIP -->
+      <div class="tip-strip">
+        <span class="tip-icon">💡</span>
+        <span class="tip-text">Tandaan: <strong>ᜃ</strong> ay binibigkas na <strong>"Ka"</strong> — isang patinig na may dalawang linya</span>
+      </div>
+
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="drawingCanvas"></canvas>
+
+        <!-- Canvas corner labels -->
+        <div class="canvas-corner tl">SULAT</div>
+        <div class="canvas-corner tr">BAYBAYIN</div>
+
+        <!-- Hint overlay -->
+        <div class="canvas-hint" id="canvasHint">
+          <div class="canvas-hint-char">ᜃ</div>
+          <div class="canvas-hint-text">Simulan ang pagsulat dito<br>Hawakan at igalaw ang daliri mo</div>
+        </div>
+
+        <!-- Pen indicator -->
+        <div class="pen-indicator">
+          <i class="fas fa-pen-nib"></i>
+          <span id="penLabel">Lapis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL ROW -->
+    <div class="tool-row">
+      <div class="color-swatches">
+        <div class="color-swatch swatch-black active" data-color="#1A1F4E" title="Navy" onclick="setColor(this)"></div>
+        <div class="color-swatch swatch-navy" data-color="#334155" title="Slate" onclick="setColor(this)"></div>
+        <div class="color-swatch swatch-gold" data-color="#C9972B" title="Gold" onclick="setColor(this)"></div>
+      </div>
+
+      <div class="size-control">
+        <span class="size-label">Laki</span>
+        <button class="size-btn" onclick="decreaseSize()">−</button>
+        <span class="size-display" id="sizeDisplay">4</span>
+        <button class="size-btn" onclick="increaseSize()">+</button>
+      </div>
+    </div>
+
+    <!-- CONTROL BUTTONS -->
+    <div class="controls-row">
+      <button class="ctrl-btn btn-clear" onclick="clearCanvas()">
+        <i class="fas fa-trash-can"></i>
+        I-clear
+      </button>
+      <button class="ctrl-btn btn-undo" onclick="undoStroke()">
+        <i class="fas fa-rotate-left"></i>
+        I-undo
+      </button>
+      <button class="ctrl-btn btn-submit" onclick="submitDrawing()">
+        <i class="fas fa-check"></i>
+        Isumite
+      </button>
+    </div>
+
+    <!-- Spacer for nav -->
+    <div style="height: 80px; flex-shrink: 0;"></div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item active">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- REFERENCE OVERLAY -->
+    <div class="ref-overlay" id="refOverlay">
+      <div class="ref-modal">
+        <div class="ref-modal-title">Sangguniang Karakter</div>
+        <div class="ref-modal-char">ᜃ</div>
+        <div class="ref-modal-info">
+          <div class="ref-modal-phonetic">KA — ᜃ</div>
+          <div class="ref-modal-desc">Isa sa mga pangunahing consonant ng Baybayin.<br>Ginagamit para sa tunog na "Ka" sa wikang Filipino.</div>
+        </div>
+        <button class="ref-close-btn" onclick="closeRef()">Isara ang Sanggunian</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── CANVAS SETUP ──
+    const canvas = document.getElementById('drawingCanvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('canvasContainer');
+    const hint = document.getElementById('canvasHint');
+
+    let isDrawing = false;
+    let hasDrawn = false;
+    let currentColor = '#1A1F4E';
+    let brushSize = 4;
+    let strokes = [];
+    let currentStroke = [];
+
+    function resizeCanvas() {
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.scale(dpr, dpr);
+      drawGrid();
+      redrawStrokes();
+    }
+
+    function drawGrid() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle dot grid
+      ctx.fillStyle = 'rgba(100,116,139,0.12)';
+      const spacing = 22;
+      for (let x = spacing; x < w; x += spacing) {
+        for (let y = spacing; y < h; y += spacing) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Center crosshairs (very subtle)
+      ctx.strokeStyle = 'rgba(100,116,139,0.07)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 0);
+      ctx.lineTo(w / 2, h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function redrawStrokes() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      drawGrid();
+      strokes.forEach(stroke => {
+        if (stroke.points.length < 2) return;
+        ctx.beginPath();
+        ctx.strokeStyle = stroke.color;
+        ctx.lineWidth = stroke.size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length; i++) {
+          const prev = stroke.points[i - 1];
+          const curr = stroke.points[i];
+          const mx = (prev.x + curr.x) / 2;
+          const my = (prev.y + curr.y) / 2;
+          ctx.quadraticCurveTo(prev.x, prev.y, mx, my);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (e.touches) {
+        return {
+          x: e.touches[0].clientX - rect.left,
+          y: e.touches[0].clientY - rect.top
+        };
+      }
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      if (!hasDrawn) {
+        hasDrawn = true;
+        hint.classList.add('hidden');
+      }
+      currentStroke = [];
+      const pos = getPos(e);
+      currentStroke.push(pos);
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, brushSize / 2, 0, Math.PI * 2);
+      ctx.fillStyle = currentColor;
+      ctx.fill();
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      currentStroke.push(pos);
+
+      redrawStrokes();
+
+      // Draw current stroke
+      if (currentStroke.length < 2) return;
+      ctx.beginPath();
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = brushSize;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.moveTo(currentStroke[0].x, currentStroke[0].y);
+      for (let i = 1; i < currentStroke.length; i++) {
+        const prev = currentStroke[i - 1];
+        const curr = currentStroke[i];
+        const mx = (prev.x + curr.x) / 2;
+        const my = (prev.y + curr.y) / 2;
+        ctx.quadraticCurveTo(prev.x, prev.y, mx, my);
+      }
+      ctx.stroke();
+    }
+
+    function endDraw(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (currentStroke.length > 0) {
+        strokes.push({
+          points: [...currentStroke],
+          color: currentColor,
+          size: brushSize
+        });
+        currentStroke = [];
+      }
+    }
+
+    // Mouse events
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mouseleave', endDraw);
+
+    // Touch events
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    // ── CONTROLS ──
+    function clearCanvas() {
+      strokes = [];
+      currentStroke = [];
+      hasDrawn = false;
+      hint.classList.remove('hidden');
+      drawGrid();
+      showToast('🗑️ Canvas na-clear!', 'default');
+    }
+
+    function undoStroke() {
+      if (strokes.length === 0) {
+        showToast('Walang isulat na ma-undo', 'default');
+        return;
+      }
+      strokes.pop();
+      redrawStrokes();
+      if (strokes.length === 0) {
+        hasDrawn = false;
+        hint.classList.remove('hidden');
+      }
+      showToast('↩ Na-undo ang huling linya', 'default');
+    }
+
+    function submitDrawing() {
+      if (!hasDrawn || strokes.length === 0) {
+        showToast('⚠️ Sumulat muna bago isumite!', 'error');
+        if (window.BaybayinApp) BaybayinApp.playSound('error');
+        return;
+      }
+      try {
+        const dataUrl = canvas.toDataURL();
+        sessionStorage.setItem('baybayin_last_drawing', dataUrl);
+        sessionStorage.setItem('baybayin_last_score', '94');
+      } catch (e) {}
+
+      if (window.BaybayinApp) BaybayinApp.playSound('success');
+      showToast('✓ Isinumite! Sinusuri ang iyong sulat...', 'success');
+      setTimeout(() => {
+        window.location.href = '../feedback/index.html';
+      }, 900);
+    }
+
+    function setColor(el) {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      currentColor = el.getAttribute('data-color');
+      const colorNames = {
+        '#1A1F4E': 'Lapis',
+        '#334155': 'Kulay-abo',
+        '#C9972B': 'Ginto'
+      };
+      document.getElementById('penLabel').textContent = colorNames[currentColor] || 'Lapis';
+    }
+
+    function decreaseSize() {
+      if (brushSize > 2) {
+        brushSize -= 1;
+        document.getElementById('sizeDisplay').textContent = brushSize;
+      }
+    }
+
+    function increaseSize() {
+      if (brushSize < 12) {
+        brushSize += 1;
+        document.getElementById('sizeDisplay').textContent = brushSize;
+      }
+    }
+
+    // ── TOAST ──
+    function showToast(message, type = 'default') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast';
+      if (type === 'success') toast.classList.add('success-toast');
+      if (type === 'error') toast.classList.add('error-toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // ── REFERENCE OVERLAY ──
+    document.getElementById('refThumb').addEventListener('click', () => {
+      document.getElementById('refOverlay').classList.add('open');
+    });
+
+    function closeRef() {
+      document.getElementById('refOverlay').classList.remove('open');
+    }
+
+    document.getElementById('refOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('refOverlay')) closeRef();
+    });
+
+    // ── NAV ──
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function () {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.nav-active-dot').forEach(d => d.remove());
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    // ── INIT ──
+    window.addEventListener('load', () => {
+      resizeCanvas();
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+
+</body></html>

@@ -1,0 +1,6 @@
+.dart_tool/
+build/
+.idea/
+pubspec.lock
+# Widget Preview related
+.widget_preview/

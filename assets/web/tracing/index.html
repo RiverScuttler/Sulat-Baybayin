@@ -1,0 +1,1914 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Guided Tracing</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --error: #EF4444;
+      --error-light: #FEF2F2;
+      --stroke-blue: #3B82F6;
+      --locked: #CBD5E1;
+      --locked-bg: #F1F5F9;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 15px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateX(-2px);
+    }
+
+    .top-bar-title-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .top-bar-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--white);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar-char {
+      color: var(--gold-light);
+      font-size: 20px;
+      font-family: BayFont, serif;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .help-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+
+    .help-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ── STEP INDICATOR ── */
+    .step-bar {
+      background: var(--navy);
+      padding: 0 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 4px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      transition: background 0.3s ease;
+    }
+
+    .step-dot.done {
+      background: var(--gold);
+    }
+
+    .step-dot.active {
+      background: var(--gold-light);
+      box-shadow: 0 0 8px rgba(245,200,66,0.5);
+    }
+
+    .step-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 16px 16px 110px;
+    }
+
+    /* ── INSTRUCTION ROW ── */
+    .instruction-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
+      border-left: 4px solid var(--gold);
+    }
+
+    .instruction-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(201,151,43,0.15), rgba(245,200,66,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .instruction-text {
+      flex: 1;
+    }
+
+    .instruction-main {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .instruction-sub {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .instruction-badge {
+      background: rgba(201,151,43,0.12);
+      border: 1.5px solid rgba(201,151,43,0.3);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ── CANVAS AREA ── */
+    .canvas-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .reference-panel {
+      width: 72px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reference-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      text-align: center;
+    }
+
+    .reference-thumb {
+      width: 72px;
+      height: 72px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 2px solid rgba(201,151,43,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      box-shadow: 0 2px 10px rgba(26,31,78,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reference-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(245,200,66,0.06) 0%, transparent 100%);
+    }
+
+    .stroke-order-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stroke-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 5px 7px;
+      box-shadow: 0 1px 4px rgba(26,31,78,0.07);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .stroke-mini-item:hover {
+      background: var(--cream);
+    }
+
+    .stroke-mini-item.active {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+
+    .stroke-mini-item.done {
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+    }
+
+    .stroke-num {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--stroke-blue);
+      color: var(--white);
+      font-size: 8px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stroke-mini-item.done .stroke-num {
+      background: var(--success);
+    }
+
+    .stroke-text {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--slate);
+      line-height: 1.2;
+    }
+
+    .canvas-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .canvas-container {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--white);
+      border-radius: 20px;
+      border: 2px solid rgba(26,31,78,0.1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(26, 31, 78, 0.1);
+    }
+
+    .canvas-container.feedback-correct {
+      border-color: var(--gold);
+      box-shadow: 0 4px 24px rgba(201,151,43,0.25), 0 0 0 3px rgba(245,200,66,0.15);
+    }
+
+    .canvas-container.feedback-error {
+      border-color: var(--error);
+      box-shadow: 0 4px 24px rgba(239,68,68,0.2), 0 0 0 3px rgba(239,68,68,0.1);
+    }
+
+    /* Grid background */
+    .canvas-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Guide character overlay */
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .guide-char {
+      font-size: 200px;
+      font-family: BayFont, serif;
+      color: rgba(201,151,43,0.12);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Center cross guides */
+    .center-guide-h,
+    .center-guide-v {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .center-guide-h {
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background: rgba(26,31,78,0.05);
+    }
+
+    .center-guide-v {
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(26,31,78,0.05);
+    }
+
+    /* The actual drawing canvas */
+    #tracingCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    /* Stroke order arrows overlay SVG */
+    #strokeOrderSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Feedback toast inside canvas */
+    .canvas-feedback-toast {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .canvas-feedback-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .canvas-feedback-toast.good {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+    }
+
+    .canvas-feedback-toast.bad {
+      background: var(--error);
+      color: var(--white);
+    }
+
+    /* ── STROKE INDICATOR STRIP ── */
+    .stroke-strip {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(26,31,78,0.07);
+    }
+
+    .stroke-strip-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      flex-shrink: 0;
+    }
+
+    .stroke-pips {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .stroke-pip {
+      flex: 1;
+      height: 8px;
+      border-radius: 20px;
+      background: #E2E8F0;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .stroke-pip.done {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleY(1.2);
+    }
+
+    .stroke-pip.current {
+      background: var(--stroke-blue);
+      animation: pip-pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pip-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ── ATTEMPT COUNTER + CONTROLS ── */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .attempt-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .attempt-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .attempt-counter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .attempt-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .attempt-dot {
+      width: 24px;
+      height: 8px;
+      border-radius: 4px;
+      background: #E2E8F0;
+      transition: background 0.3s ease;
+    }
+
+    .attempt-dot.used {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .attempt-dot.current {
+      background: var(--stroke-blue);
+      animation: pip-pulse 1.5s ease-in-out infinite;
+    }
+
+    .attempt-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .attempt-text span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .controls-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clear-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid rgba(26,31,78,0.12);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 10px rgba(26,31,78,0.07);
+    }
+
+    .clear-btn:hover {
+      border-color: var(--error);
+      background: var(--error-light);
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(239,68,68,0.2);
+    }
+
+    .clear-btn:active {
+      transform: scale(0.97);
+    }
+
+    .clear-btn i {
+      font-size: 16px;
+      color: var(--slate);
+      transition: color 0.2s ease;
+    }
+
+    .clear-btn:hover i {
+      color: var(--error);
+    }
+
+    .clear-btn-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--slate);
+      transition: color 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .clear-btn:hover .clear-btn-label {
+      color: var(--error);
+    }
+
+    .hint-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid rgba(59,130,246,0.25);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 10px rgba(26,31,78,0.07);
+    }
+
+    .hint-btn:hover {
+      border-color: var(--stroke-blue);
+      background: rgba(59,130,246,0.06);
+      transform: scale(1.05);
+    }
+
+    .hint-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint-btn i {
+      font-size: 16px;
+      color: var(--stroke-blue);
+    }
+
+    .hint-btn-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--stroke-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .ready-btn {
+      flex: 1;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: none;
+      cursor: pointer;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(201,151,43,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .ready-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,151,43,0.45);
+      filter: brightness(1.05);
+    }
+
+    .ready-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 4px 14px rgba(201,151,43,0.3);
+    }
+
+    .ready-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── COLOR LEGEND ── */
+    .color-legend {
+      display: flex;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(26,31,78,0.07);
+      align-items: center;
+    }
+
+    .legend-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      margin-right: 4px;
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 6px;
+      border-radius: 3px;
+    }
+
+    .legend-swatch.guide {
+      background: rgba(201,151,43,0.35);
+      border: 1px dashed rgba(201,151,43,0.6);
+    }
+
+    .legend-swatch.correct {
+      background: var(--gold);
+    }
+
+    .legend-swatch.error {
+      background: var(--error);
+    }
+
+    .legend-item-text {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    /* ── ENCOURAGEMENT ── */
+    .encouragement-bar {
+      background: linear-gradient(135deg, rgba(201,151,43,0.08) 0%, rgba(245,200,66,0.12) 100%);
+      border: 1.5px solid rgba(201,151,43,0.2);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .encouragement-bar.error-state {
+      background: linear-gradient(135deg, rgba(239,68,68,0.06) 0%, rgba(239,68,68,0.1) 100%);
+      border-color: rgba(239,68,68,0.25);
+    }
+
+    .encouragement-emoji {
+      font-size: 26px;
+      flex-shrink: 0;
+      animation: bounce-in 0.4s ease;
+    }
+
+    @keyframes bounce-in {
+      0% { transform: scale(0.5); }
+      70% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .encouragement-text-block {
+      flex: 1;
+    }
+
+    .encouragement-main {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .encouragement-main.error-state {
+      color: var(--error);
+    }
+
+    .encouragement-sub {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 1px;
+    }
+
+    .xp-chip {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(201,151,43,0.3);
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── SUCCESS MODAL OVERLAY ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,18,48,0.7);
+      z-index: 500;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-sheet {
+      width: 430px;
+      background: var(--white);
+      border-radius: 28px 28px 0 0;
+      padding: 28px 24px 40px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.visible .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      background: #E2E8F0;
+      margin: 0 auto 20px;
+    }
+
+    .modal-char-display {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, rgba(201,151,43,0.1) 0%, rgba(245,200,66,0.15) 100%);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      font-family: BayFont, serif;
+      color: var(--gold);
+      border: 2px solid rgba(201,151,43,0.25);
+    }
+
+    .modal-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 14px;
+      color: var(--slate);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-stats {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .modal-stat {
+      flex: 1;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      border: 1.5px solid rgba(201,151,43,0.15);
+    }
+
+    .modal-stat-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .modal-stat-val {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .modal-stat-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .modal-cta-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-retry-btn {
+      flex: 1;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 2px solid rgba(26,31,78,0.15);
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-retry-btn:hover {
+      background: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .modal-next-btn {
+      flex: 2;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: none;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(201,151,43,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,151,43,0.45);
+    }
+
+    /* Star animation */
+    .star-burst {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .star-burst i {
+      font-size: 28px;
+      color: #E2E8F0;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .star-burst i.lit {
+      color: var(--gold-light);
+      filter: drop-shadow(0 0 6px rgba(245,200,66,0.6));
+      transform: scale(1.15);
+    }
+
+    /* Confetti particles */
+    .confetti-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confetti-fall 1.5s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(200px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="back-btn" aria-label="Bumalik">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="top-bar-title-block">
+          <span class="top-bar-label">Antas 3 · Trace It</span>
+          <div class="top-bar-title">
+            Guided Tracing
+            <span class="top-bar-char">ᜃ</span>
+            <span style="font-size:13px; font-weight:500; color:rgba(255,255,255,0.65);">(KA)</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="help-btn" aria-label="Tulong" id="helpBtn">
+          <i class="fas fa-question-circle"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP INDICATOR -->
+    <div class="step-bar">
+      <span class="step-label">Hakbang 2/4</span>
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- INSTRUCTION ROW -->
+      <div class="instruction-row">
+        <div class="instruction-icon">✏️</div>
+        <div class="instruction-text">
+          <div class="instruction-main">Sundan ang gabay na linya</div>
+          <div class="instruction-sub">Follow the guide lines • Draw each stroke in order</div>
+        </div>
+        <div class="instruction-badge">Stroke 1 of 3</div>
+      </div>
+
+      <!-- CANVAS ROW -->
+      <div class="canvas-row">
+
+        <!-- Reference + Stroke Order -->
+        <div class="reference-panel">
+          <span class="reference-label">Target</span>
+          <div class="reference-thumb">ᜃ</div>
+
+          <div style="height:6px;"></div>
+          <span class="reference-label">Strokes</span>
+
+          <div class="stroke-order-mini">
+            <div class="stroke-mini-item active" id="strokeItem1">
+              <div class="stroke-num" id="sNum1">1</div>
+              <div class="stroke-text">Main<br>curve</div>
+            </div>
+            <div class="stroke-mini-item" id="strokeItem2">
+              <div class="stroke-num" id="sNum2" style="background:#E2E8F0; color:var(--slate);">2</div>
+              <div class="stroke-text">Top<br>hook</div>
+            </div>
+            <div class="stroke-mini-item" id="strokeItem3">
+              <div class="stroke-num" id="sNum3" style="background:#E2E8F0; color:var(--slate);">3</div>
+              <div class="stroke-text">Tail<br>loop</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawing Canvas -->
+        <div class="canvas-wrapper">
+          <div class="canvas-container" id="canvasContainer">
+            <!-- Grid SVG -->
+            <svg class="canvas-grid" viewBox="0 0 300 300" preserveAspectRatio="none">
+              <!-- Light grid lines -->
+              <defs>
+                <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(203,213,225,0.5)" stroke-width="0.5"></path>
+                </pattern>
+                <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <rect width="60" height="60" fill="url(#smallGrid)"></rect>
+                  <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(203,213,225,0.7)" stroke-width="1"></path>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)"></rect>
+            </svg>
+
+            <!-- Center guides -->
+            <div class="center-guide-h"></div>
+            <div class="center-guide-v"></div>
+
+            <!-- Guide character -->
+            <div class="guide-overlay">
+              <span class="guide-char">ᜃ</span>
+            </div>
+
+            <!-- Stroke order arrows -->
+            <svg id="strokeOrderSvg" viewBox="0 0 300 300">
+              <!-- Stroke 1 guide path (main curve of ᜃ) -->
+              <g id="strokeGuide1" opacity="0.7">
+                <!-- Dashed guide path -->
+                <path d="M 95 60 Q 160 55 190 100 Q 215 140 200 185 Q 185 230 140 240 Q 110 248 90 230" fill="none" stroke="rgba(201,151,43,0.3)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 95 60 Q 160 55 190 100 Q 215 140 200 185 Q 185 230 140 240 Q 110 248 90 230" fill="none" stroke="rgba(201,151,43,0.55)" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Start circle -->
+                <circle cx="95" cy="60" r="10" fill="rgba(59,130,246,0.85)"></circle>
+                <text x="95" y="65" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="11" fill="white">1</text>
+                <!-- Direction arrow -->
+                <path d="M 198 170 L 205 190 L 215 175" fill="none" stroke="rgba(59,130,246,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </g>
+
+              <!-- Stroke 2 guide (top hook) - hidden initially -->
+              <g id="strokeGuide2" opacity="0" style="transition: opacity 0.4s ease;">
+                <path d="M 140 58 Q 170 48 185 70 Q 195 88 178 96" fill="none" stroke="rgba(201,151,43,0.3)" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M 140 58 Q 170 48 185 70 Q 195 88 178 96" fill="none" stroke="rgba(201,151,43,0.55)" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"></path>
+                <circle cx="140" cy="58" r="10" fill="rgba(59,130,246,0.85)"></circle>
+                <text x="140" y="63" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="11" fill="white">2</text>
+              </g>
+
+              <!-- Stroke 3 guide (tail loop) - hidden initially -->
+              <g id="strokeGuide3" opacity="0" style="transition: opacity 0.4s ease;">
+                <path d="M 108 230 Q 80 248 70 235 Q 60 220 75 210 Q 90 200 108 215" fill="none" stroke="rgba(201,151,43,0.3)" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M 108 230 Q 80 248 70 235 Q 60 220 75 210 Q 90 200 108 215" fill="none" stroke="rgba(201,151,43,0.55)" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"></path>
+                <circle cx="108" cy="230" r="10" fill="rgba(59,130,246,0.85)"></circle>
+                <text x="108" y="235" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="11" fill="white">3</text>
+              </g>
+            </svg>
+
+            <!-- Drawing canvas -->
+            <canvas id="tracingCanvas"></canvas>
+
+            <!-- Feedback toast -->
+            <div class="canvas-feedback-toast" id="canvasFeedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLOR LEGEND -->
+      <div class="color-legend">
+        <span class="legend-label">Legend</span>
+        <div class="legend-items">
+          <div class="legend-item">
+            <div class="legend-swatch guide"></div>
+            <span class="legend-item-text">Gabay / Guide</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch correct"></div>
+            <span class="legend-item-text">Tama / Correct</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch error"></div>
+            <span class="legend-item-text">Maling landas / Off path</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STROKE PROGRESS STRIP -->
+      <div class="stroke-strip">
+        <span class="stroke-strip-label">Mga Stroke</span>
+        <div class="stroke-pips">
+          <div class="stroke-pip current" id="pip1"></div>
+          <div class="stroke-pip" id="pip2"></div>
+          <div class="stroke-pip" id="pip3"></div>
+        </div>
+        <span style="font-size:11px; font-weight:700; color:var(--slate); margin-left:4px;" id="strokeCounter">1 / 3</span>
+      </div>
+
+      <!-- ATTEMPT COUNTER + CONTROLS -->
+      <div class="controls-row">
+        <div class="attempt-display">
+          <span class="attempt-label">Mga Pagsubok</span>
+          <div class="attempt-counter">
+            <div class="attempt-dots" id="attemptDots">
+              <div class="attempt-dot used"></div>
+              <div class="attempt-dot used"></div>
+              <div class="attempt-dot current"></div>
+              <div class="attempt-dot"></div>
+              <div class="attempt-dot"></div>
+            </div>
+          </div>
+          <div style="margin-top:5px;">
+            <span class="attempt-text" id="attemptText">3 <span>/ 5 Attempts</span></span>
+          </div>
+        </div>
+
+        <div class="controls-buttons">
+          <button class="hint-btn" id="hintBtn" title="Ipakita ang pahiwatig">
+            <i class="fas fa-lightbulb"></i>
+            <span class="hint-btn-label">Pahiwatig</span>
+          </button>
+          <button class="clear-btn" id="clearBtn" title="I-clear ang canvas">
+            <i class="fas fa-eraser"></i>
+            <span class="clear-btn-label">I-clear</span>
+          </button>
+        </div>
+
+        <button class="ready-btn" id="readyBtn">
+          Handa Na <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- ENCOURAGEMENT BAR -->
+      <div class="encouragement-bar" id="encouragementBar">
+        <div class="encouragement-emoji" id="encouragementEmoji">🌟</div>
+        <div class="encouragement-text-block">
+          <div class="encouragement-main" id="encouragementMain">Magaling! Subukan muli.</div>
+          <div class="encouragement-sub" id="encouragementSub">Ang bawat pagsisikap ay nagdadala sa'yo ng mas malapit sa tagumpay!</div>
+        </div>
+        <div class="xp-chip" id="xpChip">+10 XP</div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item active">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModal">
+      <div class="modal-sheet">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="modal-handle"></div>
+        <div class="modal-char-display">ᜃ</div>
+        <div class="star-burst" id="starBurst">
+          <i class="fas fa-star" id="star1"></i>
+          <i class="fas fa-star" id="star2"></i>
+          <i class="fas fa-star" id="star3"></i>
+        </div>
+        <div class="modal-title">Napakagaling! 🎉</div>
+        <div class="modal-sub">Naitrace mo ang karakter na <strong>ᜃ (KA)</strong>!</div>
+        <div class="modal-stats">
+          <div class="modal-stat">
+            <div class="modal-stat-icon">⭐</div>
+            <div class="modal-stat-val">+50</div>
+            <div class="modal-stat-lbl">XP Earned</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-icon">✏️</div>
+            <div class="modal-stat-val">3</div>
+            <div class="modal-stat-lbl">Attempts</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-icon">🎯</div>
+            <div class="modal-stat-val">87%</div>
+            <div class="modal-stat-lbl">Accuracy</div>
+          </div>
+        </div>
+        <div class="modal-cta-row">
+          <button class="modal-retry-btn" id="modalRetryBtn">
+            <i class="fas fa-redo" style="margin-right:6px; font-size:12px;"></i> Ulitin
+          </button>
+          <button class="modal-next-btn" id="modalNextBtn">
+            Susunod na Karakter <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ─────────────────────────────────────────────
+    // CANVAS SETUP
+    // ─────────────────────────────────────────────
+    const canvas = document.getElementById('tracingCanvas');
+    const container = document.getElementById('canvasContainer');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.scale(dpr, dpr);
+    }
+
+    resizeCanvas();
+
+    // ─────────────────────────────────────────────
+    // STATE
+    // ─────────────────────────────────────────────
+    let isDrawing = false;
+    let currentPath = [];
+    let allPaths = [];
+    let attempts = 3;
+    let maxAttempts = 5;
+    let currentStroke = 1;
+    let totalStrokes = 3;
+    let completedStrokes = 0;
+    let hintActive = false;
+    let lastX, lastY;
+
+    // Approximate guide path control points for ᜃ scaled to canvas units
+    // These define the "correct" path area for proximity checking
+    const guidePathPoints = {
+      1: generateGuidePath1(),
+      2: generateGuidePath2(),
+      3: generateGuidePath3()
+    };
+
+    function getCanvasSize() {
+      return { w: container.offsetWidth, h: container.offsetHeight };
+    }
+
+    function generateGuidePath1() {
+      const pts = [];
+      const { w, h } = getCanvasSize();
+      const sx = w / 300, sy = h / 300;
+      // Bezier sampling of main stroke
+      const steps = 80;
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        // Cubic bezier: start(95,60) cp1(160,55) cp2(215,140) end(200,185)
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * t1 * 95 + 3 * t1 * t1 * t * 160 + 3 * t1 * t * t * 215 + t * t * t * 200;
+        const y1 = t1 * t1 * t1 * 60 + 3 * t1 * t1 * t * 55 + 3 * t1 * t * t * 140 + t * t * t * 185;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * t1 * 200 + 3 * t1 * t1 * t * 185 + 3 * t1 * t * t * 110 + t * t * t * 90;
+        const y1 = t1 * t1 * t1 * 185 + 3 * t1 * t1 * t * 230 + 3 * t1 * t * t * 248 + t * t * t * 230;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      return pts;
+    }
+
+    function generateGuidePath2() {
+      const pts = [];
+      const { w, h } = getCanvasSize();
+      const sx = w / 300, sy = h / 300;
+      const steps = 40;
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * 140 + 2 * t1 * t * 170 + t * t * 185;
+        const y1 = t1 * t1 * 58 + 2 * t1 * t * 48 + t * t * 70;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * 185 + 2 * t1 * t * 195 + t * t * 178;
+        const y1 = t1 * t1 * 70 + 2 * t1 * t * 88 + t * t * 96;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      return pts;
+    }
+
+    function generateGuidePath3() {
+      const pts = [];
+      const { w, h } = getCanvasSize();
+      const sx = w / 300, sy = h / 300;
+      const steps = 50;
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * 108 + 2 * t1 * t * 80 + t * t * 70;
+        const y1 = t1 * t1 * 230 + 2 * t1 * t * 248 + t * t * 235;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * 70 + 2 * t1 * t * 60 + t * t * 75;
+        const y1 = t1 * t1 * 235 + 2 * t1 * t * 220 + t * t * 210;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      for (let t = 0; t <= 1; t += 1 / steps) {
+        const t1 = 1 - t;
+        const x1 = t1 * t1 * 75 + 2 * t1 * t * 90 + t * t * 108;
+        const y1 = t1 * t1 * 210 + 2 * t1 * t * 200 + t * t * 215;
+        pts.push({ x: x1 * sx, y: y1 * sy });
+      }
+      return pts;
+    }
+
+    function distToPath(x, y, pathPoints) {
+      let minDist = Infinity;
+      pathPoints.forEach(p => {
+        const d = Math.hypot(x - p.x, y - p.y);
+        if (d < minDist) minDist = d;
+      });
+      return minDist;
+    }
+
+    // ─────────────────────────────────────────────
+    // DRAWING
+    // ─────────────────────────────────────────────
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (e.touches) {
+        return {
+          x: e.touches[0].clientX - rect.left,
+          y: e.touches[0].clientY - rect.top
+        };
+      }
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      currentPath = [{ x: pos.x, y: pos.y }];
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      currentPath.push({ x: pos.x, y: pos.y });
+
+      // Check proximity to guide path
+      const guide = guidePathPoints[currentStroke] || guidePathPoints[1];
+      const dist = distToPath(pos.x, pos.y, guide);
+      const threshold = container.offsetWidth * 0.15;
+      const isOnPath = dist < threshold;
+
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = isOnPath ? '#C9972B' : '#EF4444';
+      ctx.shadowColor = isOnPath ? 'rgba(201,151,43,0.3)' : 'rgba(239,68,68,0.3)';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function endDraw(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+
+      if (currentPath.length < 5) return;
+
+      // Evaluate the stroke
+      const guide = guidePathPoints[currentStroke] || guidePathPoints[1];
+      let onPathCount = 0;
+      currentPath.forEach(pt => {
+        const dist = distToPath(pt.x, pt.y, guide);
+        if (dist < container.offsetWidth * 0.15) onPathCount++;
+      });
+      const accuracy = onPathCount / currentPath.length;
+      allPaths.push({ path: currentPath, accuracy });
+
+      if (accuracy > 0.55) {
+        handleStrokeSuccess();
+      } else {
+        handleStrokeError();
+      }
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mouseleave', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    // ─────────────────────────────────────────────
+    // STROKE FEEDBACK
+    // ─────────────────────────────────────────────
+    function handleStrokeSuccess() {
+      completedStrokes++;
+      if (window.BaybayinApp) BaybayinApp.playSound('correct');
+      showFeedbackToast('✓ Tama! Magaling!', 'good');
+      updateStrokeUI();
+      updateEncouragement('good');
+
+      if (completedStrokes >= totalStrokes) {
+        setTimeout(() => showSuccessModal(), 700);
+      } else {
+        // Advance to next stroke
+        setTimeout(() => {
+          currentStroke++;
+          updateStrokeGuides();
+          clearCanvas();
+        }, 600);
+      }
+    }
+
+    function handleStrokeError() {
+      attempts++;
+      if (window.BaybayinApp) BaybayinApp.playSound('error');
+      if (attempts > maxAttempts) attempts = maxAttempts;
+      updateAttemptUI();
+      showFeedbackToast('✗ Subukan muli!', 'bad');
+      container.classList.add('feedback-error');
+      updateEncouragement('bad');
+      setTimeout(() => container.classList.remove('feedback-error'), 600);
+    }
+
+    function updateStrokeUI() {
+      container.classList.add('feedback-correct');
+      setTimeout(() => container.classList.remove('feedback-correct'), 600);
+
+      // Update pip
+      const pip = document.getElementById('pip' + completedStrokes);
+      if (pip) {
+        pip.classList.remove('current');
+        pip.classList.add('done');
+      }
+      if (completedStrokes < totalStrokes) {
+        const nextPip = document.getElementById('pip' + (completedStrokes + 1));
+        if (nextPip) nextPip.classList.add('current');
+      }
+
+      // Update stroke counter text
+      document.getElementById('strokeCounter').textContent =
+        Math.min(completedStrokes + 1, totalStrokes) + ' / ' + totalStrokes;
+
+      // Update stroke mini items
+      const item = document.getElementById('strokeItem' + completedStrokes);
+      if (item) {
+        item.classList.remove('active');
+        item.classList.add('done');
+        const num = document.getElementById('sNum' + completedStrokes);
+        if (num) {
+          num.style.background = 'var(--success)';
+          num.innerHTML = '<i class="fas fa-check" style="font-size:7px;"></i>';
+        }
+      }
+      if (completedStrokes < totalStrokes) {
+        const nextItem = document.getElementById('strokeItem' + (completedStrokes + 1));
+        if (nextItem) nextItem.classList.add('active');
+        const nextNum = document.getElementById('sNum' + (completedStrokes + 1));
+        if (nextNum) {
+          nextNum.style.background = 'var(--stroke-blue)';
+          nextNum.style.color = 'white';
+        }
+      }
+    }
+
+    function updateStrokeGuides() {
+      // Show only current stroke guide
+      for (let i = 1; i <= 3; i++) {
+        const g = document.getElementById('strokeGuide' + i);
+        if (g) g.style.opacity = (i === currentStroke) ? '0.7' : '0';
+      }
+      // Update instruction badge
+      const badge = document.querySelector('.instruction-badge');
+      if (badge) badge.textContent = 'Stroke ' + currentStroke + ' of ' + totalStrokes;
+    }
+
+    function updateAttemptUI() {
+      document.getElementById('attemptText').innerHTML =
+        attempts + ' <span>/ ' + maxAttempts + ' Attempts</span>';
+
+      const dots = document.querySelectorAll('.attempt-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.remove('used', 'current');
+        if (i < attempts - 1) dot.classList.add('used');
+        else if (i === attempts - 1) dot.classList.add('current');
+      });
+    }
+
+    function showFeedbackToast(msg, type) {
+      const toast = document.getElementById('canvasFeedback');
+      toast.textContent = msg;
+      toast.className = 'canvas-feedback-toast visible ' + type;
+      setTimeout(() => toast.classList.remove('visible'), 1500);
+    }
+
+    function updateEncouragement(state) {
+      const bar = document.getElementById('encouragementBar');
+      const emoji = document.getElementById('encouragementEmoji');
+      const main = document.getElementById('encouragementMain');
+      const sub = document.getElementById('encouragementSub');
+      const xp = document.getElementById('xpChip');
+
+      if (state === 'good') {
+        bar.classList.remove('error-state');
+        main.classList.remove('error-state');
+        emoji.textContent = '🌟';
+        main.textContent = 'Magaling! Patuloy ka!';
+        sub.textContent = 'Napakahusay ng iyong pagsubok — isa pang hakbang!';
+        xp.textContent = '+10 XP';
+        xp.style.display = 'block';
+      } else {
+        bar.classList.add('error-state');
+        main.classList.add('error-state');
+        emoji.textContent = '💪';
+        main.textContent = 'Subukan muli. Kaya mo ito!';
+        sub.textContent = 'Sundan nang mabuti ang gintong gabay na linya.';
+        xp.style.display = 'none';
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // CLEAR
+    // ─────────────────────────────────────────────
+    function clearCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      currentPath = [];
+    }
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      clearCanvas();
+      showFeedbackToast('Canvas cleared', 'good');
+    });
+
+    // ─────────────────────────────────────────────
+    // HINT
+    // ─────────────────────────────────────────────
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      hintActive = !hintActive;
+      const guide = document.getElementById('strokeGuide' + currentStroke);
+      if (guide) {
+        guide.style.opacity = hintActive ? '1' : '0.7';
+      }
+      const btn = document.getElementById('hintBtn');
+      btn.style.background = hintActive ? 'rgba(59,130,246,0.12)' : '';
+      showFeedbackToast(hintActive ? '💡 Pahiwatig aktibo' : '💡 Pahiwatig naka-off', 'good');
+    });
+
+    // ─────────────────────────────────────────────
+    // READY BUTTON
+    // ─────────────────────────────────────────────
+    document.getElementById('readyBtn').addEventListener('click', () => {
+      showSuccessModal();
+    });
+
+    // ─────────────────────────────────────────────
+    // SUCCESS MODAL
+    // ─────────────────────────────────────────────
+    function showSuccessModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.add('visible');
+      spawnConfetti();
+      setTimeout(() => animateStars(), 300);
+    }
+
+    function animateStars() {
+      ['star1', 'star2', 'star3'].forEach((id, i) => {
+        setTimeout(() => {
+          const star = document.getElementById(id);
+          if (star) star.classList.add('lit');
+        }, i * 200);
+      });
+    }
+
+    function spawnConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#C9972B', '#F5C842', '#1A1F4E', '#22C55E', '#3B82F6', '#FDE68A'];
+      for (let i = 0; i < 30; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.top = Math.random() * 30 + '%';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 0.8 + 's';
+        piece.style.animationDuration = (1 + Math.random() * 0.8) + 's';
+        piece.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 3000);
+      }
+    }
+
+    document.getElementById('modalRetryBtn').addEventListener('click', () => {
+      document.getElementById('successModal').classList.remove('visible');
+      clearCanvas();
+      completedStrokes = 0;
+      currentStroke = 1;
+      attempts = 0;
+      updateAttemptUI();
+      updateStrokeGuides();
+      // Reset pips
+      for (let i = 1; i <= 3; i++) {
+        const pip = document.getElementById('pip' + i);
+        if (pip) {
+          pip.classList.remove('done', 'current');
+          if (i === 1) pip.classList.add('current');
+        }
+      }
+      // Reset stroke items
+      for (let i = 1; i <= 3; i++) {
+        const item = document.getElementById('strokeItem' + i);
+        const num = document.getElementById('sNum' + i);
+        if (item) {
+          item.classList.remove('active', 'done');
+          if (i === 1) item.classList.add('active');
+        }
+        if (num) {
+          num.textContent = i;
+          num.style.background = i === 1 ? 'var(--stroke-blue)' : '#E2E8F0';
+          num.style.color = i === 1 ? 'white' : 'var(--slate)';
+        }
+      }
+      document.getElementById('strokeCounter').textContent = '1 / 3';
+      ['star1', 'star2', 'star3'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s) s.classList.remove('lit');
+      });
+    });
+
+    document.getElementById('modalNextBtn').addEventListener('click', () => {
+      document.getElementById('successModal').classList.remove('visible');
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      showFeedbackToast('Inihahanda ang Malayang Pagsulat...', 'good');
+      setTimeout(() => {
+        window.location.href = '../freehand/index.html';
+      }, 400);
+    });
+
+    // Close modal on backdrop click
+    document.getElementById('successModal').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('visible');
+    });
+
+    // ─────────────────────────────────────────────
+    // NAV
+    // ─────────────────────────────────────────────
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => {
+          i.classList.remove('active');
+          const dot = i.querySelector('.nav-active-dot');
+          if (dot) dot.remove();
+        });
+        this.classList.add('active');
+        const dot = document.createElement('div');
+        dot.className = 'nav-active-dot';
+        this.appendChild(dot);
+      });
+    });
+
+    // Help button
+    document.getElementById('helpBtn').addEventListener('click', () => {
+      showFeedbackToast('💡 Sundan ang may kulay na gabay!', 'good');
+    });
+
+    // Init
+    updateAttemptUI();
+  </script>
+
+</body></html>

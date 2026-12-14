@@ -1,0 +1,1264 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Home Dashboard</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --locked: #CBD5E1;
+      --locked-bg: #F1F5F9;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-baybayin {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(201, 151, 43, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(245, 200, 66, 0.4);
+    }
+
+    /* ── GREETING SECTION ── */
+    .greeting-section {
+      background: var(--navy);
+      padding: 0 20px 24px;
+    }
+
+    .greeting-text {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .greeting-name {
+      color: var(--gold-light);
+    }
+
+    .greeting-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .baybayin-deco-top {
+      font-size: 48px;
+      color: rgba(245, 200, 66, 0.08);
+      position: absolute;
+      right: 20px;
+      top: 60px;
+      font-family: BayFont, serif;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 0 16px 100px;
+    }
+
+    /* ── DAILY CHALLENGE BANNER ── */
+    .daily-challenge {
+      background: linear-gradient(135deg, #92400E 0%, #B45309 40%, #D97706 100%);
+      border-radius: 20px;
+      padding: 20px;
+      margin: -10px 0 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .daily-challenge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(180, 83, 9, 0.45);
+    }
+
+    .challenge-bg-char {
+      position: absolute;
+      right: -10px;
+      top: -8px;
+      font-size: 90px;
+      color: rgba(255,255,255,0.07);
+      font-family: BayFont, serif;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .challenge-bg-pattern {
+      position: absolute;
+      left: -20px;
+      bottom: -20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+
+    .challenge-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .challenge-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .challenge-char-badge {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-family: BayFont, serif;
+      color: var(--gold-light);
+      border: 1.5px solid rgba(245, 200, 66, 0.4);
+      flex-shrink: 0;
+    }
+
+    .challenge-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .challenge-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .challenge-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .challenge-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 2px;
+    }
+
+    .streak-badge {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .challenge-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .challenge-xp {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+
+    .challenge-xp span {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .challenge-cta {
+      background: var(--gold-light);
+      color: var(--navy);
+      border: none;
+      border-radius: 20px;
+      padding: 9px 20px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .challenge-cta:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    .challenge-cta:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 14px;
+    }
+
+    .section-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .section-baybayin {
+      font-family: BayFont, serif;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .section-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .section-link:hover {
+      color: var(--amber);
+    }
+
+    /* ── PROGRESS CARD ── */
+    .progress-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(26, 31, 78, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .level-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-label {
+      font-size: 12px;
+      color: var(--slate);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .level-display {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .level-display span {
+      font-size: 14px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .progress-badges-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 8px 14px;
+      border: 1.5px solid rgba(201, 151, 43, 0.2);
+    }
+
+    .stat-pill .stat-icon {
+      font-size: 16px;
+    }
+
+    .stat-pill .stat-val {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .stat-pill .stat-lbl {
+      font-size: 10px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 4px;
+    }
+
+    .progress-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .progress-bar-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .progress-bar-track {
+      background: #E2E8F0;
+      border-radius: 20px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      width: 30%;
+      position: relative;
+      transition: width 1s ease;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 20px;
+      height: 100%;
+      background: rgba(255,255,255,0.4);
+      border-radius: 0 20px 20px 0;
+    }
+
+    .progress-milestones {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .milestone {
+      font-size: 10px;
+      color: var(--slate-light);
+      font-weight: 500;
+    }
+
+    .milestone.active {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── LEVELS GRID ── */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .level-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 31, 78, 0.13);
+    }
+
+    .level-card:active {
+      transform: translateY(0);
+    }
+
+    /* Completed */
+    .level-card.completed {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 1.5px solid #A7F3D0;
+    }
+
+    /* Active */
+    .level-card.active-level {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15), 0 4px 20px rgba(201, 151, 43, 0.2);
+      animation: glow-pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15), 0 4px 20px rgba(201, 151, 43, 0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 200, 66, 0.25), 0 6px 28px rgba(201, 151, 43, 0.35); }
+    }
+
+    /* Locked */
+    .level-card.locked {
+      background: var(--locked-bg);
+      border: 1.5px solid #E2E8F0;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .level-card.locked:hover {
+      transform: none;
+      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
+    }
+
+    .level-num-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .completed .level-num-tag {
+      background: var(--success-light);
+      color: #15803D;
+    }
+
+    .active-level .level-num-tag {
+      background: rgba(201, 151, 43, 0.15);
+      color: var(--gold);
+    }
+
+    .locked .level-num-tag {
+      background: #E2E8F0;
+      color: var(--slate);
+    }
+
+    .level-card-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .completed .level-card-title { color: #166534; }
+    .active-level .level-card-title { color: var(--navy); }
+    .locked .level-card-title { color: var(--slate); }
+
+    .level-card-baybayin {
+      font-family: BayFont, serif;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .completed .level-card-baybayin { color: #22C55E; }
+    .active-level .level-card-baybayin { color: var(--gold); }
+    .locked .level-card-baybayin { color: var(--locked); }
+
+    .level-status-icon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .completed .level-status-icon {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .active-level .level-status-icon {
+      background: rgba(201, 151, 43, 0.15);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+    }
+
+    .locked .level-status-icon {
+      background: #E2E8F0;
+      color: var(--slate-light);
+    }
+
+    .level-progress-mini {
+      margin-bottom: 10px;
+    }
+
+    .level-progress-track {
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .level-progress-fill {
+      height: 100%;
+      border-radius: 20px;
+    }
+
+    .completed .level-progress-fill {
+      background: var(--success);
+      width: 100%;
+    }
+
+    .active-level .level-progress-fill {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      width: 45%;
+    }
+
+    .locked .level-progress-fill {
+      background: var(--locked);
+      width: 0%;
+    }
+
+    .level-cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 0;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .level-cta-btn.btn-continue {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.3);
+    }
+
+    .level-cta-btn.btn-continue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(201, 151, 43, 0.45);
+    }
+
+    .level-cta-btn.btn-continue:active {
+      transform: translateY(0);
+    }
+
+    .completed-checkmark {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803D;
+      margin-top: 2px;
+    }
+
+    .locked-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-light);
+      margin-top: 2px;
+    }
+
+    .active-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 6px;
+    }
+
+    .active-stars i {
+      font-size: 10px;
+      color: var(--gold-light);
+    }
+
+    .active-stars i.empty {
+      color: #E2E8F0;
+    }
+
+    /* ── QUICK STATS ROW ── */
+    .quick-stats {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .qs-card {
+      flex: 1;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .qs-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .qs-icon {
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+
+    .qs-val {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .qs-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--slate);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 430px;
+      background: var(--white);
+      border-top: 1px solid rgba(26, 31, 78, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 4px 22px;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(26, 31, 78, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      min-width: 52px;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(26, 31, 78, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-item.active:hover {
+      background: rgba(201, 151, 43, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      color: var(--slate-light);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--navy);
+    }
+
+    .nav-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--navy);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .nav-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* Baybayin characters used as decorative (Unicode approximations) */
+    /* Using Unicode Tagalog block */
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="logo-area">
+        <div class="logo-baybayin">ᜐ</div>
+        <div class="logo-text">
+          <span class="logo-title">Sulat Baybayin</span>
+          <span class="logo-subtitle">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="notif-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+      </div>
+    </div>
+
+    <!-- GREETING -->
+    <div class="greeting-section" style="position:relative;">
+      <div class="baybayin-deco-top">ᜐᜊ</div>
+      <p class="greeting-sub" style="margin-bottom:4px;">Magandang umaga! 🌅</p>
+      <h1 class="greeting-text">Kamusta, <span class="greeting-name">Juan!</span></h1>
+      <p class="greeting-sub" style="margin-top:4px;">Patuloy nating pag-aralan ang Baybayin ngayon.</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- DAILY CHALLENGE BANNER -->
+      <div class="daily-challenge">
+        <div class="challenge-bg-char">ᜃ</div>
+        <div class="challenge-bg-pattern"></div>
+        <div class="challenge-header">
+          <div class="challenge-left">
+            <div class="challenge-char-badge">ᜃ</div>
+            <div class="challenge-info">
+              <span class="challenge-label">✨ Araw-araw na Hamon</span>
+              <span class="challenge-title">Isulat ang 'Ka'</span>
+              <span class="challenge-desc">Huluin at isulat ang karakter na ito</span>
+            </div>
+          </div>
+          <div class="streak-badge">🔥 5 days</div>
+        </div>
+        <div class="challenge-footer">
+          <span class="challenge-xp">Makakuha ng <span>+50 XP</span> ngayon!</span>
+          <button class="challenge-cta">Simulan Na →</button>
+        </div>
+      </div>
+
+      <!-- QUICK STATS ROW -->
+      <div class="quick-stats" style="margin-top:20px;">
+        <div class="qs-card">
+          <div class="qs-icon">⭐</div>
+          <div class="qs-val">420</div>
+          <div class="qs-lbl">XP Points</div>
+        </div>
+        <div class="qs-card">
+          <div class="qs-icon">🏅</div>
+          <div class="qs-val">3</div>
+          <div class="qs-lbl">Mga Badge</div>
+        </div>
+        <div class="qs-card">
+          <div class="qs-icon">🔥</div>
+          <div class="qs-val">5</div>
+          <div class="qs-lbl">Araw Streak</div>
+        </div>
+        <div class="qs-card">
+          <div class="qs-icon">📖</div>
+          <div class="qs-val">17</div>
+          <div class="qs-lbl">Natutunan</div>
+        </div>
+      </div>
+
+      <!-- PROGRESS SECTION -->
+      <div class="section-header">
+        <div>
+          <div class="section-title">Iyong Pag-unlad</div>
+          <div style="font-size:11px; color:var(--slate); margin-top:1px;">ᜁᜌᜓᜅ᜔ ᜉᜄ᜔-ᜓᜈ᜔ᜎᜇ᜔</div>
+        </div>
+        <a href="#" class="section-link">Tingnan lahat</a>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <div class="level-info">
+            <span class="level-label">Kasalukuyang Antas</span>
+            <div class="level-display">Level 3 <span>/ 10</span></div>
+          </div>
+          <div style="width:56px;height:56px;position:relative;">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="96.7" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C9972B"></stop>
+                  <stop offset="100%" stop-color="#F5C842"></stop>
+                </linearGradient>
+              </defs>
+              <text x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">30%</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-labels">
+            <span class="progress-bar-title">Kabuuang Pag-unlad</span>
+            <span class="progress-bar-pct">30% kumpleto</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-milestones">
+            <span class="milestone active">L1 ✓</span>
+            <span class="milestone active">L2 ✓</span>
+            <span class="milestone active">L3 ▶</span>
+            <span class="milestone">L5</span>
+            <span class="milestone">L7</span>
+            <span class="milestone">L10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVELS GRID -->
+      <div class="section-header" style="margin-top:24px;">
+        <div>
+          <div class="section-title">Mga Antas</div>
+          <div style="font-size:11px; color:var(--slate); margin-top:1px;">ᜋᜄ ᜀᜈᜆᜐ᜔</div>
+        </div>
+      </div>
+
+      <div class="levels-grid">
+
+        <!-- Level 1 – Completed -->
+        <div class="level-card completed">
+          <div class="level-status-icon"><i class="fas fa-check"></i></div>
+          <div class="level-num-tag">Antas 1</div>
+          <div class="level-card-baybayin">ᜀ</div>
+          <div class="level-card-title">Discover Baybayin</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="completed-checkmark">
+            <i class="fas fa-check-circle"></i> Natapos na!
+          </div>
+        </div>
+
+        <!-- Level 2 – Completed -->
+        <div class="level-card completed">
+          <div class="level-status-icon"><i class="fas fa-check"></i></div>
+          <div class="level-num-tag">Antas 2</div>
+          <div class="level-card-baybayin">ᜊ</div>
+          <div class="level-card-title">Meet the Characters</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="completed-checkmark">
+            <i class="fas fa-check-circle"></i> Natapos na!
+          </div>
+        </div>
+
+        <!-- Level 3 – Active -->
+        <div class="level-card active-level">
+          <div class="level-status-icon"><i class="fas fa-play"></i></div>
+          <div class="level-num-tag">Antas 3</div>
+          <div class="level-card-baybayin">ᜆ</div>
+          <div class="level-card-title">Trace It</div>
+          <div class="active-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star empty"></i>
+          </div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <button class="level-cta-btn btn-continue">Ipagpatuloy →</button>
+        </div>
+
+        <!-- Level 4 – Locked -->
+        <div class="level-card locked">
+          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
+          <div class="level-num-tag">Antas 4</div>
+          <div class="level-card-baybayin">ᜇ</div>
+          <div class="level-card-title">Write It</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
+        </div>
+
+        <!-- Level 5 – Locked -->
+        <div class="level-card locked">
+          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
+          <div class="level-num-tag">Antas 5</div>
+          <div class="level-card-baybayin">ᜄ</div>
+          <div class="level-card-title">Read It</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
+        </div>
+
+        <!-- Level 6 – Locked -->
+        <div class="level-card locked">
+          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
+          <div class="level-num-tag">Antas 6</div>
+          <div class="level-card-baybayin">ᜑ</div>
+          <div class="level-card-title">Word Builder</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
+        </div>
+
+        <!-- Level 7 – Locked -->
+        <div class="level-card locked">
+          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
+          <div class="level-num-tag">Antas 7</div>
+          <div class="level-card-baybayin">ᜎ</div>
+          <div class="level-card-title">Sentence Play</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
+        </div>
+
+        <!-- Level 8 – Locked (single center using span) -->
+        <div class="level-card locked">
+          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
+          <div class="level-num-tag">Antas 8–10</div>
+          <div class="level-card-baybayin">ᜋ</div>
+          <div class="level-card-title">Master Challenges</div>
+          <div class="level-progress-mini">
+            <div class="level-progress-track">
+              <div class="level-progress-fill"></div>
+            </div>
+          </div>
+          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
+        </div>
+
+      </div>
+
+      <!-- Bottom padding for nav -->
+      <div style="height:16px;"></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <a class="nav-item active" href="../home/index.html">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-house nav-icon"></i>
+        </div>
+        <span class="nav-label">Home</span>
+        <div class="nav-active-dot"></div>
+      </a>
+      <a class="nav-item" href="../library/index.html">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-font nav-icon"></i>
+        </div>
+        <span class="nav-label">Karakter</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-pencil nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagsasanay</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-clipboard-check nav-icon"></i>
+        </div>
+        <span class="nav-label">Pagtatasa</span>
+      </a>
+      <a class="nav-item">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-user nav-icon"></i>
+        </div>
+        <span class="nav-label">Profile</span>
+      </a>
+      
+    </nav>
+
+  </div>
+
+  <script>
+    // Animate progress bar on load & setup dynamic user
+    window.addEventListener('load', () => {
+      const fill = document.querySelector('.progress-bar-fill');
+      if (fill) {
+        fill.style.width = '0%';
+        setTimeout(() => {
+          fill.style.width = '30%';
+        }, 300);
+      }
+
+      // Populate user info if available
+      try {
+        const u = BaybayinApp.getUser();
+        if (u && u.name) {
+          const nameSpan = document.querySelector('.greeting-name');
+          if (nameSpan) nameSpan.textContent = u.name.split(' ')[0] + '!';
+          const avatarBtn = document.querySelector('.avatar-btn');
+          if (avatarBtn) avatarBtn.textContent = u.name.charAt(0).toUpperCase();
+        }
+      } catch (e) {}
+    });
+
+    // Connect Level 3 / Continue CTA to lesson
+    document.querySelectorAll('.btn-continue, .challenge-cta, .level-card.active-level').forEach(btn => {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        window.location.href = '../lesson/index.html';
+      });
+    });
+
+    // Level card completed click
+    document.querySelectorAll('.level-card.completed').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        window.location.href = '../lesson/index.html';
+      });
+    });
+
+    // Level card locked feedback
+    document.querySelectorAll('.level-card.locked').forEach(card => {
+      card.style.cursor = 'not-allowed';
+      card.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('error');
+        alert('Naka-lock pa ang antas na ito. Tapusin muna ang Antas 3 (Trace It)!');
+      });
+    });
+
+    // Quick Stats shortcuts
+    document.querySelectorAll('.qs-card').forEach((card, i) => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => {
+        if (window.BaybayinApp) BaybayinApp.playSound('click');
+        if (i === 0 || i === 2) window.location.href = '../results/index.html';
+        else if (i === 1) window.location.href = '../results/index.html';
+        else if (i === 3) window.location.href = '../library/index.html';
+      });
+    });
+
+    // Add ripple keyframe
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple-out {
+        to { transform: scale(20); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+  <script src="../shared/baybayin-app.js"></script>
+
+</body></html>

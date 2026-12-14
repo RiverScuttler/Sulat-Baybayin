@@ -1,0 +1,1374 @@
+<!DOCTYPE html><html lang="fil"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Login &amp; Register</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1A1F4E;
+      --navy-light: #252b6b;
+      --navy-dark: #0f1230;
+      --gold: #C9972B;
+      --gold-light: #F5C842;
+      --gold-pale: #FDE68A;
+      --cream: #FDF6E3;
+      --white: #FFFFFF;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #22C55E;
+      --success-light: #DCFCE7;
+      --error: #EF4444;
+      --error-light: #FEF2F2;
+      --border: #E2E8F0;
+    }
+
+    html, body {
+      width: 430px;
+      min-height: 932px;
+      margin: 0 auto;
+      background: #e8e8e8;
+      font-family: BayFont, 'Inter', sans-serif;
+    }
+
+    .phone-frame {
+      width: 430px;
+      min-height: 932px;
+      background: var(--navy);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero-header {
+      background: var(--navy);
+      padding: 64px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-deco-1 {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(245, 200, 66, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-deco-2 {
+      position: absolute;
+      bottom: -30px;
+      right: -10px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(245, 200, 66, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-baybayin-deco {
+      position: absolute;
+      top: 30px;
+      right: 24px;
+      font-size: 72px;
+      font-family: BayFont, serif;
+      color: rgba(245, 200, 66, 0.07);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+
+    .hero-baybayin-deco-left {
+      position: absolute;
+      bottom: 10px;
+      left: 20px;
+      font-size: 52px;
+      font-family: BayFont, serif;
+      color: rgba(245, 200, 66, 0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .app-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-logo-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-family: BayFont, serif;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: 0 8px 28px rgba(201, 151, 43, 0.45), 0 0 0 8px rgba(245, 200, 66, 0.1);
+    }
+
+    .app-name-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .app-name {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .app-tagline {
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* ── CARD SHEET ── */
+    .card-sheet {
+      background: var(--cream);
+      border-radius: 28px 28px 0 0;
+      flex: 1;
+      padding: 0 0 40px;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    /* ── TAB SWITCHER ── */
+    .tab-switcher {
+      display: flex;
+      margin: 0 20px;
+      border-bottom: 2px solid var(--border);
+      gap: 0;
+      position: relative;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 18px 12px 14px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--slate-light);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s ease;
+      letter-spacing: 0.1px;
+    }
+
+    .tab-btn.active {
+      color: var(--navy);
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 3px 3px 0 0;
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--slate);
+    }
+
+    /* ── FORM PANELS ── */
+    .form-panels {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-panel {
+      padding: 24px 20px 0;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      animation: slideIn 0.3s ease;
+    }
+
+    .form-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── FORM FIELDS ── */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--slate-light);
+      font-size: 14px;
+      pointer-events: none;
+      transition: color 0.2s ease;
+      z-index: 1;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 44px 13px 40px;
+      font-family: BayFont, 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field-input::placeholder {
+      color: var(--slate-light);
+      font-weight: 400;
+    }
+
+    .field-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 151, 43, 0.12);
+    }
+
+    .field-input:focus + .field-icon,
+    .field-wrap:focus-within .field-icon {
+      color: var(--gold);
+    }
+
+    .field-input.has-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    .field-input.has-success {
+      border-color: var(--success);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+    }
+
+    select.field-input {
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 14px;
+      color: var(--slate-light);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--slate-light);
+      font-size: 14px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+      z-index: 1;
+    }
+
+    .toggle-pw:hover {
+      color: var(--navy);
+    }
+
+    .field-error {
+      font-size: 11px;
+      color: var(--error);
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-error.visible {
+      display: flex;
+    }
+
+    /* ── FORGOT PASSWORD ── */
+    .forgot-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: right;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      display: block;
+      margin-top: -10px;
+      margin-bottom: 16px;
+    }
+
+    .forgot-link:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 20px rgba(201, 151, 43, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201, 151, 43, 0.55);
+    }
+
+    .cta-btn:hover::before {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.3);
+    }
+
+    .cta-btn.loading .btn-text { display: none; }
+    .cta-btn.loading .btn-spinner { display: flex; }
+
+    .btn-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-spinner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .spinner-ring {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(26,31,78,0.2);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .divider-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-light);
+    }
+
+    /* ── ROLE SELECTOR ── */
+    .role-section {
+      margin-bottom: 4px;
+    }
+
+    .role-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .role-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .role-card {
+      flex: 1;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card:hover:not(.selected) {
+      border-color: rgba(201, 151, 43, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(26, 31, 78, 0.08);
+    }
+
+    .role-card.selected {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(201, 151, 43, 0.06) 0%, rgba(245, 200, 66, 0.08) 100%);
+      box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15), 0 4px 16px rgba(201, 151, 43, 0.2);
+    }
+
+    .role-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--white);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .role-card.selected .role-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .role-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(26, 31, 78, 0.05);
+      transition: background 0.2s ease;
+    }
+
+    .role-card.selected .role-icon-wrap {
+      background: rgba(201, 151, 43, 0.15);
+    }
+
+    .role-card-title {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .role-card-sub {
+      font-size: 10px;
+      color: var(--slate);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* ── FORM SECTION DIVIDER ── */
+    .form-section-label {
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid rgba(201, 151, 43, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-section-label i {
+      font-size: 10px;
+    }
+
+    /* ── TWO-COL ROW ── */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ── PW STRENGTH ── */
+    .pw-strength-wrap {
+      margin-top: -8px;
+      margin-bottom: 4px;
+    }
+
+    .pw-strength-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .pw-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      transition: background 0.3s ease;
+    }
+
+    .pw-bar.weak { background: var(--error); }
+    .pw-bar.medium { background: #F59E0B; }
+    .pw-bar.strong { background: var(--success); }
+
+    .pw-strength-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-light);
+    }
+
+    .pw-strength-label.weak { color: var(--error); }
+    .pw-strength-label.medium { color: #F59E0B; }
+    .pw-strength-label.strong { color: var(--success); }
+
+    /* ── TERMS ── */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .terms-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .terms-text {
+      font-size: 11px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    .terms-link {
+      color: var(--gold);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .terms-link:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── SWITCH PROMPT ── */
+    .switch-prompt {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate);
+      margin-top: 12px;
+      padding-bottom: 8px;
+    }
+
+    .switch-link {
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .switch-link:hover {
+      color: var(--gold);
+    }
+
+    /* ── SCROLL PADDING ── */
+    .form-scroll-pad {
+      height: 20px;
+    }
+
+    /* Input no-icon variant */
+    .field-input.no-icon {
+      padding-left: 16px;
+    }
+
+    /* Baybayin character pill decoration */
+    .char-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(201, 151, 43, 0.12);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .char-pill .baybayin-char {
+      font-size: 14px;
+      font-family: BayFont, serif;
+    }
+  </style>
+<link rel="stylesheet" href="../shared/offline.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- HERO HEADER -->
+    <div class="hero-header">
+      <div class="hero-deco-1"></div>
+      <div class="hero-deco-2"></div>
+      <div class="hero-baybayin-deco">ᜐᜊ</div>
+      <div class="hero-baybayin-deco-left">ᜎᜓ</div>
+
+      <div class="app-logo-wrap">
+        <div class="app-logo-icon">ᜐ</div>
+        <div class="app-name-block">
+          <span class="app-name">Sulat Baybayin</span>
+          <span class="app-tagline">ᜐᜓᜎᜆ᜔ ᜊᜌ᜔ᜊᜌᜒᜈ᜔</span>
+          <span class="app-subtitle">Matuto, Magsulat, Maglingkod sa Kultura</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD SHEET -->
+    <div class="card-sheet">
+
+      <!-- TAB SWITCHER -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">
+          <i class="fas fa-right-to-bracket" style="margin-right:6px; font-size:12px;"></i>Mag-log in
+        </button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">
+          <i class="fas fa-user-plus" style="margin-right:6px; font-size:12px;"></i>Mag-register
+        </button>
+      </div>
+
+      <!-- FORM PANELS -->
+      <div class="form-panels">
+
+        <!-- ── LOGIN PANEL ── -->
+        <div class="form-panel active" id="panel-login">
+
+          <!-- Role Selector -->
+          <div class="role-section" style="margin-bottom:20px;">
+            <div class="role-label">Pumili ng papel</div>
+            <div class="role-row">
+              <div class="role-card selected" id="role-student" onclick="selectRole('student')">
+                <div class="role-check"><i class="fas fa-check"></i></div>
+                <div class="role-icon-wrap">🎒</div>
+                <div class="role-card-title">Mag-aaral</div>
+                <div class="role-card-sub">Student</div>
+              </div>
+              <div class="role-card" id="role-teacher" onclick="selectRole('teacher')">
+                <div class="role-check"><i class="fas fa-check"></i></div>
+                <div class="role-icon-wrap">📚</div>
+                <div class="role-card-title">Guro / Admin</div>
+                <div class="role-card-sub">Teacher / Admin</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Username Field -->
+          <div class="field-group">
+            <label class="field-label" for="login-username">
+              <i class="fas fa-user" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Username
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-user field-icon"></i>
+              <input type="text" id="login-username" class="field-input" placeholder="Ilagay ang iyong username" autocomplete="username">
+            </div>
+            <div class="field-error" id="login-username-error">
+              <i class="fas fa-circle-exclamation"></i> Pakiusap punan ang field na ito.
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="field-group">
+            <label class="field-label" for="login-password">
+              <i class="fas fa-lock" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Password
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-lock field-icon"></i>
+              <input type="password" id="login-password" class="field-input" placeholder="Ilagay ang iyong password" autocomplete="current-password">
+              <button class="toggle-pw" onclick="togglePw('login-password', this)" type="button" aria-label="Ipakita ang password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="login-password-error">
+              <i class="fas fa-circle-exclamation"></i> Maling password. Subukan muli.
+            </div>
+          </div>
+
+          <!-- Forgot Password -->
+          <a class="forgot-link" id="forgot-link">
+            <i class="fas fa-key" style="font-size:10px;"></i> Nakalimutan ang password?
+          </a>
+
+          <!-- Login CTA -->
+          <button class="cta-btn" id="login-btn" onclick="handleLogin()" type="button">
+            <div class="btn-text">
+              <i class="fas fa-right-to-bracket"></i> <span data-i18n="login.btn_login">Mag-log In</span>
+            </div>
+            <div class="btn-spinner">
+              <div class="spinner-ring"></div>
+              <span style="color:var(--navy); font-weight:700;">Naglo-load...</span>
+            </div>
+          </button>
+
+          <!-- Quick Demo Buttons -->
+          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-size: 10px; font-weight: 700; color: var(--gold); text-align: center; letter-spacing: 0.5px; text-transform: uppercase;" data-i18n="login.demo_header">
+              Mabilisang Pagsubok (Quick Demo Login):
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" onclick="quickLogin('student')" style="flex: 1; padding: 9px 8px; border-radius: 10px; background: rgba(26, 31, 78, 0.08); border: 1.5px dashed var(--navy); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: var(--navy); cursor: pointer; transition: all 0.15s ease;">
+                🎓 <span data-i18n="login.btn_demo_student">Demo: Mag-aaral</span>
+              </button>
+              <button type="button" onclick="quickLogin('teacher')" style="flex: 1; padding: 9px 8px; border-radius: 10px; background: rgba(201, 151, 43, 0.12); border: 1.5px dashed var(--gold); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: #9A6B0A; cursor: pointer; transition: all 0.15s ease;">
+                👩‍🏫 <span data-i18n="login.btn_demo_teacher">Demo: Guro</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-text">o</span>
+            <div class="divider-line"></div>
+          </div>
+
+          <!-- Switch to Register -->
+          <p class="switch-prompt">
+            <span data-i18n="login.no_account">Wala ka pang account?</span>
+            <a class="switch-link" onclick="switchTab('register')" data-i18n="login.tab_register">Mag-register ngayon →</a>
+          </p>
+
+          <div class="form-scroll-pad"></div>
+        </div>
+
+        <!-- ── REGISTER PANEL ── -->
+        <div class="form-panel" id="panel-register">
+
+          <!-- Personal Info Section -->
+          <div class="form-section-label">
+            <i class="fas fa-circle-user"></i> Personal na Impormasyon
+          </div>
+
+          <!-- Full Name -->
+          <div class="field-group">
+            <label class="field-label" for="reg-fullname">
+              <i class="fas fa-id-card" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Buong Pangalan
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-id-card field-icon"></i>
+              <input type="text" id="reg-fullname" class="field-input" placeholder="Juan dela Cruz" autocomplete="name">
+            </div>
+            <div class="field-error" id="reg-fullname-error">
+              <i class="fas fa-circle-exclamation"></i> Pakiusap punan ang iyong buong pangalan.
+            </div>
+          </div>
+
+          <!-- Grade Level + Section Row -->
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="reg-grade">
+                <i class="fas fa-graduation-cap" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Antas
+              </label>
+              <div class="field-wrap">
+                <i class="fas fa-graduation-cap field-icon"></i>
+                <select id="reg-grade" class="field-input">
+                  <option value="" disabled="" selected="">Pumili</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+                <i class="fas fa-chevron-down select-arrow"></i>
+              </div>
+              <div class="field-error" id="reg-grade-error">
+                <i class="fas fa-circle-exclamation"></i> Pumili ng antas.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reg-section">
+                <i class="fas fa-users" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Seksyon
+              </label>
+              <div class="field-wrap">
+                <i class="fas fa-users field-icon"></i>
+                <input type="text" id="reg-section" class="field-input" placeholder="Malinaw">
+              </div>
+              <div class="field-error" id="reg-section-error">
+                <i class="fas fa-circle-exclamation"></i> Punan ang seksyon.
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Info Section -->
+          <div class="form-section-label" style="margin-top:4px;">
+            <i class="fas fa-shield-halved"></i> Impormasyon ng Account
+          </div>
+
+          <!-- Username -->
+          <div class="field-group">
+            <label class="field-label" for="reg-username">
+              <i class="fas fa-at" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Username
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-at field-icon"></i>
+              <input type="text" id="reg-username" class="field-input" placeholder="halimbawa: juan_dc" autocomplete="username">
+            </div>
+            <div class="field-error" id="reg-username-error">
+              <i class="fas fa-circle-exclamation"></i> Hindi available ang username na ito.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="field-group">
+            <label class="field-label" for="reg-password">
+              <i class="fas fa-lock" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Password
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-lock field-icon"></i>
+              <input type="password" id="reg-password" class="field-input" placeholder="Minimum 8 na karakter" autocomplete="new-password" oninput="checkPwStrength(this.value)">
+              <button class="toggle-pw" onclick="togglePw('reg-password', this)" type="button" aria-label="Ipakita ang password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <!-- PW Strength -->
+            <div class="pw-strength-wrap" id="pw-strength-wrap" style="display:none;">
+              <div class="pw-strength-bars">
+                <div class="pw-bar" id="pw-bar-1"></div>
+                <div class="pw-bar" id="pw-bar-2"></div>
+                <div class="pw-bar" id="pw-bar-3"></div>
+                <div class="pw-bar" id="pw-bar-4"></div>
+              </div>
+              <span class="pw-strength-label" id="pw-strength-label">Mahina</span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="field-group">
+            <label class="field-label" for="reg-confirm">
+              <i class="fas fa-lock" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Kumpirmahin ang Password
+            </label>
+            <div class="field-wrap">
+              <i class="fas fa-lock field-icon"></i>
+              <input type="password" id="reg-confirm" class="field-input" placeholder="Ulitin ang password" autocomplete="new-password" oninput="checkConfirmPw(this.value)">
+              <button class="toggle-pw" onclick="togglePw('reg-confirm', this)" type="button" aria-label="Ipakita ang password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="reg-confirm-error">
+              <i class="fas fa-circle-exclamation"></i> Hindi magkapareho ang mga password.
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <div class="terms-row">
+            <input type="checkbox" class="terms-checkbox" id="terms-check">
+            <label class="terms-text" for="terms-check">
+              Sumasang-ayon ako sa <a class="terms-link">Mga Tuntunin ng Serbisyo</a> at <a class="terms-link">Patakaran sa Privacy</a> ng Sulat Baybayin.
+            </label>
+          </div>
+
+          <!-- Register CTA -->
+          <button class="cta-btn" id="register-btn" onclick="handleRegister()" type="button">
+            <div class="btn-text">
+              <i class="fas fa-user-plus"></i> Mag-register
+            </div>
+            <div class="btn-spinner">
+              <div class="spinner-ring"></div>
+              <span style="color:var(--navy); font-weight:700;">Nagpoproseso...</span>
+            </div>
+          </button>
+
+          <!-- Switch to Login -->
+          <p class="switch-prompt">
+            Mayroon na bang account?
+            <a class="switch-link" onclick="switchTab('login')">Mag-log in →</a>
+          </p>
+
+          <div class="form-scroll-pad"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── TAB SWITCHING ──
+    function switchTab(tab) {
+      const loginTab = document.getElementById('tab-login');
+      const registerTab = document.getElementById('tab-register');
+      const loginPanel = document.getElementById('panel-login');
+      const registerPanel = document.getElementById('panel-register');
+
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        registerTab.classList.remove('active');
+        loginPanel.classList.add('active');
+        registerPanel.classList.remove('active');
+      } else {
+        registerTab.classList.add('active');
+        loginTab.classList.remove('active');
+        registerPanel.classList.add('active');
+        loginPanel.classList.remove('active');
+      }
+    }
+
+    // ── ROLE SELECTOR ──
+    let selectedRole = 'student';
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('role-student').classList.toggle('selected', role === 'student');
+      document.getElementById('role-teacher').classList.toggle('selected', role === 'teacher');
+    }
+
+    // ── PASSWORD VISIBILITY TOGGLE ──
+    function togglePw(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+        btn.style.color = 'var(--navy)';
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+        btn.style.color = '';
+      }
+    }
+
+    // ── PASSWORD STRENGTH ──
+    function checkPwStrength(value) {
+      const wrap = document.getElementById('pw-strength-wrap');
+      const bar1 = document.getElementById('pw-bar-1');
+      const bar2 = document.getElementById('pw-bar-2');
+      const bar3 = document.getElementById('pw-bar-3');
+      const bar4 = document.getElementById('pw-bar-4');
+      const label = document.getElementById('pw-strength-label');
+
+      const bars = [bar1, bar2, bar3, bar4];
+
+      if (!value) {
+        wrap.style.display = 'none';
+        bars.forEach(b => b.className = 'pw-bar');
+        return;
+      }
+
+      wrap.style.display = 'block';
+
+      let score = 0;
+      if (value.length >= 8) score++;
+      if (/[A-Z]/.test(value)) score++;
+      if (/[0-9]/.test(value)) score++;
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+
+      bars.forEach((b, i) => {
+        b.classList.remove('weak', 'medium', 'strong');
+        if (i < score) {
+          if (score <= 1) b.classList.add('weak');
+          else if (score <= 2) b.classList.add('medium');
+          else b.classList.add('strong');
+        }
+      });
+
+      label.classList.remove('weak', 'medium', 'strong');
+      if (score <= 1) { label.textContent = 'Mahina'; label.classList.add('weak'); }
+      else if (score <= 2) { label.textContent = 'Katamtaman'; label.classList.add('medium'); }
+      else if (score === 3) { label.textContent = 'Malakas'; label.classList.add('strong'); }
+      else { label.textContent = 'Napakalakas ✓'; label.classList.add('strong'); }
+    }
+
+    // ── CONFIRM PASSWORD CHECK ──
+    function checkConfirmPw(value) {
+      const pw = document.getElementById('reg-password').value;
+      const input = document.getElementById('reg-confirm');
+      const error = document.getElementById('reg-confirm-error');
+      if (value && pw !== value) {
+        input.classList.add('has-error');
+        error.classList.add('visible');
+      } else if (value && pw === value) {
+        input.classList.remove('has-error');
+        input.classList.add('has-success');
+        error.classList.remove('visible');
+      } else {
+        input.classList.remove('has-error', 'has-success');
+        error.classList.remove('visible');
+      }
+    }
+
+    // ── FORGOT PASSWORD ──
+    document.getElementById('forgot-link').addEventListener('click', function() {
+      const msg = document.createElement('div');
+      msg.style.cssText = `
+        position: fixed;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--navy);
+        color: var(--white);
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        z-index: 9999;
+        font-family: BayFont, 'Inter', sans-serif;
+        white-space: nowrap;
+        border: 1.5px solid rgba(245,200,66,0.3);
+        animation: toastIn 0.3s ease;
+      `;
+      msg.innerHTML = '<i class="fas fa-envelope" style="margin-right:8px; color:#F5C842;"></i>Susuguin namin ang reset link sa iyong email.';
+      document.body.appendChild(msg);
+      setTimeout(() => {
+        msg.style.opacity = '0';
+        msg.style.transform = 'translateX(-50%) translateY(10px)';
+        msg.style.transition = 'all 0.3s ease';
+        setTimeout(() => msg.remove(), 300);
+      }, 2800);
+    });
+
+    // ── LOGIN HANDLER ──
+    function handleLogin() {
+      const username = document.getElementById('login-username');
+      const password = document.getElementById('login-password');
+      const usernameErr = document.getElementById('login-username-error');
+      const passwordErr = document.getElementById('login-password-error');
+      let valid = true;
+
+      // Reset
+      username.classList.remove('has-error', 'has-success');
+      password.classList.remove('has-error', 'has-success');
+      usernameErr.classList.remove('visible');
+      passwordErr.classList.remove('visible');
+
+      if (!username.value.trim()) {
+        username.classList.add('has-error');
+        usernameErr.classList.add('visible');
+        valid = false;
+      }
+
+      if (!password.value.trim()) {
+        password.classList.add('has-error');
+        passwordErr.classList.add('visible');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Simulate loading & perform login
+      const btn = document.getElementById('login-btn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        username.classList.add('has-success');
+        password.classList.add('has-success');
+
+        const uVal = username.value.trim();
+        let user;
+        if (selectedRole === 'teacher') {
+          user = {
+            name: 'Gng. Maria Santos',
+            username: uVal || 'maria.santos',
+            role: 'teacher',
+            title: 'Senior High Filipino Teacher / Admin'
+          };
+          localStorage.setItem('baybayin_user', JSON.stringify(user));
+          showToast('✓ Matagumpay na naka-log in bilang Guro! Inililipat...', 'success');
+          setTimeout(() => {
+            window.location.href = '../teacher/index.html';
+          }, 600);
+        } else {
+          user = {
+            name: uVal ? (uVal.charAt(0).toUpperCase() + uVal.slice(1).replace('.', ' ')) : 'Juan Dela Cruz',
+            username: uVal || 'juan.delacruz',
+            role: 'student',
+            grade: 'Baitang 11 - Makabayan',
+            streak: 5,
+            xp: 420,
+            rank: 3
+          };
+          localStorage.setItem('baybayin_user', JSON.stringify(user));
+          showToast('✓ Matagumpay na naka-log in! Inililipat sa Dashboard...', 'success');
+          setTimeout(() => {
+            window.location.href = '../home/index.html';
+          }, 600);
+        }
+      }, 1000);
+    }
+
+    // ── QUICK DEMO LOGIN ──
+    function quickLogin(role) {
+      selectRole(role);
+      const usernameInput = document.getElementById('login-username');
+      const passwordInput = document.getElementById('login-password');
+      if (role === 'teacher') {
+        usernameInput.value = 'maria.santos';
+        passwordInput.value = 'teacher2026';
+      } else {
+        usernameInput.value = 'juan.delacruz';
+        passwordInput.value = 'student2026';
+      }
+      handleLogin();
+    }
+
+    // ── REGISTER HANDLER ──
+    function handleRegister() {
+      const fields = [
+        { id: 'reg-fullname', errorId: 'reg-fullname-error' },
+        { id: 'reg-grade', errorId: 'reg-grade-error' },
+        { id: 'reg-section', errorId: 'reg-section-error' },
+        { id: 'reg-username', errorId: 'reg-username-error' },
+      ];
+
+      let valid = true;
+
+      fields.forEach(({ id, errorId }) => {
+        const input = document.getElementById(id);
+        const err = document.getElementById(errorId);
+        input.classList.remove('has-error', 'has-success');
+        err.classList.remove('visible');
+        if (!input.value.trim()) {
+          input.classList.add('has-error');
+          err.classList.add('visible');
+          valid = false;
+        } else {
+          input.classList.add('has-success');
+        }
+      });
+
+      const pw = document.getElementById('reg-password');
+      const confirm = document.getElementById('reg-confirm');
+      const confirmErr = document.getElementById('reg-confirm-error');
+
+      if (!pw.value.trim() || pw.value.length < 8) {
+        pw.classList.add('has-error');
+        valid = false;
+      } else {
+        pw.classList.add('has-success');
+      }
+
+      if (pw.value !== confirm.value || !confirm.value) {
+        confirm.classList.add('has-error');
+        confirmErr.classList.add('visible');
+        valid = false;
+      }
+
+      const termsCheck = document.getElementById('terms-check');
+      if (!termsCheck.checked) {
+        showToast('⚠️ Pakisang-ayunan ang mga tuntunin bago magpatuloy.', 'warning');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const btn = document.getElementById('register-btn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const grade = document.getElementById('reg-grade').value.trim();
+      const regUser = document.getElementById('reg-username').value.trim();
+
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+
+        const newUser = {
+          name: fullName,
+          username: regUser,
+          role: 'student',
+          grade: grade,
+          streak: 1,
+          xp: 100,
+          rank: 5
+        };
+        localStorage.setItem('baybayin_user', JSON.stringify(newUser));
+
+        showToast('🎉 Matagumpay na na-register! Maligayang pagdating, ' + fullName + '!', 'success');
+        setTimeout(() => {
+          window.location.href = '../home/index.html';
+        }, 1200);
+      }, 1400);
+    }
+
+    // ── TOAST ──
+    function showToast(message, type = 'success') {
+      const colors = {
+        success: { bg: '#166534', border: 'rgba(34,197,94,0.4)' },
+        warning: { bg: '#92400E', border: 'rgba(245,158,11,0.4)' },
+        error: { bg: '#991B1B', border: 'rgba(239,68,68,0.4)' },
+      };
+      const c = colors[type];
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${c.bg};
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+        z-index: 9999;
+        font-family: BayFont, 'Inter', sans-serif;
+        max-width: 360px;
+        text-align: center;
+        border: 1.5px solid ${c.border};
+        line-height: 1.5;
+      `;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ── INPUT FOCUS EFFECTS ──
+    document.querySelectorAll('.field-input').forEach(input => {
+      input.addEventListener('focus', function() {
+        const icon = this.parentElement.querySelector('.field-icon');
+        if (icon) icon.style.color = 'var(--gold)';
+      });
+      input.addEventListener('blur', function() {
+        const icon = this.parentElement.querySelector('.field-icon');
+        if (icon) icon.style.color = '';
+      });
+    });
+
+    // Add toast animation keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes toastIn {
+        from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+        to { opacity: 1; transform: translateX(-50%) translateY(0); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body></html>
