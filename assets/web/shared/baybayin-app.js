@@ -1083,10 +1083,11 @@
     // 7. GLOBAL BOTTOM NAV ROUTER
     // ─────────────────────────────────────────────────────────────
     wireBottomNavigation() {
+      const path = window.location.pathname.toLowerCase();
+      if (path.includes('/teacher/') || path.endsWith('/teacher/index.html')) return;
+
       const navItems = document.querySelectorAll('.bottom-nav .nav-item');
       if (!navItems || navItems.length === 0) return;
-
-      const path = window.location.pathname.toLowerCase();
 
       navItems.forEach((item, index) => {
         const label = item.querySelector('.nav-label')?.textContent?.trim()?.toLowerCase() || '';
@@ -1153,21 +1154,6 @@
               ${user.role === 'teacher' ? (lang === 'fil' ? 'Guro / Tagapangasiwa' : 'Teacher / Admin') : (lang === 'fil' ? 'Mag-aaral' : 'Student')}
             </span>
             <span class="profile-section-sub">${user.grade || 'Baitang 11 - Makabayan'}</span>
-          </div>
-
-          <div class="profile-stats-row">
-            <div class="profile-stat-box">
-              <span class="p-stat-val">5 🔥</span>
-              <span class="p-stat-lbl">${lang === 'fil' ? 'Streak' : 'Streak'}</span>
-            </div>
-            <div class="profile-stat-box">
-              <span class="p-stat-val">420 ⭐</span>
-              <span class="p-stat-lbl">XP</span>
-            </div>
-            <div class="profile-stat-box">
-              <span class="p-stat-val">#3 🏆</span>
-              <span class="p-stat-lbl">${lang === 'fil' ? 'Ranggo' : 'Rank'}</span>
-            </div>
           </div>
 
           <div class="profile-actions-list">
@@ -1398,18 +1384,6 @@
           display: flex;
           gap: 10px;
           margin-bottom: 20px;
-        }
-
-        .profile-stat-box {
-          flex: 1;
-          background: #F8FAFC;
-          border: 1px solid #E2E8F0;
-          border-radius: 14px;
-          padding: 10px 8px;
-          text-align: center;
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
         }
 
         .p-stat-val {

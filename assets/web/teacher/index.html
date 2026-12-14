@@ -1467,32 +1467,32 @@
 
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
-      <a class="nav-item">
+      <a class="nav-item active" data-teacher-tab="overview">
         <div class="nav-icon-wrap">
-          <i class="fas fa-house nav-icon"></i>
+          <i class="fas fa-chart-pie nav-icon"></i>
         </div>
-        <span class="nav-label">Home</span>
-      </a>
-      <a class="nav-item">
-        <div class="nav-icon-wrap">
-          <i class="fas fa-font nav-icon"></i>
-        </div>
-        <span class="nav-label">Karakter</span>
-      </a>
-      <a class="nav-item active">
-        <div class="nav-icon-wrap">
-          <i class="fas fa-chalkboard-user nav-icon"></i>
-        </div>
-        <span class="nav-label">Dashboard</span>
+        <span class="nav-label">Pangkalahatan</span>
         <div class="nav-active-dot"></div>
       </a>
-      <a class="nav-item">
+      <a class="nav-item" data-teacher-tab="students">
         <div class="nav-icon-wrap">
-          <i class="fas fa-clipboard-check nav-icon"></i>
+          <i class="fas fa-users nav-icon"></i>
         </div>
-        <span class="nav-label">Pagtatasa</span>
+        <span class="nav-label">Mag-aaral</span>
       </a>
-      <a class="nav-item">
+      <a class="nav-item" data-teacher-tab="reports">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-file-chart-column nav-icon"></i>
+        </div>
+        <span class="nav-label">Ulat</span>
+      </a>
+      <a class="nav-item" data-teacher-tab="content">
+        <div class="nav-icon-wrap">
+          <i class="fas fa-book-open nav-icon"></i>
+        </div>
+        <span class="nav-label">Nilalaman</span>
+      </a>
+      <a class="nav-item" data-teacher-action="profile">
         <div class="nav-icon-wrap">
           <i class="fas fa-user nav-icon"></i>
         </div>
@@ -1583,13 +1583,7 @@
     // ── TAB NAVIGATION ──
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', function() {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        this.classList.add('active');
-        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
-        if (this.dataset.tab === 'overview') {
-          setTimeout(drawChart, 100);
-        }
+        activateTeacherTab(this.dataset.tab);
       });
     });
 
@@ -1612,10 +1606,10 @@
       svg.selectAll('*').remove();
 
       const container = document.querySelector('.chart-card');
-      const W = container.clientWidth - 36;
       const H = 180;
       const margin = { top: 10, right: 10, bottom: 28, left: 32 };
-      const width = W - margin.left - margin.right;
+      const W = Math.max((container?.clientWidth || 280) - 36, margin.left + margin.right + 120);
+      const width = Math.max(W - margin.left - margin.right, 120);
       const height = H - margin.top - margin.bottom;
 
       svg.attr('width', W).attr('height', H);
@@ -1738,19 +1732,42 @@
       });
     });
 
-    // ── BOTTOM NAV ──
-    document.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', function() {
-        document.querySelectorAll('.nav-item').forEach(i => {
-          i.classList.remove('active');
-          const dot = i.querySelector('.nav-active-dot');
-          if (dot) dot.remove();
-        });
-        this.classList.add('active');
+    // ── TEACHER BOTTOM NAV ──
+    function activateTeacherTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+      });
+
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.nav-active-dot')?.remove();
+      });
+
+      const activeItem = document.querySelector(`.bottom-nav [data-teacher-tab="${tabName}"]`);
+      if (activeItem) {
+        activeItem.classList.add('active');
         const dot = document.createElement('div');
         dot.className = 'nav-active-dot';
-        this.appendChild(dot);
+        activeItem.appendChild(dot);
+      }
+
+      if (tabName === 'overview') setTimeout(drawChart, 100);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-item[data-teacher-tab]').forEach(item => {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+        activateTeacherTab(this.dataset.teacherTab);
       });
+    });
+
+    document.querySelector('.nav-item[data-teacher-action="profile"]')?.addEventListener('click', event => {
+      event.preventDefault();
+      if (window.BaybayinApp) BaybayinApp.showProfileModal();
     });
 
     // Resize chart on window resize
