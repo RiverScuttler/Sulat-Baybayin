@@ -369,7 +369,7 @@
     .section-baybayin {
       font-family: BayFont, serif;
       font-size: 14px;
-      color: var(--gold);
+      color: #76520A;
       font-weight: 700;
     }
 
@@ -526,232 +526,224 @@
       font-weight: 700;
     }
 
-    /* ── LEVELS GRID ── */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    /* ── COURSE PATH ── */
+    .learning-path {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       margin-bottom: 4px;
     }
 
-    .level-card {
+    .course-unit {
       background: var(--white);
-      border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
-    }
-
-    .level-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(26, 31, 78, 0.13);
-    }
-
-    .level-card:active {
-      transform: translateY(0);
-    }
-
-    /* Completed */
-    .level-card.completed {
-      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
-      border: 1.5px solid #A7F3D0;
-    }
-
-    /* Active */
-    .level-card.active-level {
-      background: var(--white);
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15), 0 4px 20px rgba(201, 151, 43, 0.2);
-      animation: glow-pulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes glow-pulse {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(245, 200, 66, 0.15), 0 4px 20px rgba(201, 151, 43, 0.2); }
-      50% { box-shadow: 0 0 0 6px rgba(245, 200, 66, 0.25), 0 6px 28px rgba(201, 151, 43, 0.35); }
-    }
-
-    /* Locked */
-    .level-card.locked {
-      background: var(--locked-bg);
-      border: 1.5px solid #E2E8F0;
-      cursor: not-allowed;
-      opacity: 0.75;
-    }
-
-    .level-card.locked:hover {
-      transform: none;
-      box-shadow: 0 2px 12px rgba(26, 31, 78, 0.07);
-    }
-
-    .level-num-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: inline-block;
-      padding: 3px 8px;
+      border: 1px solid rgba(26, 31, 78, 0.08);
       border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 3px 14px rgba(26, 31, 78, 0.06);
     }
 
-    .completed .level-num-tag {
-      background: var(--success-light);
-      color: #15803D;
+    .unit-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .active-level .level-num-tag {
-      background: rgba(201, 151, 43, 0.15);
-      color: var(--gold);
+    .unit-kicker {
+      color: #76520A;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
-    .locked .level-num-tag {
+    .unit-title {
+      margin-top: 3px;
+      color: var(--navy);
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .unit-description {
+      margin-top: 4px;
+      color: var(--slate);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .unit-count {
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .unit-progress-track {
+      height: 5px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 10px;
       background: #E2E8F0;
+    }
+
+    .unit-progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .lesson-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .lesson-list::before {
+      position: absolute;
+      top: 22px;
+      bottom: 22px;
+      left: 17px;
+      width: 2px;
+      background: #E2E8F0;
+      content: '';
+    }
+
+    .lesson-step {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      align-items: center;
+      gap: 11px;
+      min-height: 72px;
+      padding: 10px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 15px;
+      background: var(--white);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .lesson-step.completed {
+      border-color: #BBF7D0;
+      background: #F0FDF4;
+    }
+
+    .lesson-step.current {
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(201, 151, 43, 0.16);
+    }
+
+    .lesson-step.current:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(201, 151, 43, 0.22);
+    }
+
+    .lesson-step:focus-visible,
+    .section-link:focus-visible,
+    .nav-item:focus-visible,
+    .challenge-cta:focus-visible {
+      outline: 3px solid #9A6B0A;
+      outline-offset: 3px;
+    }
+
+    .lesson-step.locked {
+      border-color: #E2E8F0;
+      background: #F8FAFC;
       color: var(--slate);
     }
 
-    .level-card-title {
-      font-family: BayFont, 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .completed .level-card-title { color: #166534; }
-    .active-level .level-card-title { color: var(--navy); }
-    .locked .level-card-title { color: var(--slate); }
-
-    .level-card-baybayin {
-      font-family: BayFont, serif;
-      font-size: 28px;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .completed .level-card-baybayin { color: #22C55E; }
-    .active-level .level-card-baybayin { color: var(--gold); }
-    .locked .level-card-baybayin { color: var(--locked); }
-
-    .level-status-icon {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+    .lesson-node {
       display: flex;
+      width: 36px;
+      height: 36px;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      border: 2px solid #CBD5E1;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--slate);
+      font-size: 13px;
     }
 
-    .completed .level-status-icon {
+    .completed .lesson-node {
+      border-color: var(--success);
       background: var(--success);
       color: var(--white);
     }
 
-    .active-level .level-status-icon {
-      background: rgba(201, 151, 43, 0.15);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-    }
-
-    .locked .level-status-icon {
-      background: #E2E8F0;
-      color: var(--slate-light);
-    }
-
-    .level-progress-mini {
-      margin-bottom: 10px;
-    }
-
-    .level-progress-track {
-      height: 4px;
-      background: #E2E8F0;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .level-progress-fill {
-      height: 100%;
-      border-radius: 20px;
-    }
-
-    .completed .level-progress-fill {
-      background: var(--success);
-      width: 100%;
-    }
-
-    .active-level .level-progress-fill {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      width: 45%;
-    }
-
-    .locked .level-progress-fill {
-      background: var(--locked);
-      width: 0%;
-    }
-
-    .level-cta-btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 0;
-      font-family: BayFont, 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .level-cta-btn.btn-continue {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    .current .lesson-node {
+      border-color: var(--gold);
+      background: var(--gold-light);
       color: var(--navy);
-      box-shadow: 0 4px 12px rgba(201, 151, 43, 0.3);
     }
 
-    .level-cta-btn.btn-continue:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(201, 151, 43, 0.45);
+    .lesson-copy {
+      min-width: 0;
     }
 
-    .level-cta-btn.btn-continue:active {
-      transform: translateY(0);
-    }
-
-    .completed-checkmark {
+    .lesson-title-row {
       display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #15803D;
-      margin-top: 2px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .locked-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--slate-light);
-      margin-top: 2px;
+    .lesson-title {
+      color: var(--navy);
+      font-family: BayFont, 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.35;
     }
 
-    .active-stars {
-      display: flex;
-      gap: 2px;
-      margin-bottom: 6px;
+    .locked .lesson-title {
+      color: #475569;
     }
 
-    .active-stars i {
+    .lesson-state {
+      flex-shrink: 0;
       font-size: 10px;
-      color: var(--gold-light);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .active-stars i.empty {
-      color: #E2E8F0;
+    .completed .lesson-state { color: #15803D; }
+    .current .lesson-state { color: #9A6B0A; }
+    .locked .lesson-state { color: var(--slate); }
+
+    .lesson-meta {
+      display: block;
+      margin-top: 4px;
+      color: var(--slate);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .lesson-type {
+      color: var(--navy-light);
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lesson-step {
+        transition: none;
+      }
+
+      .progress-bar-fill {
+        transition: none;
+      }
     }
 
     /* ── QUICK STATS ROW ── */
@@ -970,181 +962,51 @@
           <div class="section-title">Iyong Pag-unlad</div>
           <div style="font-size:11px; color:var(--slate); margin-top:1px;">ᜁᜌᜓᜅ᜔ ᜉᜄ᜔-ᜓᜈ᜔ᜎᜇ᜔</div>
         </div>
-        <a href="#" class="section-link">Tingnan lahat</a>
+        <a href="#learning-path" class="section-link">Tingnan lahat</a>
       </div>
 
       <div class="progress-card">
         <div class="progress-top">
           <div class="level-info">
-            <span class="level-label">Kasalukuyang Antas</span>
-            <div class="level-display">Level 3 <span>/ 10</span></div>
+            <span class="level-label">Kasalukuyang Aralin</span>
+            <div class="level-display" id="current-lesson-label">Aralin 3 <span>/ 30</span></div>
           </div>
           <div style="width:56px;height:56px;position:relative;">
             <svg width="56" height="56" viewBox="0 0 56 56">
               <circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>
-              <circle cx="28" cy="28" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="96.7" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
+              <circle id="course-progress-ring" cx="28" cy="28" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="128.9" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
               <defs>
                 <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#C9972B"></stop>
                   <stop offset="100%" stop-color="#F5C842"></stop>
                 </linearGradient>
               </defs>
-              <text x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">30%</text>
+              <text id="course-progress-ring-label" x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">7%</text>
             </svg>
           </div>
         </div>
 
         <div class="progress-bar-wrap">
           <div class="progress-bar-labels">
-            <span class="progress-bar-title">Kabuuang Pag-unlad</span>
-            <span class="progress-bar-pct">30% kumpleto</span>
+            <span class="progress-bar-title">Kabuuang Aralin</span>
+            <span class="progress-bar-pct" id="course-progress-label">2 sa 30 aralin · 7%</span>
           </div>
           <div class="progress-bar-track">
             <div class="progress-bar-fill"></div>
           </div>
-          <div class="progress-milestones">
-            <span class="milestone active">L1 ✓</span>
-            <span class="milestone active">L2 ✓</span>
-            <span class="milestone active">L3 ▶</span>
-            <span class="milestone">L5</span>
-            <span class="milestone">L7</span>
-            <span class="milestone">L10</span>
-          </div>
+          <div class="progress-milestones" id="course-milestones"></div>
         </div>
       </div>
 
-      <!-- LEVELS GRID -->
-      <div class="section-header" style="margin-top:24px;">
+      <!-- COURSE PATH -->
+      <div class="section-header" id="learning-path-heading" style="margin-top:24px;">
         <div>
-          <div class="section-title">Mga Antas</div>
-          <div style="font-size:11px; color:var(--slate); margin-top:1px;">ᜋᜄ ᜀᜈᜆᜐ᜔</div>
+          <div class="section-title">Landas ng Pagkatuto</div>
+          <div style="font-size:11px; color:var(--slate); margin-top:1px;">6 yunit · 30 maiikling aralin</div>
         </div>
       </div>
 
-      <div class="levels-grid">
-
-        <!-- Level 1 – Completed -->
-        <div class="level-card completed">
-          <div class="level-status-icon"><i class="fas fa-check"></i></div>
-          <div class="level-num-tag">Antas 1</div>
-          <div class="level-card-baybayin">ᜀ</div>
-          <div class="level-card-title">Discover Baybayin</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="completed-checkmark">
-            <i class="fas fa-check-circle"></i> Natapos na!
-          </div>
-        </div>
-
-        <!-- Level 2 – Completed -->
-        <div class="level-card completed">
-          <div class="level-status-icon"><i class="fas fa-check"></i></div>
-          <div class="level-num-tag">Antas 2</div>
-          <div class="level-card-baybayin">ᜊ</div>
-          <div class="level-card-title">Meet the Characters</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="completed-checkmark">
-            <i class="fas fa-check-circle"></i> Natapos na!
-          </div>
-        </div>
-
-        <!-- Level 3 – Active -->
-        <div class="level-card active-level">
-          <div class="level-status-icon"><i class="fas fa-play"></i></div>
-          <div class="level-num-tag">Antas 3</div>
-          <div class="level-card-baybayin">ᜆ</div>
-          <div class="level-card-title">Trace It</div>
-          <div class="active-stars">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star empty"></i>
-          </div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <button class="level-cta-btn btn-continue">Ipagpatuloy →</button>
-        </div>
-
-        <!-- Level 4 – Locked -->
-        <div class="level-card locked">
-          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
-          <div class="level-num-tag">Antas 4</div>
-          <div class="level-card-baybayin">ᜇ</div>
-          <div class="level-card-title">Write It</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
-        </div>
-
-        <!-- Level 5 – Locked -->
-        <div class="level-card locked">
-          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
-          <div class="level-num-tag">Antas 5</div>
-          <div class="level-card-baybayin">ᜄ</div>
-          <div class="level-card-title">Read It</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
-        </div>
-
-        <!-- Level 6 – Locked -->
-        <div class="level-card locked">
-          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
-          <div class="level-num-tag">Antas 6</div>
-          <div class="level-card-baybayin">ᜑ</div>
-          <div class="level-card-title">Word Builder</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
-        </div>
-
-        <!-- Level 7 – Locked -->
-        <div class="level-card locked">
-          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
-          <div class="level-num-tag">Antas 7</div>
-          <div class="level-card-baybayin">ᜎ</div>
-          <div class="level-card-title">Sentence Play</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
-        </div>
-
-        <!-- Level 8 – Locked (single center using span) -->
-        <div class="level-card locked">
-          <div class="level-status-icon"><i class="fas fa-lock"></i></div>
-          <div class="level-num-tag">Antas 8–10</div>
-          <div class="level-card-baybayin">ᜋ</div>
-          <div class="level-card-title">Master Challenges</div>
-          <div class="level-progress-mini">
-            <div class="level-progress-track">
-              <div class="level-progress-fill"></div>
-            </div>
-          </div>
-          <div class="locked-label"><i class="fas fa-lock" style="font-size:9px;"></i> Naka-lock pa</div>
-        </div>
-
-      </div>
+      <div class="learning-path" id="learning-path" aria-labelledby="learning-path-heading"></div>
 
       <!-- Bottom padding for nav -->
       <div style="height:16px;"></div>
@@ -1189,13 +1051,159 @@
   </div>
 
   <script>
+    const courseUnits = [
+      {
+        title: 'Pundasyon',
+        subtitle: 'Meet the script, its vowel characters, and your first syllables.',
+        lessons: [
+          { title: 'How Baybayin works', type: 'DISCOVER', minutes: 3, description: 'See how a consonant character carries an “a” sound by default.' },
+          { title: 'The three vowel characters', type: 'LEARN', minutes: 4, description: 'Recognize a, i/e, and u/o in the traditional script.' },
+          { title: 'Meet ᜆ · the “ta” sound', type: 'READ + WRITE', minutes: 4, description: 'Recognize its sound and shape, then practice writing it.' },
+          { title: 'Build your first syllables', type: 'MATCH', minutes: 3, description: 'Pair consonant sounds with their vowel marks.' },
+          { title: 'Checkpoint: first sounds', type: 'REVIEW', minutes: 4, description: 'Mix character recognition, matching, and short reading.' }
+        ]
+      },
+      {
+        title: 'Mga Katinig',
+        subtitle: 'Learn more consonant sounds and tell their characters apart.',
+        lessons: [
+          { title: 'Meet ᜊ · the “ba” sound', type: 'LEARN', minutes: 3, description: 'Connect the character ᜊ with its sound.' },
+          { title: 'Meet ᜃ · the “ka” sound', type: 'LEARN', minutes: 3, description: 'Recognize and distinguish the ka character.' },
+          { title: 'Meet ᜇ · the “da” sound', type: 'MATCH', minutes: 3, description: 'Match the character to its sound in a quick round.' },
+          { title: 'Meet ᜅ · the “nga” sound', type: 'READ', minutes: 4, description: 'Read nga in simple syllable combinations.' },
+          { title: 'Checkpoint: consonant set', type: 'REVIEW', minutes: 4, description: 'Recall the consonants you have learned so far.' }
+        ]
+      },
+      {
+        title: 'Kudlit at Tunog',
+        subtitle: 'Use the kudlit to change the vowel sound of a consonant.',
+        lessons: [
+          { title: 'Kudlit above: i/e', type: 'LEARN', minutes: 3, description: 'See how an upper mark changes the default vowel.' },
+          { title: 'Kudlit below: u/o', type: 'LEARN', minutes: 3, description: 'Compare the lower mark with the unmarked form.' },
+          { title: 'Place the kudlit', type: 'PRACTICE', minutes: 4, description: 'Choose the right mark for the sound you need.' },
+          { title: 'Read marked syllables', type: 'READ', minutes: 4, description: 'Read syllables with different vowel sounds.' },
+          { title: 'Checkpoint: vowel sounds', type: 'REVIEW', minutes: 4, description: 'Review a, i/e, and u/o across familiar characters.' }
+        ]
+      },
+      {
+        title: 'Pagbasa ng mga Salita',
+        subtitle: 'Blend syllables and start reading familiar Filipino words.',
+        lessons: [
+          { title: 'Blend two syllables', type: 'BUILD', minutes: 3, description: 'Join familiar sounds to read short combinations.' },
+          { title: 'Read your first word', type: 'READ', minutes: 4, description: 'Break a familiar word into Baybayin syllables.' },
+          { title: 'Words with kudlit', type: 'READ', minutes: 4, description: 'Use vowel marks to decode everyday words.' },
+          { title: 'Build a word from sounds', type: 'MATCH', minutes: 4, description: 'Put syllables in order to form a complete word.' },
+          { title: 'Checkpoint: word reading', type: 'REVIEW', minutes: 5, description: 'Read and build words using the characters you know.' }
+        ]
+      },
+      {
+        title: 'Pagsulat at Pagpapahayag',
+        subtitle: 'Move from guided character practice to words and phrases.',
+        lessons: [
+          { title: 'Plan the sounds first', type: 'LEARN', minutes: 3, description: 'Break a word into sounds before writing it.' },
+          { title: 'Write a word without a guide', type: 'WRITE', minutes: 4, description: 'Practice writing a known word from memory.' },
+          { title: 'Read a short phrase', type: 'READ', minutes: 4, description: 'Follow the syllables in a simple phrase.' },
+          { title: 'Write a phrase', type: 'WRITE', minutes: 5, description: 'Combine familiar characters to express an idea.' },
+          { title: 'Sentence challenge', type: 'CHALLENGE', minutes: 5, description: 'Read and compose a short sentence.' }
+        ]
+      },
+      {
+        title: 'Baybayin at Kultura',
+        subtitle: 'Explore how the script has changed and where it is used today.',
+        lessons: [
+          { title: 'The pamudpod: cancel the vowel', type: 'DISCOVER', minutes: 4, description: 'See how a virama mark represents a final consonant.' },
+          { title: 'Baybayin through time', type: 'CULTURE', minutes: 4, description: 'Learn about the script’s history and modern use.' },
+          { title: 'Read a short passage', type: 'READ', minutes: 5, description: 'Use context and syllables to read connected text.' },
+          { title: 'Decode mixed text', type: 'PRACTICE', minutes: 5, description: 'Bring characters, kudlit, and word reading together.' },
+          { title: 'Final review: read, build, write', type: 'MASTERY', minutes: 6, description: 'Review the full path with varied activities.' }
+        ]
+      }
+    ];
+
+    // Keep the existing sample learner position until course progress comes from the backend.
+    const completedLessons = 2;
+    const currentLessonNumber = completedLessons + 1;
+    const totalLessons = courseUnits.reduce((total, unit) => total + unit.lessons.length, 0);
+    const courseProgress = Math.round(completedLessons / totalLessons * 100);
+
+    function renderCoursePath() {
+      let lessonNumber = 0;
+      const path = document.getElementById('learning-path');
+      const milestones = document.getElementById('course-milestones');
+
+      path.innerHTML = courseUnits.map((unit, unitIndex) => {
+        const unitLessons = unit.lessons.map(lesson => {
+          lessonNumber += 1;
+          const number = lessonNumber;
+          const state = number <= completedLessons ? 'completed' :
+            number === currentLessonNumber ? 'current' : 'locked';
+          const stateLabel = state === 'completed' ? 'Tapos' :
+            state === 'current' ? 'Simulan' : 'Naka-lock';
+          const nodeIcon = state === 'completed' ? 'fa-check' :
+            state === 'current' ? 'fa-play' : 'fa-lock';
+          const tag = `<span class="lesson-state">${stateLabel}</span>`;
+          const content = `
+            <span class="lesson-node" aria-hidden="true"><i class="fas ${nodeIcon}"></i></span>
+            <span class="lesson-copy">
+              <span class="lesson-title-row">
+                <span class="lesson-title">${lesson.title}</span>
+                ${tag}
+              </span>
+              <span class="lesson-meta"><span class="lesson-type">${lesson.type}</span> · ${lesson.minutes} min · ${lesson.description}</span>
+            </span>`;
+          const ariaLabel = `Aralin ${number}: ${lesson.title}. ${stateLabel}${state === 'locked' ? '. Tapusin ang naunang aralin para ma-unlock.' : '.'}`;
+
+          if (state === 'current') {
+            return `<a class="lesson-step current current-lesson" href="../lesson/index.html" aria-current="step" aria-label="${ariaLabel}">${content}</a>`;
+          }
+          return `<div class="lesson-step ${state}" aria-label="${ariaLabel}"${state === 'locked' ? ' aria-disabled="true"' : ''}>${content}</div>`;
+        }).join('');
+
+        const completedInUnit = Math.max(0, Math.min(unit.lessons.length, completedLessons - unitIndex * unit.lessons.length));
+        const unitPercent = Math.round(completedInUnit / unit.lessons.length * 100);
+        const firstLessonNumber = unitIndex * unit.lessons.length + 1;
+        const lastLessonNumber = firstLessonNumber + unit.lessons.length - 1;
+
+        return `
+          <section class="course-unit" aria-labelledby="unit-title-${unitIndex + 1}">
+            <div class="unit-heading">
+              <div>
+                <div class="unit-kicker">YUNIT ${unitIndex + 1} · ARALIN ${firstLessonNumber}–${lastLessonNumber}</div>
+                <h3 class="unit-title" id="unit-title-${unitIndex + 1}">${unit.title}</h3>
+                <p class="unit-description">${unit.subtitle}</p>
+              </div>
+              <span class="unit-count">${completedInUnit}/${unit.lessons.length}</span>
+            </div>
+            <div class="unit-progress-track" role="progressbar" aria-label="Progress sa ${unit.title}" aria-valuemin="0" aria-valuemax="${unit.lessons.length}" aria-valuenow="${completedInUnit}">
+              <div class="unit-progress-fill" style="width:${unitPercent}%"></div>
+            </div>
+            <div class="lesson-list">${unitLessons}</div>
+          </section>`;
+      }).join('');
+
+      milestones.innerHTML = courseUnits.map((unit, index) => {
+        const completedInUnit = Math.max(0, Math.min(unit.lessons.length, completedLessons - index * unit.lessons.length));
+        const state = completedInUnit === unit.lessons.length ? 'completed' :
+          currentLessonNumber <= (index + 1) * unit.lessons.length && currentLessonNumber > index * unit.lessons.length
+            ? 'active' : '';
+        return `<span class="milestone ${state}" aria-label="Yunit ${index + 1}: ${completedInUnit} sa ${unit.lessons.length} aralin">${index + 1}</span>`;
+      }).join('');
+
+      document.getElementById('current-lesson-label').innerHTML = `Aralin ${currentLessonNumber} <span>/ ${totalLessons}</span>`;
+      document.getElementById('course-progress-ring').setAttribute('stroke-dashoffset', `${138.2 * (1 - courseProgress / 100)}`);
+      document.getElementById('course-progress-ring-label').textContent = `${courseProgress}%`;
+      document.getElementById('course-progress-label').textContent = `${completedLessons} sa ${totalLessons} aralin · ${courseProgress}%`;
+    }
+
+    renderCoursePath();
+
     // Animate progress bar on load & setup dynamic user
     window.addEventListener('load', () => {
       const fill = document.querySelector('.progress-bar-fill');
       if (fill) {
         fill.style.width = '0%';
         setTimeout(() => {
-          fill.style.width = '30%';
+          fill.style.width = `${courseProgress}%`;
         }, 300);
       }
 
@@ -1211,31 +1219,13 @@
       } catch (e) {}
     });
 
-    // Connect Level 3 / Continue CTA to lesson
-    document.querySelectorAll('.btn-continue, .challenge-cta, .level-card.active-level').forEach(btn => {
+    // Continue the active lesson or daily challenge.
+    document.querySelectorAll('.current-lesson, .challenge-cta').forEach(btn => {
       btn.style.cursor = 'pointer';
       btn.addEventListener('click', (e) => {
-        e.stopPropagation();
+        if (btn.classList.contains('challenge-cta')) e.stopPropagation();
         if (window.BaybayinApp) BaybayinApp.playSound('click');
         window.location.href = '../lesson/index.html';
-      });
-    });
-
-    // Level card completed click
-    document.querySelectorAll('.level-card.completed').forEach(card => {
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', () => {
-        if (window.BaybayinApp) BaybayinApp.playSound('click');
-        window.location.href = '../lesson/index.html';
-      });
-    });
-
-    // Level card locked feedback
-    document.querySelectorAll('.level-card.locked').forEach(card => {
-      card.style.cursor = 'not-allowed';
-      card.addEventListener('click', () => {
-        if (window.BaybayinApp) BaybayinApp.playSound('error');
-        alert('Naka-lock pa ang antas na ito. Tapusin muna ang Antas 3 (Trace It)!');
       });
     });
 
