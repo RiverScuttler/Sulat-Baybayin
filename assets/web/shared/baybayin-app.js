@@ -13,12 +13,12 @@
   const I18N = {
     fil: {
       // Global / Nav
-      'nav.home': 'Home',
+      'nav.home': 'Tahanan',
       'nav.characters': 'Karakter',
       'nav.practice': 'Pagsasanay',
       'nav.assessment': 'Pagtatasa',
-      'nav.profile': 'Profile',
-      'nav.dashboard': 'Dashboard',
+      'nav.profile': 'Aking Tala',
+      'nav.dashboard': 'Pangunahing Pahina',
       'btn.back': 'Bumalik',
       'btn.next': 'Susunod',
       'btn.continue': 'Magpatuloy',
@@ -35,7 +35,7 @@
       'lang.current': '🇵🇭 Tagalog',
 
       // splash
-      'splash.badge': 'Filipino Cultural Learning',
+      'splash.badge': 'Pagkatuto sa Kulturang Pilipino',
       'splash.app_title': 'Sulat Baybayin',
       'splash.tagline': 'Matuto · Sumulat · Magpala',
       'splash.loading1': 'Nilo-load ang mga karakter…',
@@ -43,8 +43,8 @@
       'splash.loading3': 'Sinisigurado ang koneksyon…',
       'splash.loading4': 'Halos handa na…',
       'splash.loading5': 'Handa na! 🎉',
-      'splash.target_aud': 'Para sa Mga Mag-aaral ng Senior High School',
-      'splash.deped': 'Dep-Ed Aligned · Pampublikong Pag-aaral',
+      'splash.target_aud': 'Para sa mga Mag-aaral sa Mataas na Paaralan',
+      'splash.deped': 'Kaayon ng DepEd · Pampublikong Pag-aaral',
       'splash.tap_hint': 'Pindutin kahit saan upang magpatuloy',
 
       // Login & Register
@@ -54,9 +54,9 @@
       'login.tab_register': 'Magparehistro',
       'login.choose_role': 'Pumili ng papel',
       'login.role_student': 'Mag-aaral',
-      'login.role_student_sub': 'Student',
+      'login.role_student_sub': 'Para sa mga Mag-aaral',
       'login.role_teacher': 'Guro / Admin',
-      'login.role_teacher_sub': 'Teacher / Admin',
+      'login.role_teacher_sub': 'Para sa mga Guro at Tagapangasiwa',
       'login.username': 'Pangalan ng Gumagamit',
       'login.username_placeholder': 'Hal. juan.delacruz',
       'login.password': 'Password',
@@ -837,11 +837,11 @@
         ['Mga Kudlit Variation', 'Kudlit Variations'],
         ['Halimbawang Salita', 'Sample Vocabulary'],
         ['Halimbawa', 'Example'],
-        ['Home', 'Home'],
+        ['Tahanan', 'Home'],
         ['Karakter', 'Characters'],
         ['Pagsasanay', 'Practice'],
-        ['Profile', 'Profile'],
-        ['Dashboard', 'Dashboard'],
+        ['Aking Tala', 'Profile'],
+        ['Pangunahing Pahina', 'Dashboard'],
         ['Bumalik sa Dashboard', 'Return to Dashboard'],
         ['Matuto, Magsulat, Maglingkod sa Kultura', 'Learn, Write, and Serve the Culture'],
         ['Matuto at sumulat ng katutubong alpabeto', 'Learn and write the indigenous alphabet'],
