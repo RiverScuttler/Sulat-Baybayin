@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fil"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sulat Baybayin – Login &amp; Register</title>
+  <title>Sulat Baybayin – Login</title>
   <link rel="stylesheet" href="../shared/fa.css">
   <script src="../shared/baybayin-app.js"></script>
   <style>
@@ -746,16 +746,6 @@
     <!-- CARD SHEET -->
     <div class="card-sheet">
 
-      <!-- TAB SWITCHER -->
-      <div class="tab-switcher">
-        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">
-          <i class="fas fa-right-to-bracket" style="margin-right:6px; font-size:12px;"></i><span data-i18n="login.tab_login">Mag-log in</span>
-        </button>
-        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">
-          <i class="fas fa-user-plus" style="margin-right:6px; font-size:12px;"></i><span data-i18n="login.tab_register">Mag-register</span>
-        </button>
-      </div>
-
       <!-- FORM PANELS -->
       <div class="form-panels">
 
@@ -846,163 +836,6 @@
             </button>
           </div>
 
-          <!-- Divider -->
-          <div class="divider">
-            <div class="divider-line"></div>
-            <span class="divider-text">o</span>
-            <div class="divider-line"></div>
-          </div>
-
-          <!-- Switch to Register -->
-          <p class="switch-prompt">
-            <span data-i18n="login.no_account">Wala ka pang account?</span>
-            <a class="switch-link" onclick="switchTab('register')" data-i18n="login.tab_register">Mag-register ngayon →</a>
-          </p>
-
-          <div class="form-scroll-pad"></div>
-        </div>
-
-        <!-- ── REGISTER PANEL ── -->
-        <div class="form-panel" id="panel-register">
-
-          <!-- Personal Info Section -->
-          <div class="form-section-label">
-            <i class="fas fa-circle-user"></i> Personal na Impormasyon
-          </div>
-
-          <!-- Full Name -->
-          <div class="field-group">
-            <label class="field-label" for="reg-fullname">
-              <i class="fas fa-id-card" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Buong Pangalan
-            </label>
-            <div class="field-wrap">
-              <i class="fas fa-id-card field-icon"></i>
-              <input type="text" id="reg-fullname" class="field-input" placeholder="Juan dela Cruz" autocomplete="name">
-            </div>
-            <div class="field-error" id="reg-fullname-error">
-              <i class="fas fa-circle-exclamation"></i> Pakiusap punan ang iyong buong pangalan.
-            </div>
-          </div>
-
-          <!-- Grade Level + Section Row -->
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="reg-grade">
-                <i class="fas fa-graduation-cap" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Antas
-              </label>
-              <div class="field-wrap">
-                <i class="fas fa-graduation-cap field-icon"></i>
-                <select id="reg-grade" class="field-input">
-                  <option value="" disabled="" selected="">Pumili</option>
-                  <option value="11">Grade 11</option>
-                  <option value="12">Grade 12</option>
-                </select>
-                <i class="fas fa-chevron-down select-arrow"></i>
-              </div>
-              <div class="field-error" id="reg-grade-error">
-                <i class="fas fa-circle-exclamation"></i> Pumili ng antas.
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="reg-section">
-                <i class="fas fa-users" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Seksyon
-              </label>
-              <div class="field-wrap">
-                <i class="fas fa-users field-icon"></i>
-                <input type="text" id="reg-section" class="field-input" placeholder="Malinaw">
-              </div>
-              <div class="field-error" id="reg-section-error">
-                <i class="fas fa-circle-exclamation"></i> Punan ang seksyon.
-              </div>
-            </div>
-          </div>
-
-          <!-- Account Info Section -->
-          <div class="form-section-label" style="margin-top:4px;">
-            <i class="fas fa-shield-halved"></i> Impormasyon ng Account
-          </div>
-
-          <!-- Username -->
-          <div class="field-group">
-            <label class="field-label" for="reg-username">
-              <i class="fas fa-at" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Username
-            </label>
-            <div class="field-wrap">
-              <i class="fas fa-at field-icon"></i>
-              <input type="text" id="reg-username" class="field-input" placeholder="halimbawa: juan_dc" autocomplete="username">
-            </div>
-            <div class="field-error" id="reg-username-error">
-              <i class="fas fa-circle-exclamation"></i> Hindi available ang username na ito.
-            </div>
-          </div>
-
-          <!-- Password -->
-          <div class="field-group">
-            <label class="field-label" for="reg-password">
-              <i class="fas fa-lock" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Password
-            </label>
-            <div class="field-wrap">
-              <i class="fas fa-lock field-icon"></i>
-              <input type="password" id="reg-password" class="field-input" placeholder="Minimum 8 na karakter" autocomplete="new-password" oninput="checkPwStrength(this.value)">
-              <button class="toggle-pw" onclick="togglePw('reg-password', this)" type="button" aria-label="Ipakita ang password">
-                <i class="fas fa-eye"></i>
-              </button>
-            </div>
-            <!-- PW Strength -->
-            <div class="pw-strength-wrap" id="pw-strength-wrap" style="display:none;">
-              <div class="pw-strength-bars">
-                <div class="pw-bar" id="pw-bar-1"></div>
-                <div class="pw-bar" id="pw-bar-2"></div>
-                <div class="pw-bar" id="pw-bar-3"></div>
-                <div class="pw-bar" id="pw-bar-4"></div>
-              </div>
-              <span class="pw-strength-label" id="pw-strength-label">Mahina</span>
-            </div>
-          </div>
-
-          <!-- Confirm Password -->
-          <div class="field-group">
-            <label class="field-label" for="reg-confirm">
-              <i class="fas fa-lock" style="margin-right:5px; color:var(--gold); font-size:10px;"></i>Kumpirmahin ang Password
-            </label>
-            <div class="field-wrap">
-              <i class="fas fa-lock field-icon"></i>
-              <input type="password" id="reg-confirm" class="field-input" placeholder="Ulitin ang password" autocomplete="new-password" oninput="checkConfirmPw(this.value)">
-              <button class="toggle-pw" onclick="togglePw('reg-confirm', this)" type="button" aria-label="Ipakita ang password">
-                <i class="fas fa-eye"></i>
-              </button>
-            </div>
-            <div class="field-error" id="reg-confirm-error">
-              <i class="fas fa-circle-exclamation"></i> Hindi magkapareho ang mga password.
-            </div>
-          </div>
-
-          <!-- Terms -->
-          <div class="terms-row">
-            <input type="checkbox" class="terms-checkbox" id="terms-check">
-            <label class="terms-text" for="terms-check">
-              Sumasang-ayon ako sa <a class="terms-link">Mga Tuntunin ng Serbisyo</a> at <a class="terms-link">Patakaran sa Privacy</a> ng Sulat Baybayin.
-            </label>
-          </div>
-
-          <!-- Register CTA -->
-          <button class="cta-btn" id="register-btn" onclick="handleRegister()" type="button">
-            <div class="btn-text">
-              <i class="fas fa-user-plus"></i> Mag-register
-            </div>
-            <div class="btn-spinner">
-              <div class="spinner-ring"></div>
-              <span style="color:var(--navy); font-weight:700;">Nagpoproseso...</span>
-            </div>
-          </button>
-
-          <!-- Switch to Login -->
-          <p class="switch-prompt">
-            Mayroon na bang account?
-            <a class="switch-link" onclick="switchTab('login')">Mag-log in →</a>
-          </p>
-
           <div class="form-scroll-pad"></div>
         </div>
 
@@ -1012,26 +845,6 @@
   </div>
 
   <script>
-    // ── TAB SWITCHING ──
-    function switchTab(tab) {
-      const loginTab = document.getElementById('tab-login');
-      const registerTab = document.getElementById('tab-register');
-      const loginPanel = document.getElementById('panel-login');
-      const registerPanel = document.getElementById('panel-register');
-
-      if (tab === 'login') {
-        loginTab.classList.add('active');
-        registerTab.classList.remove('active');
-        loginPanel.classList.add('active');
-        registerPanel.classList.remove('active');
-      } else {
-        registerTab.classList.add('active');
-        loginTab.classList.remove('active');
-        registerPanel.classList.add('active');
-        loginPanel.classList.remove('active');
-      }
-    }
-
     // ── ROLE SELECTOR ──
     let selectedRole = 'student';
 
@@ -1053,65 +866,6 @@
         input.type = 'password';
         icon.classList.replace('fa-eye-slash', 'fa-eye');
         btn.style.color = '';
-      }
-    }
-
-    // ── PASSWORD STRENGTH ──
-    function checkPwStrength(value) {
-      const wrap = document.getElementById('pw-strength-wrap');
-      const bar1 = document.getElementById('pw-bar-1');
-      const bar2 = document.getElementById('pw-bar-2');
-      const bar3 = document.getElementById('pw-bar-3');
-      const bar4 = document.getElementById('pw-bar-4');
-      const label = document.getElementById('pw-strength-label');
-
-      const bars = [bar1, bar2, bar3, bar4];
-
-      if (!value) {
-        wrap.style.display = 'none';
-        bars.forEach(b => b.className = 'pw-bar');
-        return;
-      }
-
-      wrap.style.display = 'block';
-
-      let score = 0;
-      if (value.length >= 8) score++;
-      if (/[A-Z]/.test(value)) score++;
-      if (/[0-9]/.test(value)) score++;
-      if (/[^A-Za-z0-9]/.test(value)) score++;
-
-      bars.forEach((b, i) => {
-        b.classList.remove('weak', 'medium', 'strong');
-        if (i < score) {
-          if (score <= 1) b.classList.add('weak');
-          else if (score <= 2) b.classList.add('medium');
-          else b.classList.add('strong');
-        }
-      });
-
-      label.classList.remove('weak', 'medium', 'strong');
-      if (score <= 1) { label.textContent = 'Mahina'; label.classList.add('weak'); }
-      else if (score <= 2) { label.textContent = 'Katamtaman'; label.classList.add('medium'); }
-      else if (score === 3) { label.textContent = 'Malakas'; label.classList.add('strong'); }
-      else { label.textContent = 'Napakalakas ✓'; label.classList.add('strong'); }
-    }
-
-    // ── CONFIRM PASSWORD CHECK ──
-    function checkConfirmPw(value) {
-      const pw = document.getElementById('reg-password').value;
-      const input = document.getElementById('reg-confirm');
-      const error = document.getElementById('reg-confirm-error');
-      if (value && pw !== value) {
-        input.classList.add('has-error');
-        error.classList.add('visible');
-      } else if (value && pw === value) {
-        input.classList.remove('has-error');
-        input.classList.add('has-success');
-        error.classList.remove('visible');
-      } else {
-        input.classList.remove('has-error', 'has-success');
-        error.classList.remove('visible');
       }
     }
 
@@ -1288,86 +1042,6 @@
         passwordInput.value = 'student2026';
       }
       handleLogin();
-    }
-
-    // ── REGISTER HANDLER ──
-    function handleRegister() {
-      const fields = [
-        { id: 'reg-fullname', errorId: 'reg-fullname-error' },
-        { id: 'reg-grade', errorId: 'reg-grade-error' },
-        { id: 'reg-section', errorId: 'reg-section-error' },
-        { id: 'reg-username', errorId: 'reg-username-error' },
-      ];
-
-      let valid = true;
-
-      fields.forEach(({ id, errorId }) => {
-        const input = document.getElementById(id);
-        const err = document.getElementById(errorId);
-        input.classList.remove('has-error', 'has-success');
-        err.classList.remove('visible');
-        if (!input.value.trim()) {
-          input.classList.add('has-error');
-          err.classList.add('visible');
-          valid = false;
-        } else {
-          input.classList.add('has-success');
-        }
-      });
-
-      const pw = document.getElementById('reg-password');
-      const confirm = document.getElementById('reg-confirm');
-      const confirmErr = document.getElementById('reg-confirm-error');
-
-      if (!pw.value.trim() || pw.value.length < 8) {
-        pw.classList.add('has-error');
-        valid = false;
-      } else {
-        pw.classList.add('has-success');
-      }
-
-      if (pw.value !== confirm.value || !confirm.value) {
-        confirm.classList.add('has-error');
-        confirmErr.classList.add('visible');
-        valid = false;
-      }
-
-      const termsCheck = document.getElementById('terms-check');
-      if (!termsCheck.checked) {
-        showToast('⚠️ Pakisang-ayunan ang mga tuntunin bago magpatuloy.', 'warning');
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      const btn = document.getElementById('register-btn');
-      btn.classList.add('loading');
-      btn.disabled = true;
-
-      const fullName = document.getElementById('reg-fullname').value.trim();
-      const grade = document.getElementById('reg-grade').value.trim();
-      const regUser = document.getElementById('reg-username').value.trim();
-
-      setTimeout(() => {
-        btn.classList.remove('loading');
-        btn.disabled = false;
-
-        const newUser = {
-          name: fullName,
-          username: regUser,
-          role: 'student',
-          grade: grade,
-          streak: 1,
-          xp: 100,
-          rank: 5
-        };
-        localStorage.setItem('baybayin_user', JSON.stringify(newUser));
-
-        showToast('🎉 Matagumpay na na-register! Maligayang pagdating, ' + fullName + '!', 'success');
-        setTimeout(() => {
-          window.location.href = '../home/index.html';
-        }, 1200);
-      }, 1400);
     }
 
     // ── TOAST ──
