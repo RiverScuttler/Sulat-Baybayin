@@ -63,9 +63,6 @@
       'login.remember_me': 'Tandaan ako',
       'login.forgot_pw': 'Nakalimutan ang password?',
       'login.btn_login': 'Mag-log In',
-      'login.btn_demo_student': '⚡ Demo: Mag-aaral (Student)',
-      'login.btn_demo_teacher': '⚡ Demo: Guro (Teacher)',
-      'login.demo_header': 'Mabilisang Pagsubok (Quick Demo Login):',
       'login.success_toast': 'Matagumpay na naka-log in!',
 
       // Student Dashboard
@@ -231,7 +228,7 @@
       // Teacher / Admin Dashboard
       'teacher.top_label': 'Guro / Admin Dashboard',
       'teacher.admin_badge': 'Guro / Tagapangasiwa',
-      'teacher.welcome': 'Maligayang pagdating, Gng. Maria Santos',
+      'teacher.welcome': 'Maligayang pagdating, Guro',
       'teacher.subtitle': 'Senior High School Filipino Coordinator · Pampaaralang Pagsubaybay',
       'teacher.tab_overview': 'Pangkalahatan',
       'teacher.tab_students': 'Mga Mag-aaral',
@@ -306,9 +303,6 @@
       'login.remember_me': 'Remember me',
       'login.forgot_pw': 'Forgot password?',
       'login.btn_login': 'Sign In',
-      'login.btn_demo_student': '⚡ Demo: Student Sign-in',
-      'login.btn_demo_teacher': '⚡ Demo: Teacher Sign-in',
-      'login.demo_header': 'Quick Demo Logins:',
       'login.success_toast': 'Logged in successfully!',
 
       // Student Dashboard
@@ -474,7 +468,7 @@
       // Teacher / Admin Dashboard
       'teacher.top_label': 'Teacher / Admin Dashboard',
       'teacher.admin_badge': 'Teacher / Administrator',
-      'teacher.welcome': 'Welcome, Mrs. Maria Santos',
+      'teacher.welcome': 'Welcome, Teacher',
       'teacher.subtitle': 'Senior High School Filipino Coordinator · Class Performance Monitoring',
       'teacher.tab_overview': 'Overview',
       'teacher.tab_students': 'Students',
@@ -525,20 +519,12 @@
 
     // Session & User
     getUser() {
-      const defaultStudent = {
-        name: 'Juan Dela Cruz',
-        username: 'juan.delacruz',
-        role: 'student',
-        grade: 'Baitang 11 - Makabayan',
-        streak: 5,
-        xp: 420,
-        rank: 3
-      };
       try {
         const u = localStorage.getItem('baybayin_user');
-        return u ? JSON.parse(u) : defaultStudent;
+        return u ? JSON.parse(u) : null;
       } catch (e) {
-        return defaultStudent;
+        console.error('Could not read the cached profile', e);
+        return null;
       }
     },
 
@@ -547,9 +533,13 @@
     },
 
     logout() {
-      localStorage.removeItem('baybayin_user');
       BaybayinApp.playSound('click');
-      window.location.href = new URL('../login/index.html', window.location.href).href;
+      const signOut = window.SulatBackend?.signOut();
+      Promise.resolve(signOut)
+        .catch(error => console.error('Could not sign out', error))
+        .finally(() => {
+          window.location.href = new URL('../login/index.html', window.location.href).href;
+        });
     },
 
     // ─────────────────────────────────────────────────────────────
@@ -815,10 +805,6 @@
         ['Password', 'Password'],
         ['PANGALAN NG GUMAGAMIT', 'USERNAME'],
         ['Pangalan ng Gumagamit', 'Username'],
-        ['Mabilisang Pagsubok (Quick Demo Login):', 'Quick Demo Login:'],
-        ['Demo: Mag-aaral', 'Demo: Student'],
-        ['Demo: Guro', 'Demo: Teacher'],
-        ['Juan dela Cruz', 'John Doe'],
         ['Malinaw', 'Clear'],
         ['halimbawa: juan_dc', 'e.g. juan_dc'],
         ['Minimum 8 na karakter', 'Minimum 8 characters'],
@@ -1086,7 +1072,7 @@
     // ─────────────────────────────────────────────────────────────
     showProfileModal() {
       let modal = document.getElementById('baybayinProfileModal');
-      const user = BaybayinApp.getUser();
+      const user = BaybayinApp.getUser() || { name: '', role: 'student', grade: '' };
       const lang = BaybayinApp.getLang();
 
       if (!modal) {
@@ -1102,11 +1088,11 @@
             <div class="profile-avatar-large">
               ${user.role === 'teacher' ? '👩‍🏫' : '🎓'}
             </div>
-            <h3 class="profile-user-name">${user.name || 'Juan Dela Cruz'}</h3>
+            <h3 class="profile-user-name">${user.name || (lang === 'fil' ? 'Gumagamit' : 'User')}</h3>
             <span class="profile-role-badge">
               ${user.role === 'teacher' ? (lang === 'fil' ? 'Guro / Tagapangasiwa' : 'Teacher / Admin') : (lang === 'fil' ? 'Mag-aaral' : 'Student')}
             </span>
-            <span class="profile-section-sub">${user.grade || 'Baitang 11 - Makabayan'}</span>
+            <span class="profile-section-sub">${user.grade || user.section || ''}</span>
           </div>
 
           <div class="profile-actions-list">
@@ -1433,6 +1419,24 @@
       BaybayinApp.injectStyles();
       BaybayinApp.injectLanguageToggle();
       BaybayinApp.applyTranslations();
+
+      const path = window.location.pathname.toLowerCase();
+      if (!path.includes('/login/') && !path.includes('/splash/') && !path.includes('/admin/')) {
+        window.SulatBackend?.getUser().then(user => {
+          if (!user) {
+            window.location.replace(BaybayinApp.resolvePath('../login/index.html'));
+          } else if (user.role === 'admin' && !path.includes('/teacher/')) {
+            window.location.replace(BaybayinApp.resolvePath('../admin/index.html'));
+          } else if (user.role === 'teacher' && !path.includes('/teacher/')) {
+            window.location.replace(BaybayinApp.resolvePath('../teacher/index.html'));
+          } else if (user.role === 'student' && path.includes('/teacher/')) {
+            window.location.replace(BaybayinApp.resolvePath('../home/index.html'));
+          }
+        }).catch(error => {
+          console.error('Could not validate the current session', error);
+          window.location.replace(BaybayinApp.resolvePath('../login/index.html'));
+        });
+      }
 
       if (!BaybayinApp.translationObserver) {
         let translationFrame = null;

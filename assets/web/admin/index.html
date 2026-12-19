@@ -28,7 +28,6 @@
     .welcome { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
     h1 { margin:0; color:var(--navy); font-size:22px; }
     .welcome p { margin:5px 0 0; color:var(--slate); font-size:12px; }
-    .demo-notice { margin:0 0 16px; padding:11px 13px; border:1px solid #FCD34D; border-radius:12px; color:#78350F; background:#FFFBEB; font-size:11px; line-height:1.55; }
     .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
     .stat-card { padding:14px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 3px 12px rgba(15,23,42,.04); }
     .stat-label { color:var(--slate); font-size:11px; }
@@ -113,10 +112,6 @@
           <p><span data-label-fil="Maligayang pagdating," data-label-en="Welcome,">Maligayang pagdating,</span> <strong id="admin-name">Administrator</strong></p>
         </div>
       </section>
-      <p class="demo-notice" data-label-fil="Demo mode: Ang mga account at password ay iniimbak lamang sa browser na ito. Hindi ito ligtas para sa totoong sensitibong account. Gumamit ng server-side authentication bago mag-deploy." data-label-en="Demo mode: Accounts and passwords are stored only in this browser. This is not secure for real accounts. Add server-side authentication before deployment.">
-        Demo mode: Ang mga account at password ay iniimbak lamang sa browser na ito. Hindi ito ligtas para sa totoong sensitibong account. Gumamit ng server-side authentication bago mag-deploy.
-      </p>
-
       <section class="stats" aria-label="Account summary">
         <article class="stat-card"><div class="stat-label" data-label-fil="Kabuuang Account" data-label-en="Total Accounts">Kabuuang Account</div><div class="stat-value" id="total-count">0</div></article>
         <article class="stat-card"><div class="stat-label" data-label-fil="Mga Mag-aaral" data-label-en="Students">Mga Mag-aaral</div><div class="stat-value" id="student-count">0</div></article>
@@ -166,34 +161,16 @@
   </div>
   <div class="toast" id="toast" hidden></div>
 
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script>
     (() => {
       'use strict';
-      const STORAGE_KEY = 'baybayin_managed_accounts';
-      const DEMO_ACCOUNTS = [
-        { id:'demo-student-1', name:'Maria Reyes', username:'maria.reyes', role:'student', grade:'Baitang 11', section:'ABM', status:'active', password:'student2026' },
-        { id:'demo-student-2', name:'Jose dela Cruz', username:'jose.delacruz', role:'student', grade:'Baitang 11', section:'STEM', status:'active', password:'student2026' },
-        { id:'demo-teacher-1', name:'Maria Santos', username:'maria.santos', role:'teacher', grade:'Senior High School', section:'Filipino', status:'active', password:'teacher2026' },
-      ];
       const $ = id => document.getElementById(id);
-      let accounts = loadAccounts();
+      let accounts = [];
       let editingId = null;
       let language = localStorage.getItem('baybayin_lang') === 'en' ? 'en' : 'fil';
       let toastTimer;
-
-      function loadAccounts() {
-        try {
-          const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-          return Array.isArray(stored) ? stored : DEMO_ACCOUNTS.map(account => ({...account}));
-        } catch (error) {
-          console.error('Could not load managed accounts', error);
-          return DEMO_ACCOUNTS.map(account => ({...account}));
-        }
-      }
-
-      function saveAccounts() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
-      }
 
       function text(fil, en) { return language === 'en' ? en : fil; }
       function initials(name) {
@@ -240,12 +217,23 @@
         })[char]);
       }
 
-      function showToast(message) {
+      function showToast(message, isError = false) {
         const toast = $('toast');
         toast.textContent = message;
         toast.hidden = false;
+        toast.classList.toggle('error', isError);
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+      }
+
+      async function runAdminAction(payload) {
+        try {
+          return await SulatBackend.adminAction(payload);
+        } catch (error) {
+          console.error('Admin account action failed', error);
+          showToast(error.message || text('Hindi naisagawa ang aksyon.','The action could not be completed.'), true);
+          return null;
+        }
       }
 
       function openForm(account = null) {
@@ -254,7 +242,7 @@
         $('formError').classList.remove('visible');
         $('modalTitle').textContent = account ? text('I-edit ang Account','Edit Account') : text('Gumawa ng Account','Create Account');
         $('modalIntro').textContent = account
-          ? text('I-update ang detalye. Maglagay lamang ng password kung papalitan ito.','Update account details. Enter a password only to change it.')
+          ? text('I-update ang detalye. Maglagay lamang ng password kung ire-reset ito.','Update account details. Enter a password only to reset it.')
           : text('Ilagay ang detalye at pansamantalang password ng bagong account.','Enter the new account details and a temporary password.');
         $('accountName').value = account?.name || '';
         $('accountUsername').value = account?.username || '';
@@ -285,48 +273,62 @@
       $('searchInput').addEventListener('input', render);
       $('roleFilter').addEventListener('change', render);
       $('statusFilter').addEventListener('change', render);
-      $('accountList').addEventListener('click', event => {
+      $('accountList').addEventListener('click', async event => {
         const button = event.target.closest('button[data-action]');
         if (!button) return;
         const account = accounts.find(item => item.id === button.dataset.id);
         if (!account) return;
         if (button.dataset.action === 'edit') openForm(account);
         if (button.dataset.action === 'toggle') {
-          account.status = account.status === 'active' ? 'suspended' : 'active';
-          saveAccounts(); render();
-          showToast(text('Na-update ang status ng account.','Account status updated.'));
+          const status = account.status === 'active' ? 'suspended' : 'active';
+          const result = await runAdminAction({ action:'set_status', id:account.id, status });
+          if (result) {
+            account.status = status;
+            render();
+            showToast(text('Na-update ang status ng account.','Account status updated.'));
+          }
         }
         if (button.dataset.action === 'delete' && confirm(text(`Burahin ang account ni ${account.name}?`, `Delete the account for ${account.name}?`))) {
-          accounts = accounts.filter(item => item.id !== account.id);
-          saveAccounts(); render();
-          showToast(text('Nabura ang account.','Account deleted.'));
+          const result = await runAdminAction({ action:'delete', id:account.id });
+          if (result) {
+            accounts = accounts.filter(item => item.id !== account.id);
+            render();
+            showToast(text('Nabura ang account.','Account deleted.'));
+          }
         }
       });
 
-      $('accountForm').addEventListener('submit', event => {
+      $('accountForm').addEventListener('submit', async event => {
         event.preventDefault();
         const name = $('accountName').value.trim();
         const username = $('accountUsername').value.trim().toLowerCase();
         const password = $('accountPassword').value;
-        const duplicate = accounts.some(account => account.username.toLowerCase() === username && account.id !== editingId);
         if (!name || !username) return;
-        if (duplicate) {
-          $('formError').textContent = text('May gumagamit na ng username na ito.','That username is already in use.');
-          $('formError').classList.add('visible');
-          return;
-        }
-        const previous = accounts.find(account => account.id === editingId);
-        const account = {
-          id: editingId || `account-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          name, username, role:$('accountRole').value,
-          grade:$('accountGrade').value || previous?.grade || '',
+        const submit = $('saveButton');
+        submit.disabled = true;
+        submit.textContent = text('Sine-save…','Saving…');
+        const payload = {
+          action: editingId ? 'update' : 'create',
+          ...(editingId ? { id:editingId } : {}),
+          full_name:name,
+          username,
+          role:$('accountRole').value,
+          grade:$('accountGrade').value,
           section:$('accountSection').value.trim(),
-          status:previous?.status || 'active',
-          password:password || previous?.password || '',
+          ...(password ? { password } : {}),
         };
-        if (editingId) accounts = accounts.map(item => item.id === editingId ? account : item);
-        else accounts.unshift(account);
-        saveAccounts(); render(); closeForm();
+        const result = await runAdminAction(payload);
+        submit.disabled = false;
+        submit.textContent = text('I-save','Save');
+        if (!result) return;
+        if (editingId) {
+          const updated = result.user;
+          accounts = accounts.map(item => item.id === editingId ? { ...item, ...updated, name:updated.full_name } : item);
+        } else {
+          accounts.unshift({ ...result.user, name:result.user.full_name });
+        }
+        render();
+        closeForm();
         showToast(editingId ? text('Na-update ang account.','Account updated.') : text('Nagawa ang account.','Account created.'));
       });
 
@@ -380,20 +382,32 @@
         updateLanguage();
       });
       $('logoutButton').addEventListener('click', () => {
-        localStorage.removeItem('baybayin_user');
-        window.location.href = '../login/index.html';
+        SulatBackend.signOut()
+          .catch(error => console.error('Could not sign out', error))
+          .finally(() => { window.location.href = '../login/index.html'; });
       });
 
-      const currentUser = (() => {
-        try { return JSON.parse(localStorage.getItem('baybayin_user') || 'null'); }
-        catch (error) { console.error('Could not read current user', error); return null; }
-      })();
-      if (!currentUser || currentUser.role !== 'admin') {
-        window.location.replace('../login/index.html');
-      } else {
-        $('admin-name').textContent = currentUser.name || 'Administrator';
-        updateLanguage();
+      async function initializeAdmin() {
+        try {
+          const currentUser = await SulatBackend.getUser();
+          if (!currentUser || currentUser.role !== 'admin') {
+            await SulatBackend.signOut();
+            window.location.replace('../login/index.html');
+            return;
+          }
+          $('admin-name').textContent = currentUser.name || 'Administrator';
+          updateLanguage();
+          const result = await runAdminAction({ action:'list' });
+          if (!result) return;
+          accounts = result.users.map(user => ({ ...user, name:user.full_name }));
+          render();
+        } catch (error) {
+          console.error('Could not initialize administrator screen', error);
+          showToast(error.message || 'Could not load administrator account.', true);
+        }
       }
+
+      initializeAdmin();
     })();
   </script>
 </body>

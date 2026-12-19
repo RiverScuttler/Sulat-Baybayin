@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Quiz Results</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -740,6 +742,12 @@
     }
 
     .review-item-header {
+      width: 100%;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      text-align: left;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -767,9 +775,12 @@
 
     .review-item-info {
       flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .review-item-q {
+      display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--navy);
@@ -980,7 +991,7 @@
           <i class="fas fa-bell"></i>
           <span class="notif-dot"></span>
         </button>
-        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+        <div class="avatar-btn" title="Profile">U</div>
       </div>
     </div>
 
@@ -1018,7 +1029,7 @@
             <circle class="score-ring-path" cx="75" cy="75" r="65" fill="none" stroke="url(#ringGold)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 75 75)" filter="url(#glow)"></circle>
           </svg>
           <div class="score-inner-text">
-            <span class="score-fraction">8 / 10</span>
+            <span class="score-fraction">0 / 0</span>
             <span class="score-out-of">Tamang Sagot</span>
           </div>
         </div>
@@ -1028,43 +1039,11 @@
       <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
         <div class="passed-badge">
           <i class="fas fa-circle-check"></i>
-          Pumasa! &nbsp; Passed!
+          Pagsusulit naitala
         </div>
 
-        <!-- Level Unlocked Banner -->
-        <div class="level-unlocked-banner">
-          <div class="unlock-icon">
-            <i class="fas fa-lock-open"></i>
-          </div>
-          <span>🎉 Level 4 Unlocked!</span>
-        </div>
-
-        <!-- XP Gained -->
-        <div class="xp-gained-row">
-          <div style="text-align:center;">
-            <div style="display:flex; align-items:baseline; justify-content:center; gap:4px;">
-              <span class="xp-gained-text">+150 XP</span>
-            </div>
-            <span class="xp-label">Nakuha mo!</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Stars -->
-      <div class="stars-row">
-        <div class="star-item">
-          <i class="fas fa-star star-icon-large"></i>
-          <span class="star-label">Tama</span>
-        </div>
-        <div class="star-item">
-          <i class="fas fa-star star-icon-large"></i>
-          <span class="star-label">Bilis</span>
-        </div>
-        <div class="star-item">
-          <i class="fas fa-star star-icon-large"></i>
-          <span class="star-label">Galing</span>
-        </div>
-      </div>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -1079,45 +1058,18 @@
         <div class="breakdown-grid">
           <div class="breakdown-item">
             <span class="breakdown-icon">✅</span>
-            <span class="breakdown-val" style="color:var(--success-dark);">8</span>
+            <span class="breakdown-val" style="color:var(--success-dark);">0</span>
             <span class="breakdown-lbl">Tamang Sagot</span>
           </div>
           <div class="breakdown-item">
             <span class="breakdown-icon">❌</span>
-            <span class="breakdown-val" style="color:#DC2626;">2</span>
+            <span class="breakdown-val" style="color:#DC2626;">0</span>
             <span class="breakdown-lbl">Maling Sagot</span>
           </div>
           <div class="breakdown-item">
             <span class="breakdown-icon">⚡</span>
-            <span class="breakdown-val" style="color:var(--gold);">1:42</span>
+            <span class="breakdown-val" style="color:var(--gold);">0:00</span>
             <span class="breakdown-lbl">Kabuuang Oras</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- NEW BADGE EARNED -->
-      <div class="badge-earned-card">
-        <div class="badge-section-label">
-          <i class="fas fa-award"></i>
-          Bagong Badge na Nakuha!
-        </div>
-        <div class="badge-content-row">
-          <div class="badge-icon-wrap">
-            <div class="badge-glow-ring"></div>
-            <div class="badge-icon-circle">
-              <span class="badge-icon-char">ᜋ</span>
-              <span class="badge-icon-quill"><i class="fas fa-feather-pointed"></i></span>
-            </div>
-            <span class="badge-new-tag">NEW</span>
-          </div>
-          <div class="badge-info">
-            <div class="badge-name">Manunulat</div>
-            <span class="badge-name-baybayin">ᜋᜈᜓᜈᜓᜎᜆ᜔</span>
-            <div class="badge-desc">Nakumpleto ang Guided Tracing level nang may kahusayan at bilis.</div>
-            <div class="badge-rarity">
-              <i class="fas fa-gem" style="font-size:8px;"></i>
-              Bihirang Badge
-            </div>
           </div>
         </div>
       </div>
@@ -1126,75 +1078,20 @@
       <div class="action-buttons">
         <button class="btn-primary" onclick="this.style.transform='scale(0.97)'; setTimeout(()=>this.style.transform='',150)">
           <i class="fas fa-arrow-right"></i>
-          Pumunta sa Susunod na Level
+          Bumalik sa Learning Path
         </button>
         <button class="btn-ghost" onclick="this.style.transform='scale(0.97)'; setTimeout(()=>this.style.transform='',150)">
           <i class="fas fa-trophy"></i>
-          Tingnan ang Mga Parangal
+          Ulitin ang Pagtatasa
         </button>
       </div>
 
-      <!-- REVIEW MISSED ITEMS -->
       <div class="review-section-label">
-        <span>Suriin ang Mga Pagkakamali</span>
-        <span class="review-count-badge">2 items</span>
+        <span>Suriin ang Mga Sagot</span>
+        <span class="review-count-badge" id="review-count">0</span>
       </div>
 
-      <div class="review-accordion">
-
-        <!-- Review Item 1 -->
-        <div class="review-item" id="review-1">
-          <div class="review-item-header" onclick="toggleReview('review-1')">
-            <div class="review-wrong-icon">
-              <i class="fas fa-times"></i>
-            </div>
-            <div class="review-item-info">
-              <div class="review-item-q">Aling karakter ang kumakatawan sa "Da"?</div>
-              <div class="review-item-your-ans">Iyong sagot: ᜆ (Ta) — Mali</div>
-            </div>
-            <i class="fas fa-chevron-down review-chevron"></i>
-          </div>
-          <div class="review-item-body">
-            <div class="review-correct-ans">
-              <span class="review-char-display">ᜇ</span>
-              <div>
-                <div class="review-correct-label">Tamang Sagot</div>
-                <div class="review-correct-text">ᜇ — "Da"</div>
-              </div>
-            </div>
-            <div class="review-hint">
-              💡 Ang "Da" (ᜇ) at "Ta" (ᜆ) ay magkahawig ng hugis. Pansinin ang kurbang nasa ibaba ng "Da" na mas malaki kaysa sa "Ta".
-            </div>
-          </div>
-        </div>
-
-        <!-- Review Item 2 -->
-        <div class="review-item" id="review-2">
-          <div class="review-item-header" onclick="toggleReview('review-2')">
-            <div class="review-wrong-icon">
-              <i class="fas fa-times"></i>
-            </div>
-            <div class="review-item-info">
-              <div class="review-item-q">Paano isusulat ang pantig na "Gi"?</div>
-              <div class="review-item-your-ans">Iyong sagot: ᜄ — Mali</div>
-            </div>
-            <i class="fas fa-chevron-down review-chevron"></i>
-          </div>
-          <div class="review-item-body">
-            <div class="review-correct-ans">
-              <span class="review-char-display">ᜄᜒ</span>
-              <div>
-                <div class="review-correct-label">Tamang Sagot</div>
-                <div class="review-correct-text">ᜄ + kudlit na ᜒ = "Gi"</div>
-              </div>
-            </div>
-            <div class="review-hint">
-              💡 Ang pantig na "Gi" ay ginagawa sa pamamagitan ng pagdaragdag ng kudlit (ᜒ) sa itaas ng karakter na "Ga" (ᜄ). Ang kudlit sa itaas ay nagbabago ng tunog patungo sa "i".
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div class="review-accordion" id="review-answers"></div>
 
       <div style="height:16px;"></div>
     </div>
@@ -1237,11 +1134,7 @@
   </div>
 
   <script>
-    // Toggle review accordion
-    function toggleReview(id) {
-      const item = document.getElementById(id);
-      item.classList.toggle('open');
-    }
+    let quizResultData = null;
 
     // Confetti animation
     function launchConfetti() {
@@ -1295,23 +1188,74 @@
       });
     });
 
-    // Launch confetti on load & dynamic score populate
+    // Populate the results only from a successfully saved quiz attempt.
     window.addEventListener('load', () => {
+      try {
+        quizResultData = JSON.parse(sessionStorage.getItem('baybayin_last_quiz') || 'null');
+      } catch (error) {
+        console.error('Could not read the saved quiz result', error);
+      }
+      const quizData = quizResultData;
+      if (!quizData || typeof quizData.lessonId !== 'string' || !quizData.lessonId || !Number.isInteger(quizData.correct) || !Number.isInteger(quizData.total) || quizData.total < 1 || quizData.correct < 0 || quizData.correct > quizData.total || !Array.isArray(quizData.answers) || quizData.answers.length !== quizData.total) {
+        window.location.replace('../home/index.html');
+        return;
+      }
+
       setTimeout(launchConfetti, 400);
       setTimeout(launchConfetti, 1400);
       if (window.BaybayinApp) BaybayinApp.playSound('streak');
 
-      try {
-        const quizData = JSON.parse(sessionStorage.getItem('baybayin_last_quiz') || 'null');
-        if (quizData) {
-          const frac = document.querySelector('.score-fraction');
-          if (frac) frac.textContent = `${quizData.correct} / ${quizData.total}`;
-          const bCorrect = document.querySelector('.breakdown-item:nth-child(1) .breakdown-val');
-          if (bCorrect) bCorrect.textContent = quizData.correct;
-          const bWrong = document.querySelector('.breakdown-item:nth-child(2) .breakdown-val');
-          if (bWrong) bWrong.textContent = quizData.wrong;
-        }
-      } catch (e) {}
+      const frac = document.querySelector('.score-fraction');
+      if (frac) frac.textContent = `${quizData.correct} / ${quizData.total}`;
+      const bCorrect = document.querySelector('.breakdown-item:nth-child(1) .breakdown-val');
+      if (bCorrect) bCorrect.textContent = quizData.correct;
+      const bWrong = document.querySelector('.breakdown-item:nth-child(2) .breakdown-val');
+      if (bWrong) bWrong.textContent = quizData.total - quizData.correct;
+      const minutes = Math.floor((quizData.durationSeconds || 0) / 60);
+      const seconds = (quizData.durationSeconds || 0) % 60;
+      const bDuration = document.querySelector('.breakdown-item:nth-child(3) .breakdown-val');
+      if (bDuration) bDuration.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+      const scoreRing = document.querySelector('.score-ring-path');
+      if (scoreRing) scoreRing.style.strokeDashoffset = String(408 * (1 - quizData.correct / quizData.total));
+      const missedAnswers = quizData.answers.filter(answer => answer.selectedAnswer !== answer.correctAnswer);
+      document.getElementById('review-count').textContent = missedAnswers.length;
+      const reviewContainer = document.getElementById('review-answers');
+      if (missedAnswers.length === 0) {
+        reviewContainer.textContent = 'Walang maling sagot sa pagtatasa na ito.';
+      } else {
+        const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[character]);
+        reviewContainer.innerHTML = missedAnswers.map((answer, index) => `
+          <div class="review-item" id="review-${index}">
+            <button type="button" class="review-item-header" aria-expanded="false">
+              <span class="review-wrong-icon"><i class="fas fa-times"></i></span>
+              <span class="review-item-info">
+                <span class="review-item-q">Anong tunog ang kinakatawan ng ${escape(answer.character)}?</span>
+                <span class="review-item-your-ans">Sagot mo: ${escape(answer.selectedAnswer || 'Walang sagot')}</span>
+              </span>
+              <i class="fas fa-chevron-down review-chevron"></i>
+            </button>
+            <div class="review-item-body">
+              <div class="review-correct-ans">
+                <span class="review-char-display">${escape(answer.character)}</span>
+                <div>
+                  <div class="review-correct-label">Tamang sagot</div>
+                  <div class="review-correct-text">${escape(answer.correctAnswer)}</div>
+                </div>
+              </div>
+              <div class="review-hint">${escape(answer.hint)}</div>
+            </div>
+          </div>
+        `).join('');
+        reviewContainer.querySelectorAll('.review-item-header').forEach(header => {
+          header.addEventListener('click', () => {
+            const expanded = header.getAttribute('aria-expanded') === 'true';
+            header.setAttribute('aria-expanded', String(!expanded));
+            header.closest('.review-item').classList.toggle('open', !expanded);
+          });
+        });
+      }
     });
 
     // Action buttons
@@ -1327,7 +1271,11 @@
       btn.style.cursor = 'pointer';
       btn.addEventListener('click', () => {
         if (window.BaybayinApp) BaybayinApp.playSound('click');
-        window.location.href = '../quiz/index.html';
+        if (quizResultData?.lessonId) {
+          window.location.href = `../quiz/index.html?lesson=${encodeURIComponent(quizResultData.lessonId)}`;
+        } else {
+          window.location.href = '../home/index.html';
+        }
       });
     });
   </script>

@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Resulta ng Pagsusulat</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -914,7 +916,7 @@
         <button class="back-btn" aria-label="Bumalik">
           <i class="fas fa-arrow-left"></i>
         </button>
-        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+        <div class="avatar-btn" title="Profile">U</div>
       </div>
     </div>
 
@@ -1267,7 +1269,7 @@
       this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Inihahanda ang Quiz…';
       this.disabled = true;
       setTimeout(() => {
-        window.location.href = '../quiz/index.html';
+        window.location.href = `../quiz/index.html${window.location.search}`;
       }, 500);
     });
 
@@ -1277,7 +1279,7 @@
       nextUpCard.style.cursor = 'pointer';
       nextUpCard.addEventListener('click', () => {
         if (window.BaybayinApp) BaybayinApp.playSound('click');
-        window.location.href = '../quiz/index.html';
+        window.location.href = `../quiz/index.html${window.location.search}`;
       });
     }
 

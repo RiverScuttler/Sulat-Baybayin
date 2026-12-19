@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Loading</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -626,9 +628,9 @@
     const bar = document.getElementById('loadingBar');
     const status = document.getElementById('loadingStatus');
 
-    function proceedToApp() {
+    async function proceedToApp() {
       try {
-        const user = JSON.parse(localStorage.getItem('baybayin_user') || 'null');
+        const user = await SulatBackend.getUser();
         if (user && user.role === 'admin') {
           window.location.href = '../admin/index.html';
         } else if (user && user.role === 'teacher') {
@@ -638,7 +640,8 @@
         } else {
           window.location.href = '../login/index.html';
         }
-      } catch (e) {
+      } catch (error) {
+        console.error('Could not restore the signed-in user', error);
         window.location.href = '../login/index.html';
       }
     }

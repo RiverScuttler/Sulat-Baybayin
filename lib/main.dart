@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// Entry page of the bundled original UI (assets/web/splash/index.html).
 const _startPage = 'assets/web/splash/index.html';
+const _supabaseUrl = 'https://ulkveygyyojadpfffqxb.supabase.co';
+const _supabasePublishableKey =
+    'sb_publishable_T-IRNju2u3o8OMyUygEVLA_PhPbxsYv';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: _supabaseUrl,
+    publishableKey: _supabasePublishableKey,
+  );
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -25,7 +33,8 @@ class SulatBaybayinApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'Sulat Baybayin',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFF1A1F4E)),
+        theme: ThemeData(
+            useMaterial3: true, colorSchemeSeed: const Color(0xFF1A1F4E)),
         home: const WebShell(),
       );
 }
@@ -52,7 +61,9 @@ if(m){m.setAttribute('content',c);}else{m=document.createElement('meta');m.name=
       onNavigationRequest: (req) {
         final scheme = Uri.tryParse(req.url)?.scheme ?? '';
         const allowed = {'file', 'about', 'data', 'blob', 'flutter-asset'};
-        return allowed.contains(scheme) ? NavigationDecision.navigate : NavigationDecision.prevent;
+        return allowed.contains(scheme)
+            ? NavigationDecision.navigate
+            : NavigationDecision.prevent;
       },
       onPageFinished: (_) => _controller.runJavaScript(_lockViewport),
     ))

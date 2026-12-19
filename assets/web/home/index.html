@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Home Dashboard</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -896,7 +898,7 @@
           <i class="fas fa-bell"></i>
           <span class="notif-dot"></span>
         </button>
-        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+        <div class="avatar-btn" title="Profile">U</div>
       </div>
     </div>
 
@@ -904,7 +906,7 @@
     <div class="greeting-section" style="position:relative;">
       <div class="baybayin-deco-top">ᜐᜊ</div>
       <p class="greeting-sub" style="margin-bottom:4px;">Magandang umaga! 🌅</p>
-      <h1 class="greeting-text">Kamusta, <span class="greeting-name">Juan!</span></h1>
+      <h1 class="greeting-text">Kamusta, <span class="greeting-name">Mag-aaral!</span></h1>
       <p class="greeting-sub" style="margin-top:4px;">Patuloy nating pag-aralan ang Baybayin ngayon.</p>
     </div>
 
@@ -936,22 +938,22 @@
       <div class="quick-stats" style="margin-top:20px;">
         <div class="qs-card">
           <div class="qs-icon">⭐</div>
-          <div class="qs-val">420</div>
+          <div class="qs-val" id="dashboard-xp">0</div>
           <div class="qs-lbl">XP Points</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">🏅</div>
-          <div class="qs-val">3</div>
+          <div class="qs-val" id="dashboard-badges">0</div>
           <div class="qs-lbl">Mga Badge</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">🔥</div>
-          <div class="qs-val">5</div>
+          <div class="qs-val" id="dashboard-streak">0</div>
           <div class="qs-lbl">Araw Streak</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">📖</div>
-          <div class="qs-val">17</div>
+          <div class="qs-val" id="dashboard-lessons">0</div>
           <div class="qs-lbl">Natutunan</div>
         </div>
       </div>
@@ -969,19 +971,19 @@
         <div class="progress-top">
           <div class="level-info">
             <span class="level-label">Kasalukuyang Aralin</span>
-            <div class="level-display" id="current-lesson-label">Aralin 3 <span>/ 30</span></div>
+            <div class="level-display" id="current-lesson-label">Aralin 1 <span>/ 30</span></div>
           </div>
           <div style="width:56px;height:56px;position:relative;">
             <svg width="56" height="56" viewBox="0 0 56 56">
               <circle cx="28" cy="28" r="22" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>
-              <circle id="course-progress-ring" cx="28" cy="28" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="128.9" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
+              <circle id="course-progress-ring" cx="28" cy="28" r="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
               <defs>
                 <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#C9972B"></stop>
                   <stop offset="100%" stop-color="#F5C842"></stop>
                 </linearGradient>
               </defs>
-              <text id="course-progress-ring-label" x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">7%</text>
+              <text id="course-progress-ring-label" x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">0%</text>
             </svg>
           </div>
         </div>
@@ -989,7 +991,7 @@
         <div class="progress-bar-wrap">
           <div class="progress-bar-labels">
             <span class="progress-bar-title">Kabuuang Aralin</span>
-            <span class="progress-bar-pct" id="course-progress-label">2 sa 30 aralin · 7%</span>
+            <span class="progress-bar-pct" id="course-progress-label">0 sa 30 aralin · 0%</span>
           </div>
           <div class="progress-bar-track">
             <div class="progress-bar-fill"></div>
@@ -1051,85 +1053,21 @@
   </div>
 
   <script>
-    const courseUnits = [
-      {
-        title: 'Pundasyon',
-        subtitle: 'Meet the script, its vowel characters, and your first syllables.',
-        lessons: [
-          { title: 'How Baybayin works', type: 'DISCOVER', minutes: 3, description: 'See how a consonant character carries an “a” sound by default.' },
-          { title: 'The three vowel characters', type: 'LEARN', minutes: 4, description: 'Recognize a, i/e, and u/o in the traditional script.' },
-          { title: 'Meet ᜆ · the “ta” sound', type: 'READ + WRITE', minutes: 4, description: 'Recognize its sound and shape, then practice writing it.' },
-          { title: 'Build your first syllables', type: 'MATCH', minutes: 3, description: 'Pair consonant sounds with their vowel marks.' },
-          { title: 'Checkpoint: first sounds', type: 'REVIEW', minutes: 4, description: 'Mix character recognition, matching, and short reading.' }
-        ]
-      },
-      {
-        title: 'Mga Katinig',
-        subtitle: 'Learn more consonant sounds and tell their characters apart.',
-        lessons: [
-          { title: 'Meet ᜊ · the “ba” sound', type: 'LEARN', minutes: 3, description: 'Connect the character ᜊ with its sound.' },
-          { title: 'Meet ᜃ · the “ka” sound', type: 'LEARN', minutes: 3, description: 'Recognize and distinguish the ka character.' },
-          { title: 'Meet ᜇ · the “da” sound', type: 'MATCH', minutes: 3, description: 'Match the character to its sound in a quick round.' },
-          { title: 'Meet ᜅ · the “nga” sound', type: 'READ', minutes: 4, description: 'Read nga in simple syllable combinations.' },
-          { title: 'Checkpoint: consonant set', type: 'REVIEW', minutes: 4, description: 'Recall the consonants you have learned so far.' }
-        ]
-      },
-      {
-        title: 'Kudlit at Tunog',
-        subtitle: 'Use the kudlit to change the vowel sound of a consonant.',
-        lessons: [
-          { title: 'Kudlit above: i/e', type: 'LEARN', minutes: 3, description: 'See how an upper mark changes the default vowel.' },
-          { title: 'Kudlit below: u/o', type: 'LEARN', minutes: 3, description: 'Compare the lower mark with the unmarked form.' },
-          { title: 'Place the kudlit', type: 'PRACTICE', minutes: 4, description: 'Choose the right mark for the sound you need.' },
-          { title: 'Read marked syllables', type: 'READ', minutes: 4, description: 'Read syllables with different vowel sounds.' },
-          { title: 'Checkpoint: vowel sounds', type: 'REVIEW', minutes: 4, description: 'Review a, i/e, and u/o across familiar characters.' }
-        ]
-      },
-      {
-        title: 'Pagbasa ng mga Salita',
-        subtitle: 'Blend syllables and start reading familiar Filipino words.',
-        lessons: [
-          { title: 'Blend two syllables', type: 'BUILD', minutes: 3, description: 'Join familiar sounds to read short combinations.' },
-          { title: 'Read your first word', type: 'READ', minutes: 4, description: 'Break a familiar word into Baybayin syllables.' },
-          { title: 'Words with kudlit', type: 'READ', minutes: 4, description: 'Use vowel marks to decode everyday words.' },
-          { title: 'Build a word from sounds', type: 'MATCH', minutes: 4, description: 'Put syllables in order to form a complete word.' },
-          { title: 'Checkpoint: word reading', type: 'REVIEW', minutes: 5, description: 'Read and build words using the characters you know.' }
-        ]
-      },
-      {
-        title: 'Pagsulat at Pagpapahayag',
-        subtitle: 'Move from guided character practice to words and phrases.',
-        lessons: [
-          { title: 'Plan the sounds first', type: 'LEARN', minutes: 3, description: 'Break a word into sounds before writing it.' },
-          { title: 'Write a word without a guide', type: 'WRITE', minutes: 4, description: 'Practice writing a known word from memory.' },
-          { title: 'Read a short phrase', type: 'READ', minutes: 4, description: 'Follow the syllables in a simple phrase.' },
-          { title: 'Write a phrase', type: 'WRITE', minutes: 5, description: 'Combine familiar characters to express an idea.' },
-          { title: 'Sentence challenge', type: 'CHALLENGE', minutes: 5, description: 'Read and compose a short sentence.' }
-        ]
-      },
-      {
-        title: 'Baybayin at Kultura',
-        subtitle: 'Explore how the script has changed and where it is used today.',
-        lessons: [
-          { title: 'The pamudpod: cancel the vowel', type: 'DISCOVER', minutes: 4, description: 'See how a virama mark represents a final consonant.' },
-          { title: 'Baybayin through time', type: 'CULTURE', minutes: 4, description: 'Learn about the script’s history and modern use.' },
-          { title: 'Read a short passage', type: 'READ', minutes: 5, description: 'Use context and syllables to read connected text.' },
-          { title: 'Decode mixed text', type: 'PRACTICE', minutes: 5, description: 'Bring characters, kudlit, and word reading together.' },
-          { title: 'Final review: read, build, write', type: 'MASTERY', minutes: 6, description: 'Review the full path with varied activities.' }
-        ]
-      }
-    ];
-
-    // Keep the existing sample learner position until course progress comes from the backend.
-    const completedLessons = 2;
-    const currentLessonNumber = completedLessons + 1;
-    const totalLessons = courseUnits.reduce((total, unit) => total + unit.lessons.length, 0);
-    const courseProgress = Math.round(completedLessons / totalLessons * 100);
+    let courseUnits = [];
+    let completedLessons = 0;
+    let currentLessonNumber = 1;
+    let totalLessons = 0;
+    let courseProgress = 0;
 
     function renderCoursePath() {
       let lessonNumber = 0;
       const path = document.getElementById('learning-path');
       const milestones = document.getElementById('course-milestones');
+
+      if (!courseUnits.length) {
+        path.innerHTML = '<p class="unit-empty-state">Hindi maipakita ang landas ng pagkatuto.</p>';
+        return;
+      }
 
       path.innerHTML = courseUnits.map((unit, unitIndex) => {
         const unitLessons = unit.lessons.map(lesson => {
@@ -1146,17 +1084,17 @@
             <span class="lesson-node" aria-hidden="true"><i class="fas ${nodeIcon}"></i></span>
             <span class="lesson-copy">
               <span class="lesson-title-row">
-                <span class="lesson-title">${lesson.title}</span>
+                <span class="lesson-title">${escapeCourseText(lesson.title)}</span>
                 ${tag}
               </span>
-              <span class="lesson-meta"><span class="lesson-type">${lesson.type}</span> · ${lesson.minutes} min · ${lesson.description}</span>
+              <span class="lesson-meta"><span class="lesson-type">${escapeCourseText(lesson.type)}</span> · ${lesson.minutes} min · ${escapeCourseText(lesson.description)}</span>
             </span>`;
           const ariaLabel = `Aralin ${number}: ${lesson.title}. ${stateLabel}${state === 'locked' ? '. Tapusin ang naunang aralin para ma-unlock.' : '.'}`;
 
           if (state === 'current') {
-            return `<a class="lesson-step current current-lesson" href="../lesson/index.html" aria-current="step" aria-label="${ariaLabel}">${content}</a>`;
+            return `<a class="lesson-step current current-lesson" href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}" aria-current="step" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
           }
-          return `<div class="lesson-step ${state}" aria-label="${ariaLabel}"${state === 'locked' ? ' aria-disabled="true"' : ''}>${content}</div>`;
+          return `<div class="lesson-step ${state}" aria-label="${escapeCourseText(ariaLabel)}"${state === 'locked' ? ' aria-disabled="true"' : ''}>${content}</div>`;
         }).join('');
 
         const completedInUnit = Math.max(0, Math.min(unit.lessons.length, completedLessons - unitIndex * unit.lessons.length));
@@ -1169,12 +1107,12 @@
             <div class="unit-heading">
               <div>
                 <div class="unit-kicker">YUNIT ${unitIndex + 1} · ARALIN ${firstLessonNumber}–${lastLessonNumber}</div>
-                <h3 class="unit-title" id="unit-title-${unitIndex + 1}">${unit.title}</h3>
-                <p class="unit-description">${unit.subtitle}</p>
+              <h3 class="unit-title" id="unit-title-${unitIndex + 1}">${escapeCourseText(unit.title)}</h3>
+              <p class="unit-description">${escapeCourseText(unit.subtitle)}</p>
               </div>
               <span class="unit-count">${completedInUnit}/${unit.lessons.length}</span>
             </div>
-            <div class="unit-progress-track" role="progressbar" aria-label="Progress sa ${unit.title}" aria-valuemin="0" aria-valuemax="${unit.lessons.length}" aria-valuenow="${completedInUnit}">
+            <div class="unit-progress-track" role="progressbar" aria-label="Progress sa ${escapeCourseText(unit.title)}" aria-valuemin="0" aria-valuemax="${unit.lessons.length}" aria-valuenow="${completedInUnit}">
               <div class="unit-progress-fill" style="width:${unitPercent}%"></div>
             </div>
             <div class="lesson-list">${unitLessons}</div>
@@ -1195,7 +1133,49 @@
       document.getElementById('course-progress-label').textContent = `${completedLessons} sa ${totalLessons} aralin · ${courseProgress}%`;
     }
 
-    renderCoursePath();
+    function escapeCourseText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    async function loadCoursePath() {
+      try {
+        const data = await SulatBackend.loadCourse();
+        courseUnits = data.units.map(unit => ({
+          id: unit.id,
+          title: unit.title,
+          subtitle: unit.description,
+          lessons: data.lessons
+            .filter(lesson => lesson.unit_id === unit.id)
+            .map(lesson => ({
+              id: lesson.id,
+              title: lesson.title,
+              type: lesson.activity_type.toUpperCase(),
+              minutes: lesson.duration_minutes,
+              description: lesson.description,
+            })),
+        })).filter(unit => unit.lessons.length);
+        const progress = new Set(data.progress.filter(item => item.completed_at).map(item => item.lesson_id));
+        const allLessons = courseUnits.flatMap(unit => unit.lessons);
+        completedLessons = 0;
+        while (completedLessons < allLessons.length && progress.has(allLessons[completedLessons].id)) {
+          completedLessons += 1;
+        }
+        currentLessonNumber = Math.min(completedLessons + 1, allLessons.length);
+        totalLessons = allLessons.length;
+        courseProgress = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
+        renderCoursePath();
+        const fill = document.querySelector('.progress-bar-fill');
+        if (fill) fill.style.width = `${courseProgress}%`;
+      } catch (error) {
+        console.error('Could not load course from Supabase', error);
+        document.getElementById('learning-path').innerHTML =
+          `<p class="unit-empty-state">${escapeCourseText(error.message || 'Hindi ma-load ang mga aralin. Subukan muli kapag nakakonekta na.')}</p>`;
+      }
+    }
+
+    loadCoursePath();
 
     // Animate progress bar on load & setup dynamic user
     window.addEventListener('load', () => {
@@ -1220,12 +1200,13 @@
     });
 
     // Continue the active lesson or daily challenge.
-    document.querySelectorAll('.current-lesson, .challenge-cta').forEach(btn => {
+    document.querySelectorAll('.challenge-cta').forEach(btn => {
       btn.style.cursor = 'pointer';
       btn.addEventListener('click', (e) => {
-        if (btn.classList.contains('challenge-cta')) e.stopPropagation();
+        e.stopPropagation();
         if (window.BaybayinApp) BaybayinApp.playSound('click');
-        window.location.href = '../lesson/index.html';
+        const currentLesson = document.querySelector('.current-lesson');
+        window.location.href = currentLesson?.href || '../lesson/index.html';
       });
     });
 
@@ -1249,6 +1230,4 @@
     `;
     document.head.appendChild(style);
   </script>
-  <script src="../shared/baybayin-app.js"></script>
-
 </body></html>

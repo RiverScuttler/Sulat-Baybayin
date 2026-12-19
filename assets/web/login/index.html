@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Login</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -818,24 +820,6 @@
             </div>
           </button>
 
-          <!-- Quick Demo Buttons -->
-          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-            <div style="font-size: 10px; font-weight: 700; color: var(--gold); text-align: center; letter-spacing: 0.5px; text-transform: uppercase;" data-i18n="login.demo_header">
-              Mabilisang Pagsubok (Quick Demo Login):
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" onclick="quickLogin('student')" style="flex: 1; padding: 9px 8px; border-radius: 10px; background: rgba(26, 31, 78, 0.08); border: 1.5px dashed var(--navy); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: var(--navy); cursor: pointer; transition: all 0.15s ease;">
-                🎓 <span data-i18n="login.btn_demo_student">Demo: Mag-aaral</span>
-              </button>
-              <button type="button" onclick="quickLogin('teacher')" style="flex: 1; padding: 9px 8px; border-radius: 10px; background: rgba(201, 151, 43, 0.12); border: 1.5px dashed var(--gold); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: #9A6B0A; cursor: pointer; transition: all 0.15s ease;">
-                👩‍🏫 <span data-i18n="login.btn_demo_teacher">Demo: Guro</span>
-              </button>
-            </div>
-            <button type="button" onclick="quickLogin('admin')" style="width: 100%; padding: 9px 8px; border-radius: 10px; background: rgba(245, 200, 66, 0.16); border: 1.5px dashed var(--gold); font-family: BayFont, 'Poppins', sans-serif; font-size: 11px; font-weight: 700; color: #76520A; cursor: pointer; transition: all 0.15s ease;">
-              🛡️ Demo: Admin
-            </button>
-          </div>
-
           <div class="form-scroll-pad"></div>
         </div>
 
@@ -890,7 +874,7 @@
         border: 1.5px solid rgba(245,200,66,0.3);
         animation: toastIn 0.3s ease;
       `;
-      msg.innerHTML = '<i class="fas fa-envelope" style="margin-right:8px; color:#F5C842;"></i>Susuguin namin ang reset link sa iyong email.';
+      msg.innerHTML = '<i class="fas fa-user-shield" style="margin-right:8px; color:#F5C842;"></i>Makipag-ugnayan sa administrator upang i-reset ang iyong password.';
       document.body.appendChild(msg);
       setTimeout(() => {
         msg.style.opacity = '0';
@@ -901,7 +885,7 @@
     });
 
     // ── LOGIN HANDLER ──
-    function handleLogin() {
+    async function handleLogin() {
       const username = document.getElementById('login-username');
       const password = document.getElementById('login-password');
       const usernameErr = document.getElementById('login-username-error');
@@ -928,120 +912,39 @@
 
       if (!valid) return;
 
-      // Simulate loading & perform login
       const btn = document.getElementById('login-btn');
       btn.classList.add('loading');
       btn.disabled = true;
 
-      setTimeout(() => {
+      try {
+        const user = await SulatBackend.signIn(username.value.trim(), password.value);
+        if (selectedRole === 'student' && user.role !== 'student') {
+          await SulatBackend.signOut();
+          throw new Error('Hindi ito student account. Piliin ang Guro / Admin.');
+        }
+        if (selectedRole === 'teacher' && user.role !== 'teacher' && user.role !== 'admin') {
+          await SulatBackend.signOut();
+          throw new Error('Hindi ito teacher o admin account. Piliin ang Mag-aaral.');
+        }
         btn.classList.remove('loading');
         btn.disabled = false;
-        const uVal = username.value.trim();
-        const pVal = password.value;
-        const adminDemoValid = selectedRole === 'admin' && uVal === 'admin.santos' && pVal === 'admin2026';
-        let managedAccount = null;
-        try {
-          const accounts = JSON.parse(localStorage.getItem('baybayin_managed_accounts') || '[]');
-          if (Array.isArray(accounts)) {
-            managedAccount = accounts.find(account => account && account.username && account.username.toLowerCase() === uVal.toLowerCase()) || null;
-          }
-        } catch (error) {
-          console.error('Could not read managed accounts', error);
-        }
-
-        if (selectedRole === 'admin' && !adminDemoValid) {
-          password.classList.add('has-error');
-          passwordErr.textContent = 'Gamitin ang Demo: Admin button upang makapasok sa demo dashboard.';
-          passwordErr.classList.add('visible');
-          return;
-        }
-        if (managedAccount && (
-          managedAccount.password !== pVal ||
-          managedAccount.status !== 'active' ||
-          managedAccount.role !== (selectedRole === 'student' ? 'student' : 'teacher')
-        )) {
-          password.classList.add('has-error');
-          passwordErr.textContent = managedAccount.status !== 'active'
-            ? 'Suspendido ang account na ito. Makipag-ugnayan sa administrator.'
-            : 'Hindi tugma ang username, password, o napiling uri ng account.';
-          passwordErr.classList.add('visible');
-          return;
-        }
         username.classList.add('has-success');
         password.classList.add('has-success');
-
-        let user;
-        if (adminDemoValid) {
-          user = {
-            name: 'Admin Santos',
-            username: uVal,
-            role: 'admin'
-          };
-          localStorage.setItem('baybayin_user', JSON.stringify(user));
-          showToast('✓ Matagumpay na naka-log in bilang Admin! Inililipat...', 'success');
-          setTimeout(() => {
-            window.location.href = '../admin/index.html';
-          }, 600);
-        } else if (managedAccount) {
-          user = {
-            name: managedAccount.name,
-            username: managedAccount.username,
-            role: managedAccount.role,
-            grade: managedAccount.grade || '',
-            section: managedAccount.section || ''
-          };
-          localStorage.setItem('baybayin_user', JSON.stringify(user));
-          showToast('✓ Matagumpay na naka-log in! Inililipat...', 'success');
-          setTimeout(() => {
-            window.location.href = managedAccount.role === 'teacher' ? '../teacher/index.html' : '../home/index.html';
-          }, 600);
-        } else if (selectedRole === 'teacher') {
-          user = {
-            name: 'Gng. Maria Santos',
-            username: uVal || 'maria.santos',
-            role: 'teacher',
-            title: 'Senior High Filipino Teacher / Admin'
-          };
-          localStorage.setItem('baybayin_user', JSON.stringify(user));
-          showToast('✓ Matagumpay na naka-log in bilang Guro! Inililipat...', 'success');
-          setTimeout(() => {
-            window.location.href = '../teacher/index.html';
-          }, 600);
-        } else {
-          user = {
-            name: uVal ? (uVal.charAt(0).toUpperCase() + uVal.slice(1).replace('.', ' ')) : 'Juan Dela Cruz',
-            username: uVal || 'juan.delacruz',
-            role: 'student',
-            grade: 'Baitang 11 - Makabayan',
-            streak: 5,
-            xp: 420,
-            rank: 3
-          };
-          localStorage.setItem('baybayin_user', JSON.stringify(user));
-          showToast('✓ Matagumpay na naka-log in! Inililipat sa Dashboard...', 'success');
-          setTimeout(() => {
-            window.location.href = '../home/index.html';
-          }, 600);
-        }
-      }, 1000);
-    }
-
-    // ── QUICK DEMO LOGIN ──
-    function quickLogin(role) {
-      selectRole(role);
-      const usernameInput = document.getElementById('login-username');
-      const passwordInput = document.getElementById('login-password');
-      if (role === 'admin') {
-        usernameInput.value = 'admin.santos';
-        passwordInput.value = 'admin2026';
-      } else if (role === 'teacher') {
-        usernameInput.value = 'maria.santos';
-        passwordInput.value = 'teacher2026';
-      } else {
-        usernameInput.value = 'juan.delacruz';
-        passwordInput.value = 'student2026';
+        showToast('✓ Matagumpay na naka-log in! Inililipat...', 'success');
+        setTimeout(() => {
+          window.location.href = user.role === 'admin'
+            ? '../admin/index.html'
+            : user.role === 'teacher'
+              ? '../teacher/index.html'
+              : '../home/index.html';
+        }, 600);
+      } catch (error) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        password.classList.add('has-error');
+        passwordErr.textContent = error.message || 'Hindi makapag-log in. Subukan muli.';
+        passwordErr.classList.add('visible');
       }
-      handleLogin();
     }
 
     // ── TOAST ──

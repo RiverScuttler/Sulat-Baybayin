@@ -1,8 +1,10 @@
 <!DOCTYPE html><html lang="fil"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sulat Baybayin – Pagtatasa Level 3</title>
+  <title>Sulat Baybayin – Pagtatasa</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -1060,7 +1062,7 @@
           <i class="fas fa-bell"></i>
           <span class="notif-dot"></span>
         </button>
-        <div class="avatar-btn" title="Juan dela Cruz">J</div>
+        <div class="avatar-btn" title="Profile">U</div>
       </div>
     </div>
 
@@ -1075,7 +1077,7 @@
           <div class="score-tracker">
             <div class="score-correct">
               <i class="fas fa-check"></i>
-              <span id="score-correct-count">2</span>
+              <span id="score-correct-count">0</span>
             </div>
             <div class="score-divider"></div>
             <div class="score-wrong">
@@ -1203,23 +1205,23 @@
       <div class="result-sheet">
         <span class="result-emoji">🎉</span>
         <div class="result-title">Pagtatasa Tapos!</div>
-        <div class="result-sub">Napakahusay mo, Juan! Level 3 kumpleto.</div>
+        <div class="result-sub">Matagumpay mong natapos ang pagsusulit.</div>
         <div class="result-stats">
           <div class="result-stat-box">
-            <span class="result-stat-val" id="final-correct">8</span>
+            <span class="result-stat-val" id="final-correct">0</span>
             <span class="result-stat-lbl">Tama</span>
           </div>
           <div class="result-stat-box">
-            <span class="result-stat-val" id="final-wrong">2</span>
+            <span class="result-stat-val" id="final-wrong">0</span>
             <span class="result-stat-lbl">Mali</span>
           </div>
           <div class="result-stat-box">
-            <span class="result-stat-val" id="final-xp">+80</span>
-            <span class="result-stat-lbl">XP</span>
+            <span class="result-stat-val" id="final-xp">0%</span>
+            <span class="result-stat-lbl">Marka</span>
           </div>
         </div>
         <button class="result-btn-primary" id="btnGoToResults">
-          Tingnan ang Detalyadong Resulta at Badges →
+          Tingnan ang Detalyadong Resulta →
         </button>
         <button class="result-btn-secondary" id="btnGoToDashboard">
           Bumalik sa Dashboard
@@ -1279,19 +1281,21 @@
       { char: 'ᜄ', sound: 'GA', options: ['GA', 'KA', 'HA', 'JA'], hint: "Ang tunog na ito ay nagsisimula sa letra G." },
     ];
 
-    let currentQuestion = 2; // Start at question 3 (index 2) to match the design
-    let correctCount = 2;
+    let currentQuestion = 0;
+    let correctCount = 0;
     let wrongCount = 0;
     let selectedAnswer = null;
+    const answerHistory = [];
     let answered = false;
     let timerSeconds = 45;
     let timerInterval = null;
     let currentMode = 'quiz';
+    const quizStartedAt = Date.now();
 
     // Init
     window.addEventListener('load', () => {
       setTimeout(() => {
-        document.getElementById('quiz-progress-fill').style.width = '30%';
+        document.getElementById('quiz-progress-fill').style.width = '0%';
       }, 300);
       loadQuestion(currentQuestion);
       startTimer();
@@ -1345,6 +1349,7 @@
 
       const q = questions[currentQuestion];
       const correct = q.sound;
+      answerHistory.push({ character: q.char, correctAnswer: correct, selectedAnswer, hint: q.hint });
       const allBtns = document.querySelectorAll('.answer-btn');
 
       allBtns.forEach(b => { b.disabled = true; });
@@ -1406,29 +1411,24 @@
       }, 1500);
     }
 
-    function nextQuestion() {
+    async function nextQuestion() {
       currentQuestion++;
       if (currentQuestion >= questions.length) {
         // Show result
         document.getElementById('final-correct').textContent = correctCount;
         document.getElementById('final-wrong').textContent = wrongCount;
-        document.getElementById('final-xp').textContent = '+' + (correctCount * 10);
+        const scorePct = Math.round((correctCount / questions.length) * 100);
+        document.getElementById('final-xp').textContent = `${scorePct}%`;
         document.getElementById('result-overlay').className = 'result-overlay visible';
         stopTimer();
         if (window.BaybayinApp) BaybayinApp.playSound('success');
 
-        try {
-          const quizResult = {
-            correct: correctCount,
-            wrong: wrongCount,
-            total: questions.length,
-            scorePct: Math.round((correctCount / questions.length) * 100),
-            xp: correctCount * 10
-          };
-          sessionStorage.setItem('baybayin_last_quiz', JSON.stringify(quizResult));
-        } catch (e) {}
-
         const btnRes = document.getElementById('btnGoToResults');
+        const btnDash = document.getElementById('btnGoToDashboard');
+        if (btnRes) {
+          btnRes.disabled = true;
+          btnRes.textContent = 'Sine-save ang iyong progreso…';
+        }
         if (btnRes) {
           btnRes.onclick = () => {
             if (window.BaybayinApp) BaybayinApp.playSound('click');
@@ -1436,12 +1436,42 @@
           };
         }
 
-        const btnDash = document.getElementById('btnGoToDashboard');
         if (btnDash) {
           btnDash.onclick = () => {
             if (window.BaybayinApp) BaybayinApp.playSound('click');
             window.location.href = '../home/index.html';
           };
+        }
+        try {
+          const lessonId = new URLSearchParams(window.location.search).get('lesson');
+          if (!lessonId) throw new Error('Buksan ang pagsusulit mula sa aktibong aralin upang mai-save ang resulta.');
+          await SulatBackend.recordAttempt({
+            lessonId,
+            activityType: 'assessment',
+            score: scorePct,
+            correct: correctCount,
+            total: questions.length,
+            durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
+          });
+          sessionStorage.setItem('baybayin_last_quiz', JSON.stringify({
+            lessonId,
+            correct: correctCount,
+            wrong: wrongCount,
+            total: questions.length,
+            scorePct,
+            durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
+            answers: answerHistory,
+          }));
+          if (btnRes) {
+            btnRes.disabled = false;
+            btnRes.textContent = 'Tingnan ang Detalyadong Resulta →';
+          }
+        } catch (error) {
+          console.error('Could not save quiz progress', error);
+          const score = document.getElementById('final-xp');
+          score.textContent = 'Hindi na-save';
+          score.setAttribute('aria-label', error.message || 'Hindi na-save ang iyong progreso.');
+          if (btnRes) btnRes.textContent = error.message || 'Hindi na-save. Subukan muli.';
         }
         return;
       }
@@ -1492,6 +1522,7 @@
         answered = true;
         stopTimer();
         const q = questions[currentQuestion];
+        answerHistory.push({ character: q.char, correctAnswer: q.sound, selectedAnswer: null, hint: q.hint });
         const allBtns = document.querySelectorAll('.answer-btn');
         allBtns.forEach(b => {
           b.disabled = true;

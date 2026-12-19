@@ -1,6 +1,6 @@
-# Sulat Baybayin — Flutter shell (original HTML UI, offline)
+# Sulat Baybayin
 
-The original screens live unchanged in `assets/web/` (fonts, Font Awesome and d3 are bundled, so it works offline). Flutter wraps them in a WebView.
+Sulat Baybayin is a Flutter WebView app. Its bundled Filipino/English screens are in `assets/web/`. Authentication, user accounts, course content, and lesson progress use Supabase.
 
 ```bash
 flutter create --platforms=android,ios --project-name sulat_baybayin .   # once
@@ -11,4 +11,37 @@ flutter build appbundle          # for Google Play
 ```
 If Android complains about minSdk, set `minSdk = 24` in `android/app/build.gradle(.kts)`.
 
-Edit the UI by changing files in `assets/web/<screen>/index.html`; rebuild/hot-restart.
+## Supabase setup
+
+1. Create a Supabase project and install the Supabase CLI.
+2. Link this repository to the project, then apply the schema and course seed:
+
+   ```bash
+   supabase link --project-ref YOUR_PROJECT_REF
+   supabase db push
+   ```
+
+3. Create the first administrator in **Authentication → Users** using a valid email and strong password. Use the SQL editor to promote that user's profile:
+
+   ```sql
+   update public.profiles
+   set role = 'admin', updated_at = now()
+   where username = 'your-admin-username';
+   ```
+
+   The account's username is the part of its email before `@`. Do not commit the administrator password.
+4. Deploy the admin-only account management function:
+
+   ```bash
+   supabase functions deploy manage-user
+   ```
+
+   The function uses Supabase's server-side `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` environment values. Never expose the service-role key to the app.
+5. Copy the project's **Project URL** and **publishable key** into `assets/web/shared/supabase-config.js`. The same values initialize the Flutter Supabase SDK in `lib/main.dart`. These are public client settings; do not put a service-role or secret key in either file.
+6. Launch with `flutter run`. Student and teacher accounts are created by an authenticated administrator in the Admin screen. Public sign-up is disabled in `supabase/config.toml`.
+
+For teacher reports, assign a teacher and their students the same grade and section in the Admin screen. Row-level security limits teacher roster, progress, and attempt data to that assignment.
+
+The database migration creates profiles, a six-unit/30-lesson course, per-user progress, and activity-attempt records with row-level security. Lesson progress is recorded through an authenticated database function and cannot skip a previous lesson. The Flutter shell initializes `supabase_flutter`; the bundled HTML screens currently make their own REST/auth requests using the matching settings in `supabase-config.js`. These clients do not share an authentication session. The app cannot authenticate or load course data until the migration is applied and public client settings are configured.
+
+Edit screens in `assets/web/<screen>/index.html`. The shared browser-side Supabase integration is in `assets/web/shared/supabase-client.js`.

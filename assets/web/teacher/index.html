@@ -4,6 +4,8 @@
   <title>Sulat Baybayin – Guro Dashboard</title>
   <link rel="stylesheet" href="../shared/fa.css">
   <script src="../shared/d3.min.js"></script>
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -673,6 +675,7 @@
     .score-high { background: var(--success-light); color: var(--success-dark); }
     .score-mid { background: var(--amber-bg); color: #92400E; }
     .score-low { background: var(--danger-light); color: #991B1B; }
+    .score-none { background: #F1F5F9; color: var(--slate); }
 
     .last-active {
       font-size: 9px;
@@ -1218,7 +1221,7 @@
       <div class="top-bar-right">
         <div class="admin-badge">
           <i class="fas fa-shield-halved"></i>
-          <span class="admin-badge-text">ADMIN</span>
+          <span class="admin-badge-text">TEACHER</span>
         </div>
         <button class="notif-btn" aria-label="Notifications">
           <i class="fas fa-bell"></i>
@@ -1235,7 +1238,7 @@
         <div class="teacher-info">
           <div class="teacher-greeting-sub">Maligayang pagdating! 👋</div>
           <div class="teacher-greeting-name">Gng. <span>Santos</span></div>
-          <div class="teacher-class-tag">Grade 11 – ABM &amp; STEM · SY 2024–2025</div>
+          <div class="teacher-class-tag" id="teacher-class-tag">Nilo-load ang nakatalagang klase…</div>
           <button type="button" onclick="if(window.BaybayinApp) BaybayinApp.logout()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;">
             <i class="fas fa-arrow-right-from-bracket" style="color:var(--gold-light)"></i> <span data-i18n="btn.logout">Lumabas / Logout</span>
           </button>
@@ -1247,19 +1250,19 @@
     <div class="stats-row">
       <div class="stat-card blue">
         <div class="stat-card-icon"><i class="fas fa-users"></i></div>
-        <div class="stat-card-val" id="teacher-student-count">12</div>
+        <div class="stat-card-val" id="teacher-student-count">0</div>
         <div class="stat-card-lbl">Mag-aaral</div>
         <div class="stat-card-sub">Students</div>
       </div>
       <div class="stat-card green">
         <div class="stat-card-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="stat-card-val" id="teacher-average-score">68%</div>
+        <div class="stat-card-val" id="teacher-average-score">0%</div>
         <div class="stat-card-lbl">Avg. Score</div>
-        <div class="stat-card-sub">+3% this week</div>
+        <div class="stat-card-sub">Assessment average</div>
       </div>
       <div class="stat-card amber">
         <div class="stat-card-icon"><i class="fas fa-triangle-exclamation"></i></div>
-        <div class="stat-card-val" id="teacher-help-count">4</div>
+        <div class="stat-card-val" id="teacher-help-count">0</div>
         <div class="stat-card-lbl">Kailangang Tulong</div>
         <div class="stat-card-sub">Need help</div>
       </div>
@@ -1316,63 +1319,12 @@
         <!-- MOST DIFFICULT CHARACTERS -->
         <div class="section-header">
           <div>
-            <div class="section-title">Pinaka-Mahirap na Karakter</div>
-            <div class="section-title-small">Top 3 characters with highest error rate</div>
+            <div class="section-title">Pagsusuri ng mga Sagot</div>
+            <div class="section-title-small">Answer-level analytics</div>
           </div>
         </div>
 
-        <div class="diff-char-list">
-          <!-- Rank 1 -->
-          <div class="diff-char-row">
-            <div class="diff-rank r1">1</div>
-            <div class="diff-char-symbol r1">ᜃ</div>
-            <div class="diff-char-info">
-              <div class="diff-char-name">Ka / Ka-ra</div>
-              <div class="diff-char-desc">Madalas na mali ang pagkakasulat ng kudlit</div>
-            </div>
-            <div class="diff-char-rate">
-              <div class="error-pct r1">68%</div>
-              <div class="error-bar-track">
-                <div class="error-bar-fill r1" style="width:68%;"></div>
-              </div>
-              <div class="error-label">error rate</div>
-            </div>
-          </div>
-
-          <!-- Rank 2 -->
-          <div class="diff-char-row">
-            <div class="diff-rank r2">2</div>
-            <div class="diff-char-symbol r2">ᜅ</div>
-            <div class="diff-char-info">
-              <div class="diff-char-name">Nga / Nga-ra</div>
-              <div class="diff-char-desc">Mahirap ang hulma ng ng-karakter</div>
-            </div>
-            <div class="diff-char-rate">
-              <div class="error-pct r2">54%</div>
-              <div class="error-bar-track">
-                <div class="error-bar-fill r2" style="width:54%;"></div>
-              </div>
-              <div class="error-label">error rate</div>
-            </div>
-          </div>
-
-          <!-- Rank 3 -->
-          <div class="diff-char-row">
-            <div class="diff-rank r3">3</div>
-            <div class="diff-char-symbol r3">ᜑ</div>
-            <div class="diff-char-info">
-              <div class="diff-char-name">Ha / Ha-ra</div>
-              <div class="diff-char-desc">Nagkakamali sa direksyon ng sulat</div>
-            </div>
-            <div class="diff-char-rate">
-              <div class="error-pct r3">41%</div>
-              <div class="error-bar-track">
-                <div class="error-bar-fill r3" style="width:41%;"></div>
-              </div>
-              <div class="error-label">error rate</div>
-            </div>
-          </div>
-        </div>
+        <div class="empty-roster">Hindi pa available ang pagsusuri kada sagot. Kailangan munang maitala ang sagot sa bawat tanong.</div>
 
         <!-- STUDENTS PREVIEW -->
         <div class="section-header" style="margin-top:20px;">
@@ -1430,21 +1382,21 @@
             <div class="report-card-header">
               <div class="report-icon blue"><i class="fas fa-chart-bar"></i></div>
               <div>
-                <div class="report-card-title">Lingguhang Ulat</div>
-                <div class="report-card-desc">May 12–18, 2025 · Week 20</div>
+                <div class="report-card-title">Buod ng Pagkatuto</div>
+                <div class="report-card-desc">Batay sa mga aktuwal na tala ng klase</div>
               </div>
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val">78%</div>
+                <div class="report-metric-val" id="report-average-score">0%</div>
                 <div class="report-metric-lbl">Avg Score</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">24</div>
+                <div class="report-metric-val" id="report-active-students">0</div>
                 <div class="report-metric-lbl">Active Students</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">142</div>
+                <div class="report-metric-val" id="report-lessons-done">0</div>
                 <div class="report-metric-lbl">Lessons Done</div>
               </div>
             </div>
@@ -1460,15 +1412,15 @@
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val">8</div>
+                <div class="report-metric-val" id="report-high-score">0</div>
                 <div class="report-metric-lbl">90%+ Score</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">15</div>
+                <div class="report-metric-val" id="report-mid-score">0</div>
                 <div class="report-metric-lbl">75–89%</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">9</div>
+                <div class="report-metric-val" id="report-low-score">0</div>
                 <div class="report-metric-lbl">Below 75%</div>
               </div>
             </div>
@@ -1484,15 +1436,15 @@
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val">5.2</div>
-                <div class="report-metric-lbl">Avg Streak Days</div>
+                <div class="report-metric-val" id="report-active-this-week">0</div>
+                <div class="report-metric-lbl">Active this week</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">89%</div>
-                <div class="report-metric-lbl">Login Rate</div>
+                <div class="report-metric-val" id="report-attempts">0</div>
+                <div class="report-metric-lbl">Learning attempts</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val">12m</div>
+                <div class="report-metric-val" id="report-average-session">0m</div>
                 <div class="report-metric-lbl">Avg Session</div>
               </div>
             </div>
@@ -1639,20 +1591,12 @@
 
   <script>
     // ── STUDENT DATA ──
-    const students = [
-      { name: 'Maria Reyes',     initials: 'MR', section: 'Grade 11 – ABM',  level: 3, score: 88, lastActive: 'Kahapon',    status: 'active' },
-      { name: 'Jose dela Cruz',  initials: 'JD', section: 'Grade 11 – STEM', level: 3, score: 92, lastActive: 'Ngayon',      status: 'active' },
-      { name: 'Ana Santos',      initials: 'AS', section: 'Grade 11 – ABM',  level: 2, score: 45, lastActive: '8 araw',      status: 'help'   },
-      { name: 'Carlo Batungbakal',initials:'CB', section: 'Grade 11 – STEM', level: 3, score: 76, lastActive: 'Kahapon',    status: 'idle'   },
-      { name: 'Liza Manalo',     initials: 'LM', section: 'Grade 11 – ABM',  level: 1, score: 38, lastActive: '10 araw',    status: 'help'   },
-      { name: 'Ryan Aquino',     initials: 'RA', section: 'Grade 11 – STEM', level: 3, score: 81, lastActive: 'Ngayon',     status: 'active' },
-      { name: 'Clarissa Abad',   initials: 'CA', section: 'Grade 11 – ABM',  level: 2, score: 55, lastActive: '5 araw',     status: 'idle'   },
-      { name: 'Mark Villanueva', initials: 'MV', section: 'Grade 11 – STEM', level: 3, score: 95, lastActive: 'Ngayon',     status: 'active' },
-      { name: 'Sofia Cruz',      initials: 'SC', section: 'Grade 11 – ABM',  level: 2, score: 42, lastActive: '9 araw',     status: 'help'   },
-      { name: 'Daniel Ramos',    initials: 'DR', section: 'Grade 11 – STEM', level: 3, score: 70, lastActive: 'Kahapon',    status: 'idle'   },
-      { name: 'Patricia Luna',   initials: 'PL', section: 'Grade 11 – ABM',  level: 3, score: 83, lastActive: 'Ngayon',     status: 'active' },
-      { name: 'Kevin Flores',    initials: 'KF', section: 'Grade 11 – STEM', level: 2, score: 48, lastActive: '7 araw',     status: 'help'   },
-    ];
+    let students = [];
+    let teacherUnits = [];
+    let teacherLessons = [];
+    let teacherProgress = [];
+    let teacherAttempts = [];
+    let teacherProgressByUser = new Map();
 
     function getScoreClass(score) {
       if (score >= 75) return 'score-high';
@@ -1676,18 +1620,27 @@
       return labels[status]?.[lang] || status;
     }
 
+    function escapeTeacherText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
     function renderStudentRow(s) {
+      const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
       return `
         <div class="student-row">
           <div class="student-status-dot ${getStatusClass(s.status)}"></div>
-          <div class="student-avatar">${s.initials}</div>
+          <div class="student-avatar">${escape(s.initials)}</div>
           <div class="student-info">
-            <div class="student-name">${s.name}</div>
-            <div class="student-meta">${s.section}</div>
+            <div class="student-name">${escape(s.name)}</div>
+            <div class="student-meta">${escape(s.section)}</div>
           </div>
           <div class="student-right">
-            <div class="level-tag">Level ${s.level}</div>
-            <div class="score-badge ${getScoreClass(s.score)}">${s.score}%</div>
+            <div class="level-tag">Yunit ${s.level}</div>
+            <div class="score-badge ${s.hasAttempts ? getScoreClass(s.score) : 'score-none'}">${s.hasAttempts ? `${s.score}%` : '—'}</div>
             <div class="student-status-label ${s.status}">${getStatusLabel(s.status)}</div>
             <div class="last-active">${s.lastActive}</div>
           </div>
@@ -1695,7 +1648,7 @@
       `;
     }
 
-    const sectionNames = ['All Sections', ...new Set(students.map(student => student.section))];
+    let sectionNames = ['All Sections'];
     let selectedSection = 'All Sections';
     let selectedStatus = 'all';
     const sectionCards = document.getElementById('section-cards');
@@ -1717,8 +1670,9 @@
           help: roster.filter(student => student.status === 'help').length,
           idle: roster.filter(student => student.status === 'idle').length,
         };
-        const average = roster.length
-          ? Math.round(roster.reduce((sum, student) => sum + student.score, 0) / roster.length)
+        const scoredRoster = roster.filter(student => student.hasAttempts);
+        const average = scoredRoster.length
+          ? Math.round(scoredRoster.reduce((sum, student) => sum + student.score, 0) / scoredRoster.length)
           : 0;
         const sectionLabel = section === 'All Sections'
           ? (window.BaybayinApp?.getLang() === 'en' ? 'All Sections' : 'Lahat ng Seksyon')
@@ -1728,8 +1682,8 @@
 
         return `
           <button type="button" class="section-card${selectedSection === section ? ' active' : ''}"
-            data-section="${section}" aria-pressed="${selectedSection === section}">
-            <div class="section-card-title">${sectionLabel}</div>
+            data-section="${escapeTeacherText(section)}" aria-pressed="${selectedSection === section}">
+              <div class="section-card-title">${escapeTeacherText(sectionLabel)}</div>
             <div class="section-card-count">${roster.length} ${studentLabel} · ${averageLabel} ${average}%</div>
             <div class="section-card-statuses">
               <span class="section-mini-status active">${counts.active} ${getStatusLabel('active')}</span>
@@ -1746,6 +1700,7 @@
           renderSectionCards();
           renderRoster();
         });
+        students.sort((left, right) => (right.lastActiveAt || '').localeCompare(left.lastActiveAt || ''));
       });
     }
 
@@ -1795,19 +1750,131 @@
         : `<div class="empty-roster">${window.BaybayinApp?.getLang() === 'en' ? 'No students match these filters.' : 'Walang mag-aaral na tumutugma sa mga filter.'}</div>`;
     }
 
-    // Render overview students (top 5)
+    // Render empty states until the authenticated class data finishes loading.
     const overviewStudents = document.getElementById('overview-students');
-    overviewStudents.innerHTML = students.slice(0, 5).map(renderStudentRow).join('');
-
     renderSectionCards();
     renderRoster();
 
     studentSearch.addEventListener('input', renderRoster);
-    document.getElementById('teacher-student-count').textContent = students.length;
-    document.getElementById('teacher-average-score').textContent =
-      `${Math.round(students.reduce((sum, student) => sum + student.score, 0) / students.length)}%`;
-    document.getElementById('teacher-help-count').textContent =
-      students.filter(student => student.status === 'help').length;
+    document.getElementById('teacher-student-count').textContent = '0';
+    document.getElementById('teacher-average-score').textContent = '0%';
+    document.getElementById('teacher-help-count').textContent = '0';
+    overviewStudents.innerHTML = '<div class="empty-roster">Nilo-load ang mga mag-aaral na nakatalaga sa seksyon mo…</div>';
+
+    function formatLastActive(value) {
+      if (!value) return window.BaybayinApp?.getLang() === 'en' ? 'No activity yet' : 'Wala pang aktibidad';
+      const days = Math.floor((Date.now() - new Date(value).getTime()) / 86400000);
+      if (days < 1) return window.BaybayinApp?.getLang() === 'en' ? 'Today' : 'Ngayon';
+      if (days < 2) return window.BaybayinApp?.getLang() === 'en' ? 'Yesterday' : 'Kahapon';
+      return window.BaybayinApp?.getLang() === 'en' ? `${days} days ago` : `${days} araw na ang nakalipas`;
+    }
+
+    function renderTeacherData() {
+      const progressByUser = new Map();
+      teacherProgress.forEach(item => {
+        if (!progressByUser.has(item.user_id)) progressByUser.set(item.user_id, []);
+        progressByUser.get(item.user_id).push(item);
+      });
+      teacherProgressByUser = progressByUser;
+      const attemptsByUser = new Map();
+      teacherAttempts.forEach(item => {
+        if (!attemptsByUser.has(item.user_id)) attemptsByUser.set(item.user_id, []);
+        attemptsByUser.get(item.user_id).push(item);
+      });
+
+      students = teacherDataProfiles.map(profile => {
+        const progress = progressByUser.get(profile.id) || [];
+        const attempts = attemptsByUser.get(profile.id) || [];
+        const completed = new Set(progress.filter(item => item.completed_at).map(item => item.lesson_id));
+        const average = attempts.length
+          ? Math.round(attempts.reduce((sum, item) => sum + item.score, 0) / attempts.length)
+          : 0;
+        const latestAttempt = attempts.reduce((latest, item) =>
+          !latest || new Date(item.created_at) > new Date(latest.created_at) ? item : latest, null);
+        const activeDays = latestAttempt
+          ? (Date.now() - new Date(latestAttempt.created_at).getTime()) / 86400000
+          : Infinity;
+        const level = teacherUnits.reduce((highest, unit) => {
+          const unitLessons = teacherLessons.filter(lesson => lesson.unit_id === unit.id);
+          return unitLessons.some(lesson => completed.has(lesson.id)) ? unit.position : highest;
+        }, 0) || 1;
+        const status = !attempts.length || activeDays > 7 ? 'idle' : average < 60 ? 'help' : 'active';
+        const sectionParts = [profile.grade, profile.section].filter(Boolean);
+
+        return {
+          id: profile.id,
+          name: profile.full_name,
+          initials: profile.full_name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase(),
+          section: sectionParts.join(' – ') || (window.BaybayinApp?.getLang() === 'en' ? 'No class assigned' : 'Walang nakatalagang klase'),
+          level,
+          score: average,
+          hasAttempts: attempts.length > 0,
+          attemptCount: attempts.length,
+          lessonsCompleted: completed.size,
+          lastActiveAt: latestAttempt?.created_at || '',
+          lastActive: formatLastActive(latestAttempt?.created_at),
+          status,
+        };
+      });
+
+      sectionNames = ['All Sections', ...new Set(students.map(student => student.section))];
+      if (!sectionNames.includes(selectedSection)) selectedSection = 'All Sections';
+      renderSectionCards();
+      renderRoster();
+      overviewStudents.innerHTML = students.length
+        ? students.slice(0, 5).map(renderStudentRow).join('')
+        : `<div class="empty-roster">${window.BaybayinApp?.getLang() === 'en' ? 'No active students are assigned to your section yet.' : 'Wala pang aktibong mag-aaral na nakatalaga sa seksyon mo.'}</div>`;
+
+      const scoredAttempts = teacherAttempts;
+      const overallAverage = scoredAttempts.length
+        ? Math.round(scoredAttempts.reduce((sum, item) => sum + item.score, 0) / scoredAttempts.length)
+        : 0;
+      const weekStart = Date.now() - 7 * 86400000;
+      const activeThisWeek = new Set(teacherAttempts
+        .filter(item => new Date(item.created_at).getTime() >= weekStart)
+        .map(item => item.user_id)).size;
+      const completedLessons = teacherProgress.filter(item => item.completed_at).length;
+      const averageSession = teacherAttempts.length
+        ? Math.round(teacherAttempts.reduce((sum, item) => sum + item.duration_seconds, 0) / teacherAttempts.length / 60)
+        : 0;
+
+      document.getElementById('teacher-student-count').textContent = students.length;
+      document.getElementById('teacher-average-score').textContent = `${overallAverage}%`;
+      document.getElementById('teacher-help-count').textContent = students.filter(student => student.status === 'help').length;
+      document.getElementById('report-average-score').textContent = `${overallAverage}%`;
+      document.getElementById('report-active-students').textContent = activeThisWeek;
+      document.getElementById('report-lessons-done').textContent = completedLessons;
+      document.getElementById('report-high-score').textContent = scoredAttempts.filter(item => item.score >= 90).length;
+      document.getElementById('report-mid-score').textContent = scoredAttempts.filter(item => item.score >= 75 && item.score < 90).length;
+      document.getElementById('report-low-score').textContent = scoredAttempts.filter(item => item.score < 75).length;
+      document.getElementById('report-active-this-week').textContent = activeThisWeek;
+      document.getElementById('report-attempts').textContent = teacherAttempts.length;
+      document.getElementById('report-average-session').textContent = `${averageSession}m`;
+      drawChart();
+    }
+
+    let teacherDataProfiles = [];
+    async function loadTeacherData() {
+      try {
+        const data = await SulatBackend.loadTeacherData();
+        const classLabel = [data.user?.grade, data.user?.section].filter(Boolean).join(' – ')
+          || (window.BaybayinApp?.getLang() === 'en' ? 'No class assigned' : 'Walang nakatalagang klase');
+        document.getElementById('teacher-class-tag').textContent = classLabel;
+        teacherDataProfiles = data.students;
+        teacherProgress = data.progress;
+        teacherAttempts = data.attempts;
+        teacherUnits = data.units;
+        teacherLessons = data.lessons;
+        renderTeacherData();
+      } catch (error) {
+        console.error('Could not load teacher class data', error);
+        const message = escapeTeacherText(error.message || 'Hindi ma-load ang datos ng klase.');
+        overviewStudents.innerHTML = `<div class="empty-roster">${message}</div>`;
+        fullStudentsList.innerHTML = `<div class="empty-roster">${message}</div>`;
+      }
+    }
+
+    loadTeacherData();
 
     new MutationObserver(() => {
       renderSectionCards();
@@ -1831,18 +1898,24 @@
 
     // ── BAR CHART ──
     function drawChart() {
-      const data = [
-        { level: 'L1', completed: 100, inProgress: 0 },
-        { level: 'L2', completed: 87,  inProgress: 8  },
-        { level: 'L3', completed: 44,  inProgress: 51 },
-        { level: 'L4', completed: 0,   inProgress: 12 },
-        { level: 'L5', completed: 0,   inProgress: 0  },
-        { level: 'L6', completed: 0,   inProgress: 0  },
-        { level: 'L7', completed: 0,   inProgress: 0  },
-        { level: 'L8', completed: 0,   inProgress: 0  },
-        { level: 'L9', completed: 0,   inProgress: 0  },
-        { level: 'L10',completed: 0,   inProgress: 0  },
-      ];
+      const data = teacherUnits.map(unit => {
+        const unitLessons = teacherLessons.filter(lesson => lesson.unit_id === unit.id);
+        const fullyCompleted = students.filter(student => {
+          const completed = new Set((teacherProgressByUser.get(student.id) || [])
+            .filter(progress => progress.completed_at).map(progress => progress.lesson_id));
+          return unitLessons.length > 0 && unitLessons.every(lesson => completed.has(lesson.id));
+        }).length;
+        const started = students.filter(student => {
+          const completed = new Set((teacherProgressByUser.get(student.id) || [])
+            .filter(progress => progress.completed_at).map(progress => progress.lesson_id));
+          return unitLessons.some(lesson => completed.has(lesson.id));
+        }).length;
+        return {
+          level: `Y${unit.position}`,
+          completed: students.length ? Math.round(fullyCompleted / students.length * 100) : 0,
+          inProgress: students.length ? Math.round(Math.max(0, started - fullyCompleted) / students.length * 100) : 0,
+        };
+      });
 
       const svg = d3.select('#barChart');
       svg.selectAll('*').remove();
@@ -1958,19 +2031,44 @@
       setTimeout(drawChart, 200);
     });
 
-    // ── EXPORT BUTTON ──
-    document.querySelectorAll('.export-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const orig = this.innerHTML;
-        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ine-export...';
-        this.style.opacity = '0.8';
-        setTimeout(() => {
-          this.innerHTML = '<i class="fas fa-check-circle"></i> Na-export na!';
-          setTimeout(() => {
-            this.innerHTML = orig;
-            this.style.opacity = '1';
-          }, 1800);
-        }, 1200);
+    // Export the currently selected class using the same authorized roster shown on screen.
+    document.querySelectorAll('.export-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const roster = getSectionStudents(selectedSection);
+        if (!roster.length) {
+          window.alert(window.BaybayinApp?.getLang() === 'en'
+            ? 'There are no assigned students to export.'
+            : 'Walang nakatalagang mag-aaral na maaaring i-export.');
+          return;
+        }
+
+        const columns = window.BaybayinApp?.getLang() === 'en'
+          ? ['Student', 'Grade and section', 'Unit', 'Average score', 'Completed lessons', 'Attempts', 'Status', 'Last activity']
+          : ['Mag-aaral', 'Baitang at seksyon', 'Yunit', 'Karaniwang marka', 'Natapos na aralin', 'Mga pagtatangka', 'Katayuan', 'Huling aktibidad'];
+        const csvCell = value => {
+          const text = String(value ?? '');
+          const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
+          return `"${safeText.replace(/"/g, '""')}"`;
+        };
+        const csv = [columns, ...roster.map(student => [
+          student.name,
+          student.section,
+          student.level,
+          student.hasAttempts ? `${student.score}%` : '',
+          student.lessonsCompleted,
+          student.attemptCount,
+          getStatusLabel(student.status),
+          student.lastActive,
+        ])].map(row => row.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sulat-baybayin-class-report-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
     });
 

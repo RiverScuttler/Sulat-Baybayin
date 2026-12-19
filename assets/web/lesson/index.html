@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Level 3: Trace It</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -1263,7 +1265,7 @@
       this.style.overflow = 'hidden';
       this.appendChild(ripple);
       setTimeout(() => {
-        window.location.href = '../tracing/index.html';
+        window.location.href = `../tracing/index.html${window.location.search}`;
       }, 300);
     });
 

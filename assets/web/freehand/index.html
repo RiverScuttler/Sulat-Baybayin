@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sulat Baybayin – Freehand Writing</title>
   <link rel="stylesheet" href="../shared/fa.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
   <script src="../shared/baybayin-app.js"></script>
   <style>
     *, *::before, *::after {
@@ -1147,7 +1149,7 @@
       if (window.BaybayinApp) BaybayinApp.playSound('success');
       showToast('✓ Isinumite! Sinusuri ang iyong sulat...', 'success');
       setTimeout(() => {
-        window.location.href = '../feedback/index.html';
+        window.location.href = `../feedback/index.html${window.location.search}`;
       }, 900);
     }
 
