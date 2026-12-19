@@ -163,15 +163,17 @@
   }
 
   async function loadCourse() {
-    const [units, lessons] = await Promise.all([
-      request('/rest/v1/course_units?select=id,title,description,position&published=eq.true&order=position.asc'),
-      request('/rest/v1/lessons?select=id,unit_id,title,activity_type,duration_minutes,description,position&published=eq.true&order=position.asc'),
-    ]);
     const user = await getUser();
-    const progress = user
-      ? await request(`/rest/v1/lesson_progress?select=lesson_id,completed_at,best_score,attempts&user_id=eq.${encodeURIComponent(user.id)}`, {}, (await currentSession()).access_token)
-      : [];
-    return { units, lessons, progress };
+    if (!user || user.role !== 'student') throw new Error('Student access is required.');
+    const active = await currentSession();
+    const token = active.access_token;
+    const [units, lessons, progress, attempts] = await Promise.all([
+      request('/rest/v1/course_units?select=id,title,description,position&published=eq.true&order=position.asc', {}, token),
+      request('/rest/v1/lessons?select=id,unit_id,title,activity_type,duration_minutes,description,position&published=eq.true&order=position.asc', {}, token),
+      request(`/rest/v1/lesson_progress?select=lesson_id,completed_at,best_score,attempts,updated_at&user_id=eq.${encodeURIComponent(user.id)}`, {}, token),
+      request(`/rest/v1/activity_attempts?select=lesson_id,score,correct_answers,total_questions,duration_seconds,created_at&user_id=eq.${encodeURIComponent(user.id)}&order=created_at.desc`, {}, token),
+    ]);
+    return { user, units, lessons, progress, attempts };
   }
 
   async function loadTeacherData() {

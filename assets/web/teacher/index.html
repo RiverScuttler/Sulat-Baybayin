@@ -14,6 +14,8 @@
       padding: 0;
     }
 
+    .content-card { cursor: default; }
+
     :root {
       --navy: #1A1F4E;
       --navy-light: #252b6b;
@@ -208,6 +210,8 @@
       font-size: 16px;
       color: var(--navy);
       flex-shrink: 0;
+      padding: 0;
+      cursor: pointer;
     }
 
     .teacher-info {
@@ -1193,6 +1197,8 @@
     }
 
     .alert-action {
+      border: 0;
+      font: inherit;
       font-size: 10px;
       font-weight: 700;
       color: var(--danger);
@@ -1234,10 +1240,10 @@
     <div class="greeting-section">
       <div class="greeting-deco">ᜄᜒ</div>
       <div class="teacher-row">
-        <div class="teacher-avatar" style="cursor:pointer;" onclick="if(window.BaybayinApp) BaybayinApp.showProfileModal();" title="Tingnan ang Profile">GS</div>
+        <button type="button" class="teacher-avatar" id="teacher-avatar" onclick="if(window.BaybayinApp) BaybayinApp.showProfileModal();" title="Tingnan ang Profile" aria-label="Tingnan ang Profile">T</button>
         <div class="teacher-info">
-          <div class="teacher-greeting-sub">Maligayang pagdating! 👋</div>
-          <div class="teacher-greeting-name">Gng. <span>Santos</span></div>
+          <div class="teacher-greeting-sub" id="teacher-greeting-sub">Maligayang pagdating! 👋</div>
+          <div class="teacher-greeting-name" id="teacher-greeting-name">Guro</div>
           <div class="teacher-class-tag" id="teacher-class-tag">Nilo-load ang nakatalagang klase…</div>
           <button type="button" onclick="if(window.BaybayinApp) BaybayinApp.logout()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;">
             <i class="fas fa-arrow-right-from-bracket" style="color:var(--gold-light)"></i> <span data-i18n="btn.logout">Lumabas / Logout</span>
@@ -1250,19 +1256,19 @@
     <div class="stats-row">
       <div class="stat-card blue">
         <div class="stat-card-icon"><i class="fas fa-users"></i></div>
-        <div class="stat-card-val" id="teacher-student-count">0</div>
+        <div class="stat-card-val" id="teacher-student-count">—</div>
         <div class="stat-card-lbl">Mag-aaral</div>
         <div class="stat-card-sub">Students</div>
       </div>
       <div class="stat-card green">
         <div class="stat-card-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="stat-card-val" id="teacher-average-score">0%</div>
+        <div class="stat-card-val" id="teacher-average-score">—</div>
         <div class="stat-card-lbl">Avg. Score</div>
         <div class="stat-card-sub">Assessment average</div>
       </div>
       <div class="stat-card amber">
         <div class="stat-card-icon"><i class="fas fa-triangle-exclamation"></i></div>
-        <div class="stat-card-val" id="teacher-help-count">0</div>
+        <div class="stat-card-val" id="teacher-help-count">—</div>
         <div class="stat-card-lbl">Kailangang Tulong</div>
         <div class="stat-card-sub">Need help</div>
       </div>
@@ -1284,13 +1290,13 @@
 
         <!-- Alert: Students who need help -->
         <div style="margin-top:18px;">
-          <div class="alert-card">
+          <div class="alert-card" id="student-alert" aria-live="polite">
             <div class="alert-icon"><i class="fas fa-triangle-exclamation"></i></div>
             <div class="alert-info">
-              <div class="alert-title">5 Students Need Attention</div>
-              <div class="alert-desc">Below 50% score — may nakatigil sa Level 2 at 3 nang mahigit 7 araw.</div>
+              <div class="alert-title" id="student-alert-title">Nilo-load ang class activity…</div>
+              <div class="alert-desc" id="student-alert-description"></div>
             </div>
-            <div class="alert-action">Tingnan</div>
+            <button type="button" class="alert-action" id="student-alert-action">Tingnan</button>
           </div>
         </div>
 
@@ -1388,15 +1394,15 @@
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val" id="report-average-score">0%</div>
+                <div class="report-metric-val" id="report-average-score">—</div>
                 <div class="report-metric-lbl">Avg Score</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-active-students">0</div>
+                <div class="report-metric-val" id="report-active-students">—</div>
                 <div class="report-metric-lbl">Active Students</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-lessons-done">0</div>
+                <div class="report-metric-val" id="report-lessons-done">—</div>
                 <div class="report-metric-lbl">Lessons Done</div>
               </div>
             </div>
@@ -1412,16 +1418,16 @@
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val" id="report-high-score">0</div>
-                <div class="report-metric-lbl">90%+ Score</div>
+                <div class="report-metric-val" id="report-high-score">—</div>
+                <div class="report-metric-lbl">Students 90%+</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-mid-score">0</div>
-                <div class="report-metric-lbl">75–89%</div>
+                <div class="report-metric-val" id="report-mid-score">—</div>
+                <div class="report-metric-lbl">Students 75–89%</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-low-score">0</div>
-                <div class="report-metric-lbl">Below 75%</div>
+                <div class="report-metric-val" id="report-low-score">—</div>
+                <div class="report-metric-lbl">Students below 75%</div>
               </div>
             </div>
           </div>
@@ -1436,16 +1442,16 @@
             </div>
             <div class="report-metric-row">
               <div class="report-metric">
-                <div class="report-metric-val" id="report-active-this-week">0</div>
+                <div class="report-metric-val" id="report-active-this-week">—</div>
                 <div class="report-metric-lbl">Active this week</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-attempts">0</div>
+                <div class="report-metric-val" id="report-attempts">—</div>
                 <div class="report-metric-lbl">Learning attempts</div>
               </div>
               <div class="report-metric">
-                <div class="report-metric-val" id="report-average-session">0m</div>
-                <div class="report-metric-lbl">Avg Session</div>
+                <div class="report-metric-val" id="report-average-session">—</div>
+                <div class="report-metric-lbl">Avg attempt</div>
               </div>
             </div>
           </div>
@@ -1465,88 +1471,11 @@
           <div class="section-header" style="margin-top:0;">
             <div>
               <div class="section-title">Nilalaman ng Kurso</div>
-              <div class="section-title-small">10 antas · 47 aralin</div>
+              <div class="section-title-small" id="curriculum-summary">Nilo-load ang kurso…</div>
             </div>
-            <a class="section-link">+ Magdagdag</a>
+            <span class="section-link">Nailathalang Kurso</span>
           </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜀ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 1 – Discover Baybayin</div>
-              <div class="content-desc">Panimula sa kasaysayan at kultura ng Baybayin</div>
-              <div class="content-stats">
-                <span class="content-pill navy">4 aralin</span>
-                <span class="content-pill green">100% natapos</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜊ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 2 – Meet the Characters</div>
-              <div class="content-desc">17 pangunahing karakter ng Baybayin</div>
-              <div class="content-stats">
-                <span class="content-pill navy">6 aralin</span>
-                <span class="content-pill green">100% natapos</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜆ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 3 – Trace It</div>
-              <div class="content-desc">Pagsasanay sa pagsubaybay ng mga sulat</div>
-              <div class="content-stats">
-                <span class="content-pill navy">5 aralin</span>
-                <span class="content-pill amber">In Progress</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜇ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 4 – Write It</div>
-              <div class="content-desc">Pagsulat mula sa memorya nang walang gabay</div>
-              <div class="content-stats">
-                <span class="content-pill navy">5 aralin</span>
-                <span class="content-pill amber">Locked</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜄ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 5 – Read It</div>
-              <div class="content-desc">Pagbabasa ng mga salita sa Baybayin</div>
-              <div class="content-stats">
-                <span class="content-pill navy">5 aralin</span>
-                <span class="content-pill amber">Locked</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
-
-          <div class="content-card">
-            <div class="content-char">ᜋ</div>
-            <div class="content-info">
-              <div class="content-title">Antas 6–10 – Advanced</div>
-              <div class="content-desc">Salita, pangungusap, at master challenges</div>
-              <div class="content-stats">
-                <span class="content-pill navy">22 aralin</span>
-                <span class="content-pill amber">Locked</span>
-              </div>
-            </div>
-            <i class="fas fa-chevron-right content-arrow"></i>
-          </div>
+          <div id="teacher-course-units" aria-live="polite"></div>
         </div>
       </div>
 
@@ -1700,7 +1629,6 @@
           renderSectionCards();
           renderRoster();
         });
-        students.sort((left, right) => (right.lastActiveAt || '').localeCompare(left.lastActiveAt || ''));
       });
     }
 
@@ -1756,9 +1684,6 @@
     renderRoster();
 
     studentSearch.addEventListener('input', renderRoster);
-    document.getElementById('teacher-student-count').textContent = '0';
-    document.getElementById('teacher-average-score').textContent = '0%';
-    document.getElementById('teacher-help-count').textContent = '0';
     overviewStudents.innerHTML = '<div class="empty-roster">Nilo-load ang mga mag-aaral na nakatalaga sa seksyon mo…</div>';
 
     function formatLastActive(value) {
@@ -1816,6 +1741,7 @@
           status,
         };
       });
+      students.sort((left, right) => (right.lastActiveAt || '').localeCompare(left.lastActiveAt || ''));
 
       sectionNames = ['All Sections', ...new Set(students.map(student => student.section))];
       if (!sectionNames.includes(selectedSection)) selectedSection = 'All Sections';
@@ -1825,10 +1751,51 @@
         ? students.slice(0, 5).map(renderStudentRow).join('')
         : `<div class="empty-roster">${window.BaybayinApp?.getLang() === 'en' ? 'No active students are assigned to your section yet.' : 'Wala pang aktibong mag-aaral na nakatalaga sa seksyon mo.'}</div>`;
 
+      const studentsNeedingHelp = students.filter(student => student.status === 'help');
+      const alert = document.getElementById('student-alert');
+      alert.hidden = studentsNeedingHelp.length === 0;
+      document.getElementById('student-alert-title').textContent = window.BaybayinApp?.getLang() === 'en'
+        ? `${studentsNeedingHelp.length} students need attention`
+        : `${studentsNeedingHelp.length} mag-aaral ang nangangailangan ng tulong`;
+      document.getElementById('student-alert-description').textContent = window.BaybayinApp?.getLang() === 'en'
+        ? 'Assessment average is below 60%.'
+        : 'Mas mababa sa 60% ang average sa mga pagtatasa.';
+      document.getElementById('student-alert-action').textContent = window.BaybayinApp?.getLang() === 'en' ? 'Review' : 'Tingnan';
+
+      const contentContainer = document.getElementById('teacher-course-units');
+      const allCompleted = teacherProgress.filter(item => item.completed_at).length;
+      document.getElementById('curriculum-summary').textContent =
+        `${teacherUnits.length} units · ${teacherLessons.length} lessons · ${allCompleted} completions`;
+      contentContainer.innerHTML = teacherUnits.length
+        ? teacherUnits.map((unit, index) => {
+          const unitLessons = teacherLessons.filter(lesson => lesson.unit_id === unit.id);
+          const completedForUnit = teacherProgress.filter(progress =>
+            progress.completed_at && unitLessons.some(lesson => lesson.id === progress.lesson_id)).length;
+          const possibleCompletions = unitLessons.length * students.length;
+          const completionRate = possibleCompletions
+            ? Math.round(completedForUnit / possibleCompletions * 100)
+            : 0;
+          return `
+            <article class="content-card">
+              <div class="content-char" aria-hidden="true">${index + 1}</div>
+              <div class="content-info">
+                <div class="content-title">${escapeTeacherText(unit.title)}</div>
+                <div class="content-desc">${escapeTeacherText(unit.description)}</div>
+                <div class="content-stats">
+                  <span class="content-pill navy">${unitLessons.length} lessons</span>
+                  <span class="content-pill ${completionRate ? 'green' : 'amber'}">${students.length ? `${completionRate}% class completion` : 'No assigned students'}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')
+        : `<div class="empty-roster">${window.BaybayinApp?.getLang() === 'en' ? 'No published course units.' : 'Walang nailathalang yunit.'}</div>`;
+
       const scoredAttempts = teacherAttempts;
       const overallAverage = scoredAttempts.length
         ? Math.round(scoredAttempts.reduce((sum, item) => sum + item.score, 0) / scoredAttempts.length)
         : 0;
+      const scoredStudents = students.filter(student => student.hasAttempts);
       const weekStart = Date.now() - 7 * 86400000;
       const activeThisWeek = new Set(teacherAttempts
         .filter(item => new Date(item.created_at).getTime() >= weekStart)
@@ -1844,9 +1811,9 @@
       document.getElementById('report-average-score').textContent = `${overallAverage}%`;
       document.getElementById('report-active-students').textContent = activeThisWeek;
       document.getElementById('report-lessons-done').textContent = completedLessons;
-      document.getElementById('report-high-score').textContent = scoredAttempts.filter(item => item.score >= 90).length;
-      document.getElementById('report-mid-score').textContent = scoredAttempts.filter(item => item.score >= 75 && item.score < 90).length;
-      document.getElementById('report-low-score').textContent = scoredAttempts.filter(item => item.score < 75).length;
+      document.getElementById('report-high-score').textContent = scoredStudents.filter(student => student.score >= 90).length;
+      document.getElementById('report-mid-score').textContent = scoredStudents.filter(student => student.score >= 75 && student.score < 90).length;
+      document.getElementById('report-low-score').textContent = scoredStudents.filter(student => student.score < 75).length;
       document.getElementById('report-active-this-week').textContent = activeThisWeek;
       document.getElementById('report-attempts').textContent = teacherAttempts.length;
       document.getElementById('report-average-session').textContent = `${averageSession}m`;
@@ -1854,9 +1821,20 @@
     }
 
     let teacherDataProfiles = [];
+    let teacherLoading = false;
     async function loadTeacherData() {
+      if (teacherLoading) return;
+      teacherLoading = true;
       try {
         const data = await SulatBackend.loadTeacherData();
+        const teacherName = data.user?.name?.trim() || 'Teacher';
+        const teacherAvatar = document.getElementById('teacher-avatar');
+        document.getElementById('teacher-greeting-name').textContent = teacherName;
+        document.getElementById('teacher-greeting-sub').textContent =
+          window.BaybayinApp?.getLang() === 'en' ? `Welcome, ${teacherName}` : `Maligayang pagdating, ${teacherName}`;
+        teacherAvatar.textContent = teacherName.split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase();
+        teacherAvatar.title = teacherName;
+        teacherAvatar.setAttribute('aria-label', `${teacherName} profile`);
         const classLabel = [data.user?.grade, data.user?.section].filter(Boolean).join(' – ')
           || (window.BaybayinApp?.getLang() === 'en' ? 'No class assigned' : 'Walang nakatalagang klase');
         document.getElementById('teacher-class-tag').textContent = classLabel;
@@ -1871,10 +1849,32 @@
         const message = escapeTeacherText(error.message || 'Hindi ma-load ang datos ng klase.');
         overviewStudents.innerHTML = `<div class="empty-roster">${message}</div>`;
         fullStudentsList.innerHTML = `<div class="empty-roster">${message}</div>`;
+        document.getElementById('curriculum-summary').textContent = 'Hindi ma-load ang kurso';
+        document.getElementById('teacher-course-units').innerHTML = `<div class="empty-roster">${message}</div>`;
+        document.getElementById('student-alert').hidden = true;
+        [
+          'teacher-student-count', 'teacher-average-score', 'teacher-help-count',
+          'report-average-score', 'report-active-students', 'report-lessons-done',
+          'report-high-score', 'report-mid-score', 'report-low-score',
+          'report-active-this-week', 'report-attempts', 'report-average-session',
+        ].forEach(id => { document.getElementById(id).textContent = '—'; });
+      } finally {
+        teacherLoading = false;
       }
     }
 
     loadTeacherData();
+
+    document.getElementById('student-alert-action').addEventListener('click', () => {
+      selectedStatus = 'help';
+      activateTeacherTab('students');
+      renderRoster();
+    });
+
+    window.addEventListener('focus', loadTeacherData);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadTeacherData();
+    });
 
     new MutationObserver(() => {
       renderSectionCards();

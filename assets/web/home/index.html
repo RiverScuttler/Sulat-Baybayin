@@ -905,9 +905,9 @@
     <!-- GREETING -->
     <div class="greeting-section" style="position:relative;">
       <div class="baybayin-deco-top">ᜐᜊ</div>
-      <p class="greeting-sub" style="margin-bottom:4px;">Magandang umaga! 🌅</p>
+      <p class="greeting-sub" data-greeting style="margin-bottom:4px;">Magandang araw!</p>
       <h1 class="greeting-text">Kamusta, <span class="greeting-name">Mag-aaral!</span></h1>
-      <p class="greeting-sub" style="margin-top:4px;">Patuloy nating pag-aralan ang Baybayin ngayon.</p>
+      <p class="greeting-sub" data-student-grade style="margin-top:4px;"></p>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -921,39 +921,39 @@
           <div class="challenge-left">
             <div class="challenge-char-badge">ᜃ</div>
             <div class="challenge-info">
-              <span class="challenge-label">✨ Araw-araw na Hamon</span>
-              <span class="challenge-title">Isulat ang 'Ka'</span>
-              <span class="challenge-desc">Huluin at isulat ang karakter na ito</span>
+              <span class="challenge-label" id="resume-label">IPAGPATULOY ANG PAGKATUTO</span>
+              <span class="challenge-title" id="resume-title">Inihahanda ang susunod mong aralin…</span>
+              <span class="challenge-desc" id="resume-description"></span>
             </div>
           </div>
-          <div class="streak-badge">🔥 5 days</div>
+          <div class="streak-badge" id="resume-progress-label">Learning path</div>
         </div>
         <div class="challenge-footer">
-          <span class="challenge-xp">Makakuha ng <span>+50 XP</span> ngayon!</span>
-          <button class="challenge-cta">Simulan Na →</button>
+          <span class="challenge-xp" id="resume-meta">Susunod na aralin sa iyong learning path</span>
+          <button class="challenge-cta" id="resume-button">Simulan Na →</button>
         </div>
       </div>
 
       <!-- QUICK STATS ROW -->
       <div class="quick-stats" style="margin-top:20px;">
         <div class="qs-card">
-          <div class="qs-icon">⭐</div>
-          <div class="qs-val" id="dashboard-xp">0</div>
-          <div class="qs-lbl">XP Points</div>
+          <div class="qs-icon">✓</div>
+          <div class="qs-val" id="dashboard-xp">—</div>
+          <div class="qs-lbl">Tamang Sagot</div>
         </div>
         <div class="qs-card">
-          <div class="qs-icon">🏅</div>
-          <div class="qs-val" id="dashboard-badges">0</div>
-          <div class="qs-lbl">Mga Badge</div>
+          <div class="qs-icon">▣</div>
+          <div class="qs-val" id="dashboard-badges">—</div>
+          <div class="qs-lbl">Pagtatangka</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">🔥</div>
-          <div class="qs-val" id="dashboard-streak">0</div>
+          <div class="qs-val" id="dashboard-streak">—</div>
           <div class="qs-lbl">Araw Streak</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">📖</div>
-          <div class="qs-val" id="dashboard-lessons">0</div>
+          <div class="qs-val" id="dashboard-lessons">—</div>
           <div class="qs-lbl">Natutunan</div>
         </div>
       </div>
@@ -1004,7 +1004,7 @@
       <div class="section-header" id="learning-path-heading" style="margin-top:24px;">
         <div>
           <div class="section-title">Landas ng Pagkatuto</div>
-          <div style="font-size:11px; color:var(--slate); margin-top:1px;">6 yunit · 30 maiikling aralin</div>
+          <div id="course-summary" style="font-size:11px; color:var(--slate); margin-top:1px;">Nilo-load ang kurso…</div>
         </div>
       </div>
 
@@ -1131,6 +1131,46 @@
       document.getElementById('course-progress-ring').setAttribute('stroke-dashoffset', `${138.2 * (1 - courseProgress / 100)}`);
       document.getElementById('course-progress-ring-label').textContent = `${courseProgress}%`;
       document.getElementById('course-progress-label').textContent = `${completedLessons} sa ${totalLessons} aralin · ${courseProgress}%`;
+      document.getElementById('course-summary').textContent =
+        `${courseUnits.length} yunit · ${totalLessons} aralin`;
+      renderResumeCard();
+    }
+
+    let activeLessonHref = null;
+
+    function renderResumeCard() {
+      const currentLesson = document.querySelector('.current-lesson');
+      const title = document.getElementById('resume-title');
+      const description = document.getElementById('resume-description');
+      const meta = document.getElementById('resume-meta');
+      const progressLabel = document.getElementById('resume-progress-label');
+      const button = document.getElementById('resume-button');
+      const allLessons = courseUnits.flatMap(unit => unit.lessons);
+      if (currentLesson) {
+        activeLessonHref = currentLesson.href;
+        title.textContent = currentLesson.querySelector('.lesson-title')?.textContent || 'Susunod na aralin';
+        description.textContent = currentLesson.querySelector('.lesson-meta')?.textContent || '';
+        meta.textContent = 'Magpatuloy sa susunod na aralin';
+        progressLabel.textContent = `${completedLessons} / ${totalLessons} aralin`;
+        button.disabled = false;
+        button.textContent = 'Simulan ang Aralin →';
+      } else if (allLessons.length && completedLessons === allLessons.length) {
+        activeLessonHref = null;
+        title.textContent = 'Natapos mo na ang learning path!';
+        description.textContent = 'Balikan ang mga natapos na aralin o magsanay sa aklatan.';
+        meta.textContent = `${completedLessons} / ${totalLessons} aralin`;
+        progressLabel.textContent = 'Kumpleto';
+        button.disabled = true;
+        button.textContent = 'Kurso ay kumpleto';
+      } else {
+        activeLessonHref = null;
+        title.textContent = 'Wala pang nailalathalang aralin';
+        description.textContent = 'Bumalik kapag may bagong aralin na inilathala.';
+        meta.textContent = 'Kurso';
+        progressLabel.textContent = '0 aralin';
+        button.disabled = true;
+        button.textContent = 'Walang aralin';
+      }
     }
 
     function escapeCourseText(value) {
@@ -1139,7 +1179,10 @@
       })[character]);
     }
 
+    let courseLoading = false;
     async function loadCoursePath() {
+      if (courseLoading) return;
+      courseLoading = true;
       try {
         const data = await SulatBackend.loadCourse();
         courseUnits = data.units.map(unit => ({
@@ -1168,14 +1211,74 @@
         renderCoursePath();
         const fill = document.querySelector('.progress-bar-fill');
         if (fill) fill.style.width = `${courseProgress}%`;
+        renderDashboardStats(data);
+        renderCurrentUser(data.user);
       } catch (error) {
         console.error('Could not load course from Supabase', error);
         document.getElementById('learning-path').innerHTML =
           `<p class="unit-empty-state">${escapeCourseText(error.message || 'Hindi ma-load ang mga aralin. Subukan muli kapag nakakonekta na.')}</p>`;
+        document.getElementById('course-summary').textContent = 'Hindi ma-load ang kurso';
+        document.getElementById('resume-title').textContent = 'Hindi ma-load ang susunod na aralin';
+        document.getElementById('resume-description').textContent = error.message || 'Subukang muli kapag nakakonekta na.';
+        document.getElementById('resume-button').disabled = true;
+        ['dashboard-xp', 'dashboard-badges', 'dashboard-streak', 'dashboard-lessons'].forEach(id => {
+          document.getElementById(id).textContent = '—';
+        });
+      } finally {
+        courseLoading = false;
       }
     }
 
+    function renderCurrentUser(user) {
+      const firstName = user.name?.trim().split(/\s+/)[0] || 'Mag-aaral';
+      const nameSpan = document.querySelector('.greeting-name');
+      const avatar = document.querySelector('.avatar-btn');
+      const grade = document.querySelector('[data-student-grade]');
+      if (nameSpan) nameSpan.textContent = `${firstName}!`;
+      if (avatar) {
+        avatar.textContent = firstName.charAt(0).toUpperCase();
+        avatar.title = user.name || 'Profile';
+        avatar.setAttribute('aria-label', user.name || 'Profile');
+      }
+      if (grade) grade.textContent = [user.grade, user.section].filter(Boolean).join(' · ');
+      const greeting = document.querySelector('[data-greeting]');
+      if (greeting) {
+        const hour = new Date().getHours();
+        greeting.textContent = hour < 12 ? 'Magandang umaga!' : hour < 18 ? 'Magandang hapon!' : 'Magandang gabi!';
+      }
+    }
+
+    function renderDashboardStats(data) {
+      const attempts = data.attempts || [];
+      const correctAnswers = attempts.reduce((sum, attempt) => sum + attempt.correct_answers, 0);
+      document.getElementById('dashboard-xp').textContent = correctAnswers;
+      document.getElementById('dashboard-badges').textContent = attempts.length;
+      document.getElementById('dashboard-streak').textContent = calculateLearningStreak(attempts);
+      document.getElementById('dashboard-lessons').textContent = completedLessons;
+    }
+
+    function calculateLearningStreak(attempts) {
+      const activeDays = new Set(attempts.map(attempt => {
+        const date = new Date(attempt.created_at);
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      }));
+      const day = new Date();
+      day.setHours(0, 0, 0, 0);
+      const today = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+      if (!activeDays.has(today)) day.setDate(day.getDate() - 1);
+      let streak = 0;
+      while (activeDays.has(`${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`)) {
+        streak += 1;
+        day.setDate(day.getDate() - 1);
+      }
+      return streak;
+    }
+
     loadCoursePath();
+    window.addEventListener('focus', loadCoursePath);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadCoursePath();
+    });
 
     // Animate progress bar on load & setup dynamic user
     window.addEventListener('load', () => {
@@ -1187,16 +1290,6 @@
         }, 300);
       }
 
-      // Populate user info if available
-      try {
-        const u = BaybayinApp.getUser();
-        if (u && u.name) {
-          const nameSpan = document.querySelector('.greeting-name');
-          if (nameSpan) nameSpan.textContent = u.name.split(' ')[0] + '!';
-          const avatarBtn = document.querySelector('.avatar-btn');
-          if (avatarBtn) avatarBtn.textContent = u.name.charAt(0).toUpperCase();
-        }
-      } catch (e) {}
     });
 
     // Continue the active lesson or daily challenge.
@@ -1205,19 +1298,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (window.BaybayinApp) BaybayinApp.playSound('click');
-        const currentLesson = document.querySelector('.current-lesson');
-        window.location.href = currentLesson?.href || '../lesson/index.html';
-      });
-    });
-
-    // Quick Stats shortcuts
-    document.querySelectorAll('.qs-card').forEach((card, i) => {
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', () => {
-        if (window.BaybayinApp) BaybayinApp.playSound('click');
-        if (i === 0 || i === 2) window.location.href = '../results/index.html';
-        else if (i === 1) window.location.href = '../results/index.html';
-        else if (i === 3) window.location.href = '../library/index.html';
+        if (activeLessonHref) window.location.href = activeLessonHref;
       });
     });
 

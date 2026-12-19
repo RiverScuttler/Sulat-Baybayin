@@ -605,6 +605,11 @@
       color: var(--slate);
     }
 
+    .sheet-mastery-badge.reference {
+      background: var(--locked-bg);
+      color: var(--slate);
+    }
+
     .sheet-close {
       width: 32px;
       height: 32px;
@@ -982,18 +987,18 @@
     <div class="stats-row">
       <div class="stat-chip">
         <div class="dot green"></div>
-        <span>12</span>
-        <small>Naisakatuparan</small>
+        <span id="baseCharacterCount">—</span>
+        <small>Pangunahing karakter</small>
       </div>
       <div class="stat-chip">
         <div class="dot yellow"></div>
-        <span>5</span>
-        <small>Sa Proseso</small>
+        <span id="kudlitFormCount">—</span>
+        <small>Kudlit forms</small>
       </div>
       <div class="stat-chip">
         <div class="dot grey"></div>
-        <span>17</span>
-        <small>Naka-lock</small>
+        <span id="completedLessonCount">—</span>
+        <small>Natapos na aralin</small>
       </div>
     </div>
 
@@ -1110,18 +1115,6 @@
           <div class="char-symbol">ᜌ</div>
           <div class="char-roman">YA</div>
         </div>
-        <!-- CA/QA – locked -->
-        <div class="char-card locked-char" data-id="ca" data-type="katinig">
-          <div class="mastery-dot grey"></div>
-          <div class="char-symbol">ᜊ</div>
-          <div class="char-roman">CA / QA</div>
-        </div>
-        <!-- reserved locked -->
-        <div class="char-card locked-char" data-id="lock1" data-type="katinig">
-          <div class="mastery-dot grey"></div>
-          <div class="char-symbol">ᜋ</div>
-          <div class="char-roman">MGA</div>
-        </div>
       </div>
 
       <!-- KUDLIT SECTION -->
@@ -1212,9 +1205,7 @@
           <div class="sheet-char-info">
             <span class="sheet-char-type" id="sheetType">Katinig</span>
             <div class="sheet-char-title" id="sheetTitle">BA</div>
-            <div class="sheet-mastery-badge mastered" id="sheetMastery">
-              <i class="fas fa-check-circle"></i> Naisakatuparan
-            </div>
+            <div class="sheet-mastery-badge reference" id="sheetMastery">Reference material</div>
           </div>
           <button class="sheet-close" id="sheetClose">
             <i class="fas fa-times"></i>
@@ -1288,7 +1279,7 @@
       ya:  { symbol: 'ᜌ', title: 'YA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>YA</strong> ay naka-lock pa. Patuloy sa pag-aaral upang ma-unlock ang mas maraming karakter.', kudlits: ['ᜌ','ᜌᜒ','ᜌᜓ'], kudlitSounds: ['YA','YI / YE','YO / YU'], exBaybayin: 'ᜌᜓᜋ', exRoman: 'Yumi', exTrans: 'Bow (weapon)' },
       'kudlit-i': { symbol: 'ᜊᜒ', title: 'BI / BE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa itaas</strong> ay isang maliit na tuldok o pahilis na minarkahan sa itaas ng base na karakter. Binabago nito ang tunog mula "a" patungong "i" o "e".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE (+kudlit)','BO / BU'], exBaybayin: 'ᜊᜒᜑᜒᜈ᜔', exRoman: 'Bihin', exTrans: 'To buy' },
       'kudlit-u': { symbol: 'ᜊᜓ', title: 'BO / BU', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa ibaba</strong> ay isang maliit na tuldok na minarkahan sa ibaba ng base na karakter. Binabago nito ang tunog mula "a" patungong "o" o "u".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE','BO / BU (+kudlit)'], exBaybayin: 'ᜊᜓᜃᜒᜇ᜔', exRoman: 'Bukid', exTrans: 'Farm / Field' },
-      'kudlit-virama': { symbol: 'ᜊ᜔', title: 'Virama (B)', type: 'Kudlit', mastery: 'locked', desc: 'Ang <strong>virama</strong> o pamudpod ay isang espesyal na kudlit na nagtatanggal ng kasamang patinig sa katinig. Naka-lock pa ito — tapusin ang kasalukuyang antas.', kudlits: ['ᜊ','ᜊ᜔','ᜊᜒ'], kudlitSounds: ['BA','B (no vowel)','BI / BE'], exBaybayin: 'ᜊ᜔ᜊᜌ᜔', exRoman: 'Bahay', exTrans: 'House / Home' },
+      'kudlit-virama': { symbol: 'ᜊ᜔', title: 'Virama (B)', type: 'Kudlit', mastery: 'reference', desc: 'Ang <strong>virama</strong> o pamudpod ay isang espesyal na kudlit na nagtatanggal ng kasamang patinig sa katinig.', kudlits: ['ᜊ','ᜊ᜔','ᜊᜒ'], kudlitSounds: ['BA','B (no vowel)','BI / BE'], exBaybayin: 'ᜊ᜔ᜊᜌ᜔', exRoman: 'Bahay', exTrans: 'House / Home' },
       'kudlit-ki': { symbol: 'ᜃᜒ', title: 'KI / KE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang kudlit sa itaas na ginagamit sa karakter na <strong>KA</strong> upang mabuo ang tunog na "ki" o "ke". Isa ito sa mga pinaka-ginagamit na kudlit.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE (+kudlit)','KO / KU'], exBaybayin: 'ᜃᜒᜎᜀᜎ', exRoman: 'Kilaala', exTrans: 'To recognize / Know' },
     };
 
@@ -1307,6 +1298,37 @@
     const filterTabs = document.querySelectorAll('.filter-tab');
     const emptyState = document.getElementById('emptyState');
 
+    allCards.forEach(card => {
+      card.classList.remove('mastered', 'in-progress', 'locked-char');
+      card.querySelector('.mastery-dot')?.remove();
+    });
+    document.getElementById('baseCharacterCount').textContent =
+      String(document.querySelectorAll('.char-card[data-type="patinig"], .char-card[data-type="katinig"]').length);
+    document.getElementById('kudlitFormCount').textContent =
+      String(document.querySelectorAll('.char-card[data-type="kudlit"]').length);
+
+    let libraryProgressRequest = null;
+    function loadLibraryProgress() {
+      if (libraryProgressRequest) return libraryProgressRequest;
+      libraryProgressRequest = SulatBackend.loadCourse()
+        .then(({ progress }) => {
+        document.getElementById('completedLessonCount').textContent =
+          String(progress.filter(item => item.completed_at).length);
+        })
+        .catch(error => {
+          console.error('Could not load library progress', error);
+          document.getElementById('completedLessonCount').textContent = '—';
+        })
+        .finally(() => { libraryProgressRequest = null; });
+      return libraryProgressRequest;
+    }
+
+    loadLibraryProgress();
+    window.addEventListener('focus', loadLibraryProgress);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadLibraryProgress();
+    });
+
     // ─── Open Detail Sheet ───
     function openSheet(card) {
       const id = card.dataset.id;
@@ -1324,16 +1346,8 @@
       document.getElementById('sheetTitle').textContent = data.title;
 
       const masteryEl = document.getElementById('sheetMastery');
-      if (data.mastery === 'mastered') {
-        masteryEl.className = 'sheet-mastery-badge mastered';
-        masteryEl.innerHTML = '<i class="fas fa-check-circle"></i> Naisakatuparan';
-      } else if (data.mastery === 'in-progress') {
-        masteryEl.className = 'sheet-mastery-badge in-progress';
-        masteryEl.innerHTML = '<i class="fas fa-circle-half-stroke"></i> Sa Proseso';
-      } else {
-        masteryEl.className = 'sheet-mastery-badge locked';
-        masteryEl.innerHTML = '<i class="fas fa-lock"></i> Naka-lock';
-      }
+      masteryEl.className = 'sheet-mastery-badge reference';
+      masteryEl.textContent = 'Reference material';
 
       document.getElementById('sheetDesc').innerHTML = data.desc;
 
