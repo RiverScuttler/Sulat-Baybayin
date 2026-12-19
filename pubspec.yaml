@@ -26,6 +26,7 @@ flutter:
     - assets/web/lesson/
     - assets/web/library/
     - assets/web/login/
+    - assets/web/profile/
     - assets/web/quiz/
     - assets/web/results/
     - assets/web/shared/

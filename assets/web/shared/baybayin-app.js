@@ -560,6 +560,7 @@
     },
 
     playSound(type) {
+      if (localStorage.getItem('baybayin_sound_enabled') === 'false') return;
       const ctx = BaybayinApp.getAudioContext();
       if (!ctx) return;
       const now = ctx.currentTime;
@@ -1040,7 +1041,7 @@
           dest = '../library/index.html';
           if (path.includes('character library')) item.classList.add('active');
         } else if (label === 'pagsasanay' || label === 'practice' || index === 2) {
-          dest = '../tracing/index.html';
+          dest = '../freehand/index.html';
           if (path.includes('guided') || path.includes('freehand') || path.includes('recognition')) {
             item.classList.add('active');
           }
@@ -1048,9 +1049,19 @@
           dest = '../quiz/index.html';
           if (path.includes('quiz')) item.classList.add('active');
         } else if (label === 'profile' || label === 'dashboard' || index === 4) {
-          // Open profile modal
-          dest = 'profile-action';
-          if (path.includes('teacher')) item.classList.add('active');
+          dest = '../profile/index.html';
+          if (path.includes('/profile/')) item.classList.add('active');
+        }
+
+        const pageParams = new URLSearchParams(window.location.search);
+        if (dest === '../freehand/index.html') {
+          if (pageParams.has('lesson')) {
+            dest += `?lesson=${encodeURIComponent(pageParams.get('lesson'))}`;
+          } else if (pageParams.has('symbol')) {
+            dest += `?${pageParams.toString()}`;
+          }
+        } else if (dest === '../quiz/index.html' && pageParams.has('lesson')) {
+          dest += `?lesson=${encodeURIComponent(pageParams.get('lesson'))}`;
         }
 
         item.style.cursor = 'pointer';
@@ -1058,9 +1069,7 @@
           e.preventDefault();
           BaybayinApp.playSound('click');
 
-          if (dest === 'profile-action') {
-            BaybayinApp.showProfileModal();
-          } else if (dest) {
+          if (dest) {
             window.location.href = BaybayinApp.resolvePath(dest);
           }
         });
@@ -1102,6 +1111,11 @@
               <span class="p-badge-current">${lang === 'fil' ? '🇵🇭 Tagalog' : '🇺🇸 English'}</span>
             </button>
 
+            <button class="p-action-btn" id="modalSettingsBtn">
+              <i class="fas fa-gear"></i>
+              <span>${lang === 'fil' ? 'Mga Setting' : 'Settings'}</span>
+            </button>
+
             <button class="p-action-btn logout" id="modalLogoutBtn">
               <i class="fas fa-arrow-right-from-bracket"></i>
               <span>${lang === 'fil' ? 'Lumabas / Mag-log out' : 'Log Out'}</span>
@@ -1125,7 +1139,10 @@
 
       document.getElementById('modalToggleLangBtn')?.addEventListener('click', () => {
         BaybayinApp.toggleLang();
-        BaybayinApp.showProfileModal(); // Refresh modal
+        BaybayinApp.showProfileModal();
+      });
+      document.getElementById('modalSettingsBtn')?.addEventListener('click', () => {
+        window.location.href = BaybayinApp.resolvePath('../profile/index.html'); // Refresh modal
       });
 
       document.getElementById('modalLogoutBtn')?.addEventListener('click', () => {
@@ -1419,6 +1436,37 @@
       BaybayinApp.injectStyles();
       BaybayinApp.injectLanguageToggle();
       BaybayinApp.applyTranslations();
+
+      if (localStorage.getItem('baybayin_reduce_motion') === 'true') {
+        const reducedMotionStyle = document.createElement('style');
+        reducedMotionStyle.textContent = '*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }';
+        document.head.appendChild(reducedMotionStyle);
+      }
+
+      const networkStatus = document.createElement('div');
+      networkStatus.setAttribute('role', 'status');
+      networkStatus.setAttribute('aria-live', 'polite');
+      networkStatus.textContent = 'Offline: lokal na pagsasanay; hindi mase-save ang progreso.';
+      Object.assign(networkStatus.style, {
+        position: 'fixed',
+        top: 'auto',
+        bottom: 'calc(env(safe-area-inset-bottom, 0px) + 88px)',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: '10000',
+        width: 'min(360px, calc(100vw - 24px))',
+        padding: '7px 12px',
+        borderRadius: '12px',
+        background: '#1e3a8a',
+        color: '#fff',
+        font: '600 11px/1.35 Inter, sans-serif',
+        textAlign: 'center',
+        boxShadow: '0 4px 14px rgba(15, 23, 42, .2)',
+      });
+      networkStatus.hidden = navigator.onLine;
+      document.body.appendChild(networkStatus);
+      window.addEventListener('online', () => { networkStatus.hidden = true; });
+      window.addEventListener('offline', () => { networkStatus.hidden = false; });
 
       const path = window.location.pathname.toLowerCase();
       if (!path.includes('/login/') && !path.includes('/splash/') && !path.includes('/admin/')) {

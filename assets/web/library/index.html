@@ -1119,32 +1119,7 @@
 
       <!-- KUDLIT SECTION -->
       <div class="section-label" id="kudlit-label">Mga Kudlit — Diacritics</div>
-      <div class="char-grid" id="kudlit-grid">
-        <!-- Kudlit E/I (above dot) -->
-        <div class="char-card in-progress" data-id="kudlit-i" data-type="kudlit">
-          <div class="mastery-dot yellow"></div>
-          <div class="char-symbol">ᜊᜒ</div>
-          <div class="char-roman">BI / BE</div>
-        </div>
-        <!-- Kudlit O/U (below dot) -->
-        <div class="char-card in-progress" data-id="kudlit-u" data-type="kudlit">
-          <div class="mastery-dot yellow"></div>
-          <div class="char-symbol">ᜊᜓ</div>
-          <div class="char-roman">BO / BU</div>
-        </div>
-        <!-- Virama / pamudpod – locked -->
-        <div class="char-card locked-char" data-id="kudlit-virama" data-type="kudlit">
-          <div class="mastery-dot grey"></div>
-          <div class="char-symbol">ᜊ᜔</div>
-          <div class="char-roman">B (virama)</div>
-        </div>
-        <!-- KI/KE kudlit -->
-        <div class="char-card in-progress" data-id="kudlit-ki" data-type="kudlit">
-          <div class="mastery-dot yellow"></div>
-          <div class="char-symbol">ᜃᜒ</div>
-          <div class="char-roman">KI / KE</div>
-        </div>
-      </div>
+      <div class="char-grid" id="kudlit-grid"></div>
 
       <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState">
@@ -1260,28 +1235,69 @@
   <script>
     // ─── Character Data ───
     const charData = {
-      a:   { symbol: 'ᜀ', title: 'A', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>A</strong> ay ang unang patinig ng Baybayin. Ito ang pundasyon ng lahat ng karakter. Simpleng simbolo ngunit mahalaga sa bawat salita.', kudlits: ['ᜀ','ᜀᜒ','ᜀᜓ'], kudlitSounds: ['A','I / E','O / U'], exBaybayin: 'ᜀᜐᜓ', exRoman: 'Aso', exTrans: 'Dog' },
-      e:   { symbol: 'ᜁ', title: 'E / I', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>E/I</strong> ay ginagamit para sa dalawang tunog na magkauri. Sa Baybayin, ang "e" at "i" ay iisang karakter lamang.', kudlits: ['ᜁ','ᜁᜒ','ᜁᜓ'], kudlitSounds: ['I / E','—','—'], exBaybayin: 'ᜁᜐᜇ᜔', exRoman: 'Isd​a', exTrans: 'Fish' },
-      o:   { symbol: 'ᜂ', title: 'O / U', type: 'Patinig', mastery: 'in-progress', desc: 'Ang <strong>O/U</strong> ay ang ikatlong patinig ng Baybayin. Tulad ng E/I, ang dalawang tunog ay iisang simbolo sa tradisyunal na pagsulat.', kudlits: ['ᜂ','ᜂᜒ','ᜂᜓ'], kudlitSounds: ['O / U','—','—'], exBaybayin: 'ᜂᜎᜓ', exRoman: 'Ulo', exTrans: 'Head' },
+      a:   { symbol: 'ᜀ', title: 'A', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>A</strong> ay ang unang patinig ng Baybayin. Ito ang pundasyon ng lahat ng karakter. Simpleng simbolo ngunit mahalaga sa bawat salita.', kudlits: ['ᜀ','—','—'], kudlitSounds: ['A','Walang kudlit','Walang kudlit'], exBaybayin: 'ᜀᜐᜓ', exRoman: 'Aso', exTrans: 'Dog' },
+      e:   { symbol: 'ᜁ', title: 'E / I', type: 'Patinig', mastery: 'mastered', desc: 'Ang <strong>E/I</strong> ay ginagamit para sa dalawang tunog na magkauri. Sa Baybayin, ang "e" at "i" ay iisang karakter lamang.', kudlits: ['ᜁ','—','—'], kudlitSounds: ['I / E','Walang kudlit','Walang kudlit'], exBaybayin: 'ᜁᜐ᜔ᜇ', exRoman: 'Isda', exTrans: 'Fish' },
+      o:   { symbol: 'ᜂ', title: 'O / U', type: 'Patinig', mastery: 'in-progress', desc: 'Ang <strong>O/U</strong> ay ang ikatlong patinig ng Baybayin. Tulad ng E/I, ang dalawang tunog ay iisang simbolo sa tradisyunal na pagsulat.', kudlits: ['ᜂ','—','—'], kudlitSounds: ['O / U','Walang kudlit','Walang kudlit'], exBaybayin: 'ᜂᜎᜓ', exRoman: 'Ulo', exTrans: 'Head' },
       ba:  { symbol: 'ᜊ', title: 'BA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>BA</strong> ay isa sa mga pangunahing katinig ng Baybayin. Bilog ang hugis at may kurba. Ginagamit sa salitang tulad ng <em>bata</em> at <em>bahay</em>.', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA','BI / BE','BO / BU'], exBaybayin: 'ᜊᜆ', exRoman: 'Bata', exTrans: 'Child / Young person' },
       ka:  { symbol: 'ᜃ', title: 'KA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>KA</strong> ay isang mahalagang katinig na matatagpuan sa maraming salitang Filipino. Ito ang panimula ng salitang <em>kamay</em> at <em>kalayaan</em>.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE','KO / KU'], exBaybayin: 'ᜃᜋᜌ᜔', exRoman: 'Kamay', exTrans: 'Hand' },
-      da:  { symbol: 'ᜇ', title: 'DA / RA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>DA/RA</strong> ay kinakatawan ng iisang simbolo sa Baybayin. Maaaring maging "da" o "ra" depende sa pagbigkas at posisyon sa salita.', kudlits: ['ᜇ','ᜇᜒ','ᜇᜓ'], kudlitSounds: ['DA / RA','DI / RI','DO / RO'], exBaybayin: 'ᜇᜀᜄ᜔', exRoman: 'Daan', exTrans: 'Road / Path' },
+      da:  { symbol: 'ᜇ', title: 'DA / RA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>DA/RA</strong> ay kinakatawan ng iisang simbolo sa Baybayin. Maaaring maging "da" o "ra" depende sa pagbigkas at posisyon sa salita.', kudlits: ['ᜇ','ᜇᜒ','ᜇᜓ'], kudlitSounds: ['DA / RA','DI / RI','DO / RO'], exBaybayin: 'ᜇᜀᜈ᜔', exRoman: 'Daan', exTrans: 'Road / Path' },
       ga:  { symbol: 'ᜄ', title: 'GA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>GA</strong> ay isang katinig na may malakas na tunog. Matatagpuan ito sa mga salitang may kaugnayan sa lakas at sigla tulad ng <em>ganda</em>.', kudlits: ['ᜄ','ᜄᜒ','ᜄᜓ'], kudlitSounds: ['GA','GI / GE','GO / GU'], exBaybayin: 'ᜄᜈ᜔ᜇ', exRoman: 'Ganda', exTrans: 'Beauty' },
-      ha:  { symbol: 'ᜑ', title: 'HA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>HA</strong> ay isang malambot na katinig na parang hininga. Ginagamit sa mga salitang may expressive na tunog tulad ng <em>hangin</em>.', kudlits: ['ᜑ','ᜑᜒ','ᜑᜓ'], kudlitSounds: ['HA','HI / HE','HO / HU'], exBaybayin: 'ᜑᜈ᜔ᜄᜒᜈ᜔', exRoman: 'Hangin', exTrans: 'Wind / Air' },
+      ha:  { symbol: 'ᜑ', title: 'HA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>HA</strong> ay isang malambot na katinig na parang hininga. Ginagamit sa mga salitang may expressive na tunog tulad ng <em>hangin</em>.', kudlits: ['ᜑ','ᜑᜒ','ᜑᜓ'], kudlitSounds: ['HA','HI / HE','HO / HU'], exBaybayin: 'ᜑᜅᜒᜈ᜔', exRoman: 'Hangin', exTrans: 'Wind / Air' },
       la:  { symbol: 'ᜎ', title: 'LA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>LA</strong> ay isang malambot na katinig na madalas gamitin. Makikita ito sa mga salitang tulad ng <em>lupa</em> at <em>langit</em>.', kudlits: ['ᜎ','ᜎᜒ','ᜎᜓ'], kudlitSounds: ['LA','LI / LE','LO / LU'], exBaybayin: 'ᜎᜓᜉ', exRoman: 'Lupa', exTrans: 'Earth / Land' },
-      ma:  { symbol: 'ᜋ', title: 'MA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>MA</strong> ay isa sa mga pinakakaraniwang katinig. Matatagpuan ito sa halos lahat ng uri ng salita — pangalan, pandiwa, at pang-uri.', kudlits: ['ᜋ','ᜋᜒ','ᜋᜓ'], kudlitSounds: ['MA','MI / ME','MO / MU'], exBaybayin: 'ᜋᜓᜎ', exRoman: 'Mundo', exTrans: 'World' },
-      na:  { symbol: 'ᜈ', title: 'NA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>NA</strong> ay isang katinig na may napakayamang gamit sa Filipino. Ito rin ay isang salitang nangangahulugang "na" o "already" sa Tagalog.', kudlits: ['ᜈ','ᜈᜒ','ᜈᜓ'], kudlitSounds: ['NA','NI / NE','NO / NU'], exBaybayin: 'ᜈᜒᜎᜀ', exRoman: 'Nila', exTrans: 'Theirs / Of them' },
+      ma:  { symbol: 'ᜋ', title: 'MA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>MA</strong> ay isa sa mga pinakakaraniwang katinig. Matatagpuan ito sa halos lahat ng uri ng salita — pangalan, pandiwa, at pang-uri.', kudlits: ['ᜋ','ᜋᜒ','ᜋᜓ'], kudlitSounds: ['MA','MI / ME','MO / MU'], exBaybayin: 'ᜋᜓᜈ᜔ᜇᜓ', exRoman: 'Mundo', exTrans: 'World' },
+      na:  { symbol: 'ᜈ', title: 'NA', type: 'Katinig', mastery: 'mastered', desc: 'Ang <strong>NA</strong> ay isang katinig na may napakayamang gamit sa Filipino. Ito rin ay isang salitang nangangahulugang "na" o "already" sa Tagalog.', kudlits: ['ᜈ','ᜈᜒ','ᜈᜓ'], kudlitSounds: ['NA','NI / NE','NO / NU'], exBaybayin: 'ᜈᜒᜎ', exRoman: 'Nila', exTrans: 'Theirs / Of them' },
       nga: { symbol: 'ᜅ', title: 'NGA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>NGA</strong> ay isang natatanging katinig sa Filipino. Nagsisimula ito sa dulo ng lalamunan. Ginagamit sa mga salitang tulad ng <em>ngalan</em>.', kudlits: ['ᜅ','ᜅᜒ','ᜅᜓ'], kudlitSounds: ['NGA','NGI / NGE','NGO / NGU'], exBaybayin: 'ᜅᜎᜈ᜔', exRoman: 'Ngalan', exTrans: 'Name' },
       pa:  { symbol: 'ᜉ', title: 'PA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>PA</strong> ay isang katinig na may malinaw na tunog. Ginagamit sa maraming salitang Tagalog tulad ng <em>puso</em> at <em>paaralan</em>.', kudlits: ['ᜉ','ᜉᜒ','ᜉᜓ'], kudlitSounds: ['PA','PI / PE','PO / PU'], exBaybayin: 'ᜉᜓᜐᜓ', exRoman: 'Puso', exTrans: 'Heart' },
       sa:  { symbol: 'ᜐ', title: 'SA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>SA</strong> ay isa sa mga pinakakilalang karakter ng Baybayin — ito ang simbolo ng Sulat Baybayin app! Ginagamit sa <em>salamat</em> at <em>sining</em>.', kudlits: ['ᜐ','ᜐᜒ','ᜐᜓ'], kudlitSounds: ['SA','SI / SE','SO / SU'], exBaybayin: 'ᜐᜎᜋᜆ᜔', exRoman: 'Salamat', exTrans: 'Thank you' },
-      ta:  { symbol: 'ᜆ', title: 'TA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>TA</strong> ay isang matibay na katinig na ginagamit sa mga salitang tulad ng <em>tao</em> at <em>tahimik</em>. Kasalukuyan kang natututo nito sa Antas 3!', kudlits: ['ᜆ','ᜆᜒ','ᜆᜓ'], kudlitSounds: ['TA','TI / TE','TO / TU'], exBaybayin: 'ᜆᜀᜂ', exRoman: 'Tao', exTrans: 'Person / Human' },
+      ta:  { symbol: 'ᜆ', title: 'TA', type: 'Katinig', mastery: 'in-progress', desc: 'Ang <strong>TA</strong> ay isang matibay na katinig na ginagamit sa mga salitang tulad ng <em>tao</em> at <em>tahimik</em>. Kasalukuyan kang natututo nito sa Antas 3!', kudlits: ['ᜆ','ᜆᜒ','ᜆᜓ'], kudlitSounds: ['TA','TI / TE','TO / TU'], exBaybayin: 'ᜆᜂ', exRoman: 'Tao', exTrans: 'Person / Human' },
       wa:  { symbol: 'ᜏ', title: 'WA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>WA</strong> ay naka-lock pa. Tapusin ang kasalukuyang antas upang ma-unlock ang karakter na ito.', kudlits: ['ᜏ','ᜏᜒ','ᜏᜓ'], kudlitSounds: ['WA','WI / WE','WO / WU'], exBaybayin: 'ᜏᜎᜅ᜔', exRoman: 'Walang', exTrans: 'None / Without' },
-      ya:  { symbol: 'ᜌ', title: 'YA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>YA</strong> ay naka-lock pa. Patuloy sa pag-aaral upang ma-unlock ang mas maraming karakter.', kudlits: ['ᜌ','ᜌᜒ','ᜌᜓ'], kudlitSounds: ['YA','YI / YE','YO / YU'], exBaybayin: 'ᜌᜓᜋ', exRoman: 'Yumi', exTrans: 'Bow (weapon)' },
-      'kudlit-i': { symbol: 'ᜊᜒ', title: 'BI / BE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa itaas</strong> ay isang maliit na tuldok o pahilis na minarkahan sa itaas ng base na karakter. Binabago nito ang tunog mula "a" patungong "i" o "e".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE (+kudlit)','BO / BU'], exBaybayin: 'ᜊᜒᜑᜒᜈ᜔', exRoman: 'Bihin', exTrans: 'To buy' },
+      ya:  { symbol: 'ᜌ', title: 'YA', type: 'Katinig', mastery: 'locked', desc: 'Ang <strong>YA</strong> ay naka-lock pa. Patuloy sa pag-aaral upang ma-unlock ang mas maraming karakter.', kudlits: ['ᜌ','ᜌᜒ','ᜌᜓ'], kudlitSounds: ['YA','YI / YE','YO / YU'], exBaybayin: 'ᜌᜋᜈ᜔', exRoman: 'Yaman', exTrans: 'Wealth' },
+      'kudlit-i': { symbol: 'ᜊᜒ', title: 'BI / BE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa itaas</strong> ay isang maliit na tuldok o pahilis na minarkahan sa itaas ng base na karakter. Binabago nito ang tunog mula "a" patungong "i" o "e".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE (+kudlit)','BO / BU'], exBaybayin: 'ᜊᜒᜊᜓ', exRoman: 'Bibo', exTrans: 'Lively' },
       'kudlit-u': { symbol: 'ᜊᜓ', title: 'BO / BU', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang <strong>kudlit sa ibaba</strong> ay isang maliit na tuldok na minarkahan sa ibaba ng base na karakter. Binabago nito ang tunog mula "a" patungong "o" o "u".', kudlits: ['ᜊ','ᜊᜒ','ᜊᜓ'], kudlitSounds: ['BA (base)','BI / BE','BO / BU (+kudlit)'], exBaybayin: 'ᜊᜓᜃᜒᜇ᜔', exRoman: 'Bukid', exTrans: 'Farm / Field' },
-      'kudlit-virama': { symbol: 'ᜊ᜔', title: 'Virama (B)', type: 'Kudlit', mastery: 'reference', desc: 'Ang <strong>virama</strong> o pamudpod ay isang espesyal na kudlit na nagtatanggal ng kasamang patinig sa katinig.', kudlits: ['ᜊ','ᜊ᜔','ᜊᜒ'], kudlitSounds: ['BA','B (no vowel)','BI / BE'], exBaybayin: 'ᜊ᜔ᜊᜌ᜔', exRoman: 'Bahay', exTrans: 'House / Home' },
-      'kudlit-ki': { symbol: 'ᜃᜒ', title: 'KI / KE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang kudlit sa itaas na ginagamit sa karakter na <strong>KA</strong> upang mabuo ang tunog na "ki" o "ke". Isa ito sa mga pinaka-ginagamit na kudlit.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE (+kudlit)','KO / KU'], exBaybayin: 'ᜃᜒᜎᜀᜎ', exRoman: 'Kilaala', exTrans: 'To recognize / Know' },
+      'kudlit-virama': { symbol: 'ᜊ᜔', title: 'Virama (B)', type: 'Kudlit', mastery: 'reference', desc: 'Ang <strong>virama</strong> o pamudpod ay isang espesyal na kudlit na nagtatanggal ng kasamang patinig sa katinig.', kudlits: ['ᜊ','ᜊ᜔','ᜊᜒ'], kudlitSounds: ['BA','B (walang patinig)','BI / BE'], exBaybayin: 'ᜊ᜔', exRoman: 'B (walang patinig)', exTrans: 'Katinig na walang likas na A' },
+      'kudlit-ki': { symbol: 'ᜃᜒ', title: 'KI / KE', type: 'Kudlit', mastery: 'in-progress', desc: 'Ang kudlit sa itaas na ginagamit sa karakter na <strong>KA</strong> upang mabuo ang tunog na "ki" o "ke". Isa ito sa mga pinaka-ginagamit na kudlit.', kudlits: ['ᜃ','ᜃᜒ','ᜃᜓ'], kudlitSounds: ['KA','KI / KE (+kudlit)','KO / KU'], exBaybayin: 'ᜃᜒᜎᜎ', exRoman: 'Kilala', exTrans: 'Known / Familiar' },
     };
+
+    function renderKudlitGrid() {
+      const grid = document.getElementById('kudlit-grid');
+      const baseCards = [...document.querySelectorAll('.char-card[data-type="katinig"]')];
+      grid.innerHTML = baseCards.map(card => {
+        const base = charData[card.dataset.id];
+        const stem = base.title === 'DA / RA' ? ['D', 'R'] : [base.title.replace(/A$/, '')];
+        const variants = [
+          { key: 'i', symbol: `${base.symbol}ᜒ`, title: `${stem[0]}I${stem.length > 1 ? ` / ${stem[1]}I` : ''} / ${stem[0]}E${stem.length > 1 ? ` / ${stem[1]}E` : ''}`, description: 'Kudlit sa itaas: nagiging I o E ang likas na A.' },
+          { key: 'u', symbol: `${base.symbol}ᜓ`, title: stem.length > 1
+            ? `${stem[0]}U / ${stem[0]}O · ${stem[1]}U / ${stem[1]}O`
+            : `${stem[0]}U / ${stem[0]}O`, description: 'Kudlit sa ibaba: nagiging U o O ang likas na A.' },
+          { key: 'virama', symbol: `${base.symbol}᜔`, title: `${stem.join('/')} (walang patinig)`, description: 'Pamudpod o virama: inaalis ang likas na patinig A.' },
+        ];
+        return variants.map(variant => {
+          const id = `kudlit-${card.dataset.id}-${variant.key}`;
+          charData[id] = {
+            symbol: variant.symbol,
+            title: variant.title,
+            type: 'Kudlit',
+            mastery: 'reference',
+            desc: `<strong>${variant.title}</strong>. ${variant.description}`,
+            kudlits: variant.key === 'virama'
+              ? [base.symbol, variant.symbol, `${base.symbol}ᜒ`]
+              : [base.symbol, `${base.symbol}ᜒ`, `${base.symbol}ᜓ`],
+            kudlitSounds: variant.key === 'virama'
+              ? [base.title, variant.title, variants[0].title]
+              : [base.title, variants[0].title, variants[1].title],
+            exBaybayin: variant.symbol,
+            exRoman: variant.title,
+            exTrans: variant.description,
+          };
+          return `<div class="char-card" data-id="${id}" data-type="kudlit" aria-label="${variant.title}">
+            <div class="char-symbol">${variant.symbol}</div>
+            <div class="char-roman">${variant.title}</div>
+          </div>`;
+        }).join('');
+      }).join('');
+    }
+
+    renderKudlitGrid();
 
     // ─── State ───
     let selectedCard = null;
@@ -1468,10 +1484,18 @@
 
     // ─── Practice button ───
     document.getElementById('practiceBtn').addEventListener('click', () => {
+      const target = selectedCard ? charData[selectedCard.dataset.id] : null;
+      const practiceQuery = new URLSearchParams();
+      if (target) {
+        practiceQuery.set('symbol', target.symbol);
+        practiceQuery.set('reading', target.title);
+        practiceQuery.set('detail', target.desc.replace(/<[^>]*>/g, ' '));
+      }
       closeSheet();
       if (window.BaybayinApp) BaybayinApp.playSound('click');
       setTimeout(() => {
-        window.location.href = '../tracing/index.html';
+        const query = practiceQuery.toString();
+        window.location.href = `../freehand/index.html${query ? `?${query}` : ''}`;
       }, 250);
     });
 

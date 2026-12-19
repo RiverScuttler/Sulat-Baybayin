@@ -32,7 +32,7 @@
     }
 
     html, body {
-      width: 430px;
+      width: 100%;
       min-height: 932px;
       margin: 0 auto;
       background: #e8e8e8;
@@ -40,8 +40,9 @@
     }
 
     .phone-frame {
-      width: 430px;
+      width: min(430px, 100%);
       min-height: 932px;
+      margin: 0 auto;
       background: var(--navy);
       position: relative;
       overflow-x: hidden;
@@ -381,6 +382,51 @@
     .forgot-link:hover {
       color: var(--gold-light);
     }
+
+    .forgot-notice {
+      position: fixed;
+      z-index: 9999;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      transform: translateX(-50%);
+      border: 1.5px solid rgba(245,200,66,0.3);
+      border-radius: 12px;
+      color: var(--white);
+      background: var(--navy);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      text-align: left;
+      font-family: BayFont, 'Inter', sans-serif;
+      animation: toastIn 0.3s ease;
+    }
+
+    .forgot-notice i {
+      flex: none;
+      margin-top: 3px;
+      color: var(--gold-light);
+    }
+
+    .offline-login-btn {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 12px;
+      border: 1px solid rgba(26,31,78,.25);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
+      font: 700 13px/1.4 Inter, sans-serif;
+      cursor: pointer;
+    }
+    .offline-login-btn[hidden] { display: none !important; }
 
     /* ── CTA BUTTON ── */
     .cta-btn {
@@ -819,6 +865,9 @@
               <span style="color:var(--navy); font-weight:700;">Naglo-load...</span>
             </div>
           </button>
+          <button class="offline-login-btn" id="offline-login-btn" type="button" hidden>
+            Magpatuloy gamit ang account na naka-save sa device na ito
+          </button>
 
           <div class="form-scroll-pad"></div>
         </div>
@@ -831,6 +880,41 @@
   <script>
     // ── ROLE SELECTOR ──
     let selectedRole = 'student';
+    const offlineLoginButton = document.getElementById('offline-login-btn');
+
+    async function updateOfflineLoginOption() {
+      offlineLoginButton.hidden = true;
+      if (navigator.onLine) return;
+      try {
+        const user = await SulatBackend.getUser();
+        if (user) {
+          offlineLoginButton.textContent = `Magpatuloy bilang ${user.name || user.username} (offline)`;
+          offlineLoginButton.hidden = false;
+        }
+      } catch (error) {
+        console.error('Could not check the saved offline session', error);
+      }
+    }
+
+    offlineLoginButton.addEventListener('click', async () => {
+      try {
+        const user = await SulatBackend.getUser();
+        if (!user) throw new Error('Walang naka-save na session sa device na ito. Kumonekta sa internet upang mag-log in.');
+        if (!window.confirm(`Magpatuloy bilang ${user.name || user.username} gamit ang naka-save na session? Hindi mase-save ang progreso offline.`)) return;
+        window.location.href = user.role === 'admin'
+          ? '../admin/index.html'
+          : user.role === 'teacher'
+            ? '../teacher/index.html'
+            : '../home/index.html';
+      } catch (error) {
+        console.error('Could not continue with the saved offline session', error);
+        showToast(error.message || 'Hindi mabuksan ang naka-save na account.', 'error');
+      }
+    });
+
+    window.addEventListener('offline', updateOfflineLoginOption);
+    window.addEventListener('online', updateOfflineLoginOption);
+    updateOfflineLoginOption();
 
     function selectRole(role) {
       selectedRole = role;
@@ -856,25 +940,10 @@
     // ── FORGOT PASSWORD ──
     document.getElementById('forgot-link').addEventListener('click', function() {
       const msg = document.createElement('div');
-      msg.style.cssText = `
-        position: fixed;
-        bottom: 40px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--navy);
-        color: var(--white);
-        padding: 12px 24px;
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 600;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-        z-index: 9999;
-        font-family: BayFont, 'Inter', sans-serif;
-        white-space: nowrap;
-        border: 1.5px solid rgba(245,200,66,0.3);
-        animation: toastIn 0.3s ease;
-      `;
-      msg.innerHTML = '<i class="fas fa-user-shield" style="margin-right:8px; color:#F5C842;"></i>Makipag-ugnayan sa administrator upang i-reset ang iyong password.';
+      msg.className = 'forgot-notice';
+      msg.setAttribute('role', 'status');
+      msg.setAttribute('aria-live', 'polite');
+      msg.innerHTML = '<i class="fas fa-user-shield" aria-hidden="true"></i><span>Makipag-ugnayan sa administrator upang i-reset ang iyong password.</span>';
       document.body.appendChild(msg);
       setTimeout(() => {
         msg.style.opacity = '0';

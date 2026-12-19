@@ -62,7 +62,9 @@
     .form-field input,.form-field select { font-size:12px; }
     .password-control { display:flex; gap:6px; }
     .password-control input { flex:1; min-width:0; }
-    .password-toggle { flex:none; border:1px solid var(--line); border-radius:9px; padding:0 10px; color:var(--navy); background:#fff; font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+    .password-control button { flex:none; min-height:40px; border:1px solid var(--line); border-radius:9px; padding:0 10px; color:var(--navy); background:#fff; font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+    .password-control button:focus-visible { outline:3px solid rgba(26,31,78,.25); outline-offset:2px; }
+    .password-control .password-generate { border-color:var(--navy); color:#fff; background:var(--navy); }
     .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:17px; }
     .form-error { display:none; margin-top:10px; color:var(--red); font-size:11px; }
     .form-error.visible { display:block; }
@@ -150,7 +152,7 @@
         <label class="form-field"><span data-label-fil="Papel" data-label-en="Role">Papel</span><select id="accountRole"><option value="student">Mag-aaral</option><option value="teacher">Guro</option></select></label>
         <label class="form-field"><span data-label-fil="Baitang" data-label-en="Grade">Baitang</span><select id="accountGrade"><option value="">Pumili ng baitang</option><option value="Baitang 11">Baitang 11</option><option value="Baitang 12">Baitang 12</option></select></label>
         <label class="form-field"><span data-label-fil="Seksyon" data-label-en="Section">Seksyon</span><input id="accountSection" maxlength="60" placeholder="ABM"></label>
-        <label class="form-field full"><span data-label-fil="Pansamantalang Password" data-label-en="Temporary Password">Pansamantalang Password</span><span class="password-control"><input id="accountPassword" type="password" minlength="6" autocomplete="new-password"><button type="button" class="password-toggle" id="passwordToggle" aria-controls="accountPassword" aria-pressed="false">Ipakita</button></span></label>
+        <label class="form-field full"><span data-label-fil="Pansamantalang Password" data-label-en="Temporary Password">Pansamantalang Password</span><span class="password-control"><input id="accountPassword" type="password" minlength="8" autocomplete="new-password"><button type="button" class="password-generate" id="generatePasswordButton" aria-controls="accountPassword">Gumawa</button><button type="button" class="password-toggle" id="passwordToggle" aria-controls="accountPassword" aria-pressed="false">Ipakita</button></span></label>
       </div>
       <div class="form-error" id="formError" role="alert"></div>
       <div class="modal-actions">
@@ -271,6 +273,7 @@
         $('accountPassword').type = 'password';
         $('passwordToggle').setAttribute('aria-pressed', 'false');
         $('passwordToggle').textContent = text('Ipakita','Show');
+        $('generatePasswordButton').hidden = Boolean(account);
         $('accountModal').classList.add('open');
         $('accountName').focus();
       }
@@ -286,6 +289,34 @@
         $('passwordToggle').textContent = isVisible ? text('Ipakita','Show') : text('Itago','Hide');
         $('passwordToggle').setAttribute('aria-pressed', String(!isVisible));
       });
+      $('generatePasswordButton').addEventListener('click', () => {
+        const passwordInput = $('accountPassword');
+        const characterSets = [
+          'ABCDEFGHJKLMNPQRSTUVWXYZ',
+          'abcdefghijkmnopqrstuvwxyz',
+          '23456789',
+          '!@#$%&*?',
+        ];
+        const allCharacters = characterSets.join('');
+        const randomIndex = max => {
+          const limit = Math.floor(256 / max) * max;
+          const byte = new Uint8Array(1);
+          do {
+            crypto.getRandomValues(byte);
+          } while (byte[0] >= limit);
+          return byte[0] % max;
+        };
+        const password = characterSets.map(characters => characters[randomIndex(characters.length)]);
+        while (password.length < 16) password.push(allCharacters[randomIndex(allCharacters.length)]);
+        for (let index = password.length - 1; index > 0; index -= 1) {
+          const otherIndex = randomIndex(index + 1);
+          [password[index], password[otherIndex]] = [password[otherIndex], password[index]];
+        }
+        passwordInput.value = password.join('');
+        passwordInput.type = 'text';
+        $('passwordToggle').setAttribute('aria-pressed', 'true');
+        $('passwordToggle').textContent = text('Itago','Hide');
+      });
       $('accountModal').addEventListener('click', event => { if (event.target === $('accountModal')) closeForm(); });
       $('searchInput').addEventListener('input', render);
       $('roleFilter').addEventListener('change', render);
@@ -298,6 +329,10 @@
         if (button.dataset.action === 'edit') openForm(account);
         if (button.dataset.action === 'toggle') {
           const status = account.status === 'active' ? 'suspended' : 'active';
+          if (status === 'suspended' && !confirm(text(
+            `Suspindihin ang account ni ${account.name}? Hindi na siya makakapag-sign in habang suspendido ang account.`,
+            `Suspend ${account.name}'s account? They will not be able to sign in while it is suspended.`
+          ))) return;
           const result = await runAdminAction({ action:'set_status', id:account.id, status });
           if (result) {
             if (await refreshAccounts(true)) showToast(text('Na-update ang status ng account.','Account status updated.'));
@@ -373,6 +408,7 @@
         $('accountGrade').options[0].text = text('Pumili ng baitang','Select a grade');
         $('accountGrade').options[1].text = text('Baitang 11','Grade 11');
         $('accountGrade').options[2].text = text('Baitang 12','Grade 12');
+        $('generatePasswordButton').textContent = text('Gumawa','Generate');
         if ($('passwordToggle').getAttribute('aria-pressed') !== 'true') {
           $('passwordToggle').textContent = text('Ipakita','Show');
         } else {

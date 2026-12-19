@@ -214,6 +214,10 @@
       padding: 5px 12px;
     }
 
+    .score-tracker[hidden] {
+      display: none !important;
+    }
+
     .score-correct {
       display: flex;
       align-items: center;
@@ -1071,7 +1075,7 @@
       <div class="quiz-header-row">
         <div class="quiz-header-left">
           <span class="quiz-level-label">📋 Pagtatasa</span>
-          <span class="quiz-title">Antas 3 – Trace It</span>
+          <span class="quiz-title">Pagsusulit</span>
         </div>
         <div class="quiz-header-meta">
           <div class="score-tracker">
@@ -1197,7 +1201,7 @@
     <!-- XP POPUP -->
     <div class="xp-popup" id="xp-popup">
       <i class="fas fa-star"></i>
-      <span>+10 XP</span>
+      <span>+5 XP</span>
     </div>
 
     <!-- RESULT OVERLAY -->
@@ -1268,18 +1272,54 @@
 
   <script>
     // ── Quiz Data ──
-    const questions = [
-      { char: 'ᜀ', sound: 'A',  options: ['A', 'E', 'I', 'O'],  hint: "Ito ang unang patinig sa Baybayin." },
-      { char: 'ᜊ', sound: 'BA', options: ['BA', 'KA', 'DA', 'GA'], hint: "Ang tunog na ito ay nagsisimula sa letra B." },
-      { char: 'ᜋ', sound: 'MA', options: ['MA', 'BA', 'NA', 'SA'], hint: "Ang tunog na ito ay nagsisimula sa letra M." },
-      { char: 'ᜃ', sound: 'KA', options: ['KA', 'HA', 'LA', 'PA'], hint: "Ang tunog na ito ay katulad ng 'Ka-on'." },
-      { char: 'ᜆ', sound: 'TA', options: ['TA', 'NA', 'DA', 'SA'], hint: "Ang tunog na ito ay nagsisimula sa letra T." },
-      { char: 'ᜈ', sound: 'NA', options: ['NA', 'MA', 'LA', 'BA'], hint: "Ang tunog na ito ay katulad ng Filipino 'Na'." },
-      { char: 'ᜎ', sound: 'LA', options: ['LA', 'RA', 'WA', 'GA'], hint: "Ang tunog na ito ay nagsisimula sa letra L." },
-      { char: 'ᜉ', sound: 'PA', options: ['PA', 'BA', 'FA', 'TA'], hint: "Ang tunog na ito ay katulad ng 'Pag'." },
-      { char: 'ᜐ', sound: 'SA', options: ['SA', 'HA', 'ZA', 'GA'], hint: "Ang unang letra ng 'Sulat Baybayin'." },
-      { char: 'ᜄ', sound: 'GA', options: ['GA', 'KA', 'HA', 'JA'], hint: "Ang tunog na ito ay nagsisimula sa letra G." },
-    ];
+    const soundOptions = ['A', 'I / E', 'U / O', 'BA', 'BI / BE', 'BU / BO', 'KA', 'KI / KE', 'KU / KO', 'DA / RA', 'DI / RI', 'DU / RU', 'GA', 'GI / GE', 'GU / GO', 'HA', 'LA', 'MA', 'NA', 'NGA', 'NGI / NGE', 'NGU / NGO', 'PA', 'PI / PE', 'PU / PO', 'SA', 'TA', 'WA', 'YA', 'B (walang patinig)', 'K (walang patinig)', 'D/R (walang patinig)', 'BATA (BA-TA)', 'KAMA (KA-MA)', 'BUKID (BU-KID)', 'BAHAY (BA-HAY)', 'AY (A-Y)', 'MABAIT (MA-BA-IT)'];
+    const questionBank = [
+      ['ᜀ', 'A', 'Ito ang unang patinig na karakter.'],
+      ['ᜁ', 'I / E', 'Iisang karakter ang ginagamit para sa I at E.'],
+      ['ᜂ', 'U / O', 'Iisang karakter ang ginagamit para sa U at O.'],
+      ['ᜊ', 'BA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜃ', 'KA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜇ', 'DA / RA', 'Maaaring DA o RA ang pagbasa depende sa salita.'],
+      ['ᜄ', 'GA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜑ', 'HA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜎ', 'LA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜋ', 'MA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜈ', 'NA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜅ', 'NGA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜉ', 'PA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜐ', 'SA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜆ', 'TA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜏ', 'WA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜌ', 'YA', 'Walang kudlit ang katinig; likas ang patinig na A.'],
+      ['ᜊᜒ', 'BI / BE', 'Kudlit sa itaas ang nagbabago sa A tungo sa I/E.'],
+      ['ᜊᜓ', 'BU / BO', 'Kudlit sa ibaba ang nagbabago sa A tungo sa U/O.'],
+      ['ᜊ᜔', 'B (walang patinig)', 'Tinatanggal ng pamudpod ang likas na A.'],
+      ['ᜃᜒ', 'KI / KE', 'Kudlit sa itaas ang nagbabago sa A tungo sa I/E.'],
+      ['ᜃᜓ', 'KU / KO', 'Kudlit sa ibaba ang nagbabago sa A tungo sa U/O.'],
+      ['ᜃ᜔', 'K (walang patinig)', 'Tinatanggal ng pamudpod ang likas na A.'],
+      ['ᜇᜒ', 'DI / RI', 'Kudlit sa itaas ang nagbabago sa A tungo sa I/E.'],
+      ['ᜇᜓ', 'DU / RU', 'Kudlit sa ibaba ang nagbabago sa A tungo sa U/O.'],
+      ['ᜄᜒ', 'GI / GE', 'Kudlit sa itaas ang nagbabago sa A tungo sa I/E.'],
+      ['ᜄᜓ', 'GU / GO', 'Kudlit sa ibaba ang nagbabago sa A tungo sa U/O.'],
+      ['ᜊᜆ', 'BATA (BA-TA)', 'Basahin ang dalawang pantig nang sunod-sunod upang mabuo ang salita.'],
+      ['ᜃᜋ', 'KAMA (KA-MA)', 'Pagdugtungin ang KA at MA upang mabuo ang salita.'],
+      ['ᜊᜓᜃᜒᜇ᜔', 'BUKID (BU-KID)', 'Basahin ang mga kudlit at pamudpod sa buong salita.'],
+      ['ᜊᜑᜌ᜔', 'BAHAY (BA-HAY)', 'Basahin ang BA-HA-Y; tinatanggal ng pamudpod ang likas na A sa huling katinig.'],
+      ['ᜀᜌ᜔', 'AY (A-Y)', 'Basahin ang A at ang Y na walang kasunod na patinig.'],
+      ['ᜋᜊᜁᜆ᜔', 'MABAIT (MA-BA-IT)', 'Basahin ang mga pantig na bumubuo sa salitang mabait.'],
+    ].map(([char, sound, hint]) => ({
+      char,
+      sound,
+      hint,
+      prompt: [...char].length > 2
+        ? 'Basahin ang mga pantig na bumubuo sa salitang ito.'
+        : char.includes('ᜒ') || char.includes('ᜓ')
+        ? 'Anong pantig ang binabasa sa karakter at kudlit na ito?'
+        : char.includes('᜔')
+          ? 'Ano ang tunog matapos alisin ang likas na patinig?'
+          : 'Anong tunog ang kinakatawan ng karakter na ito?',
+    }));
+    let questions = [];
 
     let currentQuestion = 0;
     let correctCount = 0;
@@ -1290,27 +1330,81 @@
     let timerSeconds = 45;
     let timerInterval = null;
     let currentMode = 'quiz';
+    let activeLessonId = null;
     const quizStartedAt = Date.now();
 
     // Init
-    window.addEventListener('load', () => {
+    window.addEventListener('load', async () => {
+      document.querySelectorAll('.answer-btn').forEach(button => { button.disabled = true; });
       setTimeout(() => {
         document.getElementById('quiz-progress-fill').style.width = '0%';
       }, 300);
+      const requestedLessonId = new URLSearchParams(window.location.search).get('lesson');
+      try {
+        const course = await SulatBackend.loadCourse();
+        if (!course.lessons.length) throw new Error('Wala pang nailathalang aralin para sa pagtatasa.');
+        const orderedLessons = course.units.flatMap(unit =>
+          course.lessons
+            .filter(item => item.unit_id === unit.id)
+            .sort((first, second) => first.position - second.position)
+        );
+        if (!orderedLessons.length) throw new Error('Wala pang nailathalang aralin para sa pagtatasa.');
+        const requestedLesson = requestedLessonId
+          ? orderedLessons.find(item => item.id === requestedLessonId)
+          : null;
+        if (requestedLessonId && !requestedLesson) throw new Error('Hindi makita ang araling ito sa nailathalang kurso.');
+        const completedIds = new Set(course.progress.filter(item => item.completed_at).map(item => item.lesson_id));
+        const lesson = requestedLesson || orderedLessons.find(item => !completedIds.has(item.id)) || orderedLessons.at(-1);
+        activeLessonId = lesson.id;
+        if (!requestedLessonId) {
+          history.replaceState(null, '', `${window.location.pathname}?lesson=${encodeURIComponent(activeLessonId)}`);
+        }
+        document.querySelector('.quiz-title').textContent = lesson.title;
+        const lessonSymbols = new Set(
+          (SulatBackend.lessonDetails(activeLessonId)?.symbol || '').split(/\s+/).filter(Boolean)
+        );
+        const targeted = questionBank.filter(question => lessonSymbols.has(question.char));
+        const pool = questionBank.filter(question => !targeted.includes(question));
+        const focusQuestions = shuffle(targeted).slice(0, Math.min(3, 10));
+        questions = shuffle([...focusQuestions, ...shuffle(pool).slice(0, 10 - focusQuestions.length)]);
+      } catch (error) {
+        console.error('Could not prepare assessment', error);
+        document.getElementById('quiz-question').textContent =
+          error.message || 'Kailangan ng koneksyon upang buksan ang araling ito.';
+        document.querySelectorAll('.answer-btn, #next-btn').forEach(button => { button.disabled = true; });
+        return;
+      }
       loadQuestion(currentQuestion);
       startTimer();
     });
 
+    function shuffle(items) {
+      const result = [...items];
+      for (let index = result.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [result[index], result[other]] = [result[other], result[index]];
+      }
+      return result;
+    }
+
     function loadQuestion(idx) {
       const q = questions[idx];
       document.getElementById('current-char').textContent = q.char;
+      document.getElementById('current-char').style.fontSize = '80px';
+      document.getElementById('current-char').style.fontFamily = 'serif';
+      document.getElementById('current-char').style.color = 'var(--navy)';
       document.querySelector('.quiz-card-deco').textContent = q.char;
+      document.getElementById('quiz-question').textContent =
+        currentMode === 'flash' ? 'Pindutin ang karakter para makita ang sagot' : q.prompt;
+      document.getElementById('quiz-question-sub').textContent =
+        currentMode === 'flash' ? 'Baliktarin ang card, saka lumipat sa susunod.' : '"Choose the sound represented by this character."';
 
       selectedAnswer = null;
       answered = false;
 
       // Shuffle options
-      const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+      const distractors = shuffle(soundOptions.filter(option => option !== q.sound)).slice(0, 3);
+      const shuffled = shuffle([q.sound, ...distractors]);
       const btns = document.querySelectorAll('.answer-btn');
       btns.forEach((btn, i) => {
         btn.className = 'answer-btn';
@@ -1335,7 +1429,7 @@
       fb.className = 'feedback-banner';
 
       // Disable next
-      document.getElementById('next-btn').disabled = true;
+      document.getElementById('next-btn').disabled = currentMode === 'flash' ? false : !answered;
 
       // Reset timer
       resetTimer();
@@ -1349,7 +1443,7 @@
 
       const q = questions[currentQuestion];
       const correct = q.sound;
-      answerHistory.push({ character: q.char, correctAnswer: correct, selectedAnswer, hint: q.hint });
+      answerHistory.push({ character: q.char, prompt: q.prompt, correctAnswer: correct, selectedAnswer, hint: q.hint });
       const allBtns = document.querySelectorAll('.answer-btn');
 
       allBtns.forEach(b => { b.disabled = true; });
@@ -1393,7 +1487,7 @@
         banner.className = 'feedback-banner correct-fb visible';
         icon.textContent = '✅';
         title.textContent = 'Tama! Mahusay!';
-        desc.textContent = `Ang '${q.char}' ay may tunog na '${correct}'. Patuloy nang ganyan!`;
+        desc.textContent = `${q.char} = ${correct}. ${q.hint}`;
       } else {
         banner.className = 'feedback-banner wrong-fb visible';
         icon.textContent = '❌';
@@ -1412,6 +1506,11 @@
     }
 
     async function nextQuestion() {
+      if (currentMode === 'flash') {
+        currentQuestion = (currentQuestion + 1) % questions.length;
+        loadQuestion(currentQuestion);
+        return;
+      }
       currentQuestion++;
       if (currentQuestion >= questions.length) {
         // Show result
@@ -1443,10 +1542,8 @@
           };
         }
         try {
-          const lessonId = new URLSearchParams(window.location.search).get('lesson');
-          if (!lessonId) throw new Error('Buksan ang pagsusulit mula sa aktibong aralin upang mai-save ang resulta.');
           await SulatBackend.recordAttempt({
-            lessonId,
+            lessonId: activeLessonId,
             activityType: 'assessment',
             score: scorePct,
             correct: correctCount,
@@ -1454,7 +1551,7 @@
             durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
           });
           sessionStorage.setItem('baybayin_last_quiz', JSON.stringify({
-            lessonId,
+            lessonId: activeLessonId,
             correct: correctCount,
             wrong: wrongCount,
             total: questions.length,
@@ -1539,22 +1636,41 @@
 
     // Mode switch
     function switchMode(mode) {
+      if (!questions.length || mode === currentMode) return;
+      if (mode === 'flash' && correctCount + wrongCount > 0 &&
+          !window.confirm('Mawawala ang kasalukuyang puntos kung lilipat sa flashcard. Magpatuloy?')) return;
+      if (mode === 'flash') {
+        correctCount = 0;
+        wrongCount = 0;
+        answerHistory.length = 0;
+      } else {
+        currentQuestion = 0;
+      }
       currentMode = mode;
       const quizToggle = document.getElementById('toggle-quiz');
       const flashToggle = document.getElementById('toggle-flash');
+      const nextButton = document.getElementById('next-btn');
       if (mode === 'quiz') {
         quizToggle.className = 'toggle-option active';
         flashToggle.className = 'toggle-option';
         document.getElementById('answer-grid').style.display = 'grid';
-        document.getElementById('quiz-question').textContent = 'Anong tunog ang karakter na ito?';
-        document.getElementById('quiz-question-sub').textContent = '"What sound does this character make?"';
+        document.querySelector('.score-tracker').hidden = false;
+        nextButton.textContent = 'Susunod na Tanong';
+        loadQuestion(currentQuestion);
+        nextButton.disabled = !answered;
+        if (!answered) startTimer();
       } else {
+        stopTimer();
         quizToggle.className = 'toggle-option';
         flashToggle.className = 'toggle-option active';
         document.getElementById('answer-grid').style.display = 'none';
+        document.querySelector('.score-tracker').hidden = true;
         document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
-        document.getElementById('quiz-question-sub').textContent = '"Tap the character to reveal the answer"';
+        document.getElementById('quiz-question-sub').textContent = 'Baliktarin ang card, saka lumipat sa susunod.';
         document.getElementById('quiz-card').style.cursor = 'pointer';
+        nextButton.textContent = 'Susunod na Flashcard';
+        nextButton.disabled = false;
+        loadQuestion(currentQuestion);
       }
     }
 
@@ -1565,10 +1681,10 @@
         const q = questions[currentQuestion];
         if (charEl.textContent === q.char) {
           charEl.textContent = q.sound;
-          charEl.style.fontSize = '48px';
+          charEl.style.fontSize = '32px';
           charEl.style.fontFamily = "'Poppins', sans-serif";
           charEl.style.color = 'var(--gold)';
-          document.getElementById('quiz-question').textContent = `Tunog: "${q.sound}"`;
+          document.getElementById('quiz-question').textContent = `Tunog: "${q.sound}" — ${q.hint}`;
         } else {
           charEl.textContent = q.char;
           charEl.style.fontSize = '80px';
@@ -1576,6 +1692,7 @@
           charEl.style.color = 'var(--navy)';
           document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
         }
+        document.getElementById('next-btn').disabled = false;
       }
     });
 

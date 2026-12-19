@@ -4,6 +4,38 @@
   const config = window.SULAT_BAYBAYIN_SUPABASE;
   const SESSION_KEY = 'baybayin_auth_session';
   const USER_KEY = 'baybayin_user';
+  const LESSON_DETAILS = Object.freeze({
+    'how-baybayin-works': { symbol: 'ᜊ', reading: 'BA', detail: 'Ang katinig na walang kudlit ay may likas na tunog na A. Halimbawa, ang ᜊ ay binabasa bilang BA.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜊᜓ', exampleReading: 'BO / BU' },
+    'vowel-characters': { symbol: 'ᜀ ᜁ ᜂ', reading: 'A · I/E · U/O', detail: 'May tatlong patinig na karakter: ᜀ para sa A, ᜁ para sa I/E, at ᜂ para sa U/O.', variant: 'ᜁ', variantReading: 'I / E', example: 'ᜂ', exampleReading: 'U / O' },
+    'ta-sound': { symbol: 'ᜆ', reading: 'TA', detail: 'Ang ᜆ ay katinig na TA kapag walang kudlit. Ang tunog nito ay nagbabago kapag nilagyan ng kudlit.', variant: 'ᜆᜒ', variantReading: 'TI / TE', example: 'ᜆᜓ', exampleReading: 'TU / TO' },
+    'first-syllables': { symbol: 'ᜊᜒ', reading: 'BI / BE', detail: 'Pagsamahin ang katinig at kudlit sa itaas upang basahin ang pantig na may I/E.', variant: 'ᜊ', variantReading: 'BA', example: 'ᜊᜓ', exampleReading: 'BU / BO' },
+    'first-sounds-checkpoint': { symbol: 'ᜀ ᜊ ᜃ', reading: 'A · BA · KA', detail: 'Balikan ang mga patinig at unang katinig na napag-aralan.', variant: 'ᜆ', variantReading: 'TA', example: 'ᜄ', exampleReading: 'GA' },
+    'ba-sound': { symbol: 'ᜊ', reading: 'BA', detail: 'Ang ᜊ ay katinig na BA kapag walang kudlit.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜊᜓ', exampleReading: 'BU / BO' },
+    'ka-sound': { symbol: 'ᜃ', reading: 'KA', detail: 'Ang ᜃ ay katinig na KA kapag walang kudlit.', variant: 'ᜃᜒ', variantReading: 'KI / KE', example: 'ᜃᜓ', exampleReading: 'KU / KO' },
+    'da-sound': { symbol: 'ᜇ', reading: 'DA / RA', detail: 'Ang ᜇ ay ginagamit para sa DA o RA; ang pagbasa ay nakabatay sa salita at bigkas.', variant: 'ᜇᜒ', variantReading: 'DI / RI', example: 'ᜇᜓ', exampleReading: 'DU / RU' },
+    'nga-sound': { symbol: 'ᜅ', reading: 'NGA', detail: 'Ang ᜅ ay isang katinig para sa tunog na NGA.', variant: 'ᜅᜒ', variantReading: 'NGI / NGE', example: 'ᜅᜓ', exampleReading: 'NGU / NGO' },
+    'consonant-checkpoint': { symbol: 'ᜊ ᜃ ᜇ ᜄ', reading: 'BA · KA · DA/RA · GA', detail: 'Kilalanin at paghambingin ang iba’t ibang katinig ayon sa kanilang tunog.', variant: 'ᜉ', variantReading: 'PA', example: 'ᜐ', exampleReading: 'SA' },
+    'kudlit-upper': { symbol: 'ᜊᜒ', reading: 'BI / BE', detail: 'Ang kudlit sa itaas ng katinig ay nagpapalit ng likas na A tungo sa I/E.', variant: 'ᜃᜒ', variantReading: 'KI / KE', example: 'ᜇᜒ', exampleReading: 'DI / RI' },
+    'kudlit-lower': { symbol: 'ᜊᜓ', reading: 'BU / BO', detail: 'Ang kudlit sa ibaba ng katinig ay nagpapalit ng likas na A tungo sa U/O.', variant: 'ᜃᜓ', variantReading: 'KU / KO', example: 'ᜇᜓ', exampleReading: 'DU / RU' },
+    'place-the-kudlit': { symbol: 'ᜊᜒ ᜊᜓ', reading: 'BI/BE · BU/BO', detail: 'Piliin ang wastong posisyon ng kudlit: sa itaas para sa I/E at sa ibaba para sa U/O.', variant: 'ᜄᜒ', variantReading: 'GI / GE', example: 'ᜄᜓ', exampleReading: 'GU / GO' },
+    'marked-syllables': { symbol: 'ᜃᜒ ᜃᜓ', reading: 'KI/KE · KU/KO', detail: 'Basahin ang mga pantig at pansinin kung nasa itaas o ibaba ang kudlit.', variant: 'ᜉᜒ', variantReading: 'PI / PE', example: 'ᜉᜓ', exampleReading: 'PU / PO' },
+    'vowel-checkpoint': { symbol: 'ᜊ ᜊᜒ ᜊᜓ', reading: 'BA · BI/BE · BU/BO', detail: 'Ihambing ang likas na A sa mga pantig na binago ng kudlit.', variant: 'ᜋᜒ', variantReading: 'MI / ME', example: 'ᜋᜓ', exampleReading: 'MU / MO' },
+    'blend-syllables': { symbol: 'ᜊᜒ ᜃ', reading: 'BI/BE · KA', detail: 'Pagdugtungin ang mga pantig sa tamang pagkakasunod upang makabuo ng tunog.', variant: 'ᜃᜒ', variantReading: 'KI / KE', example: 'ᜊᜓ', exampleReading: 'BU / BO' },
+    'first-word': { symbol: 'ᜊᜆ', reading: 'BA · TA', detail: 'Hatiin ang salita sa mga pantig at basahin ang bawat karakter nang sunod-sunod.', variant: 'ᜊ', variantReading: 'BA', example: 'ᜆ', exampleReading: 'TA' },
+    'words-with-kudlit': { symbol: 'ᜊᜒ ᜃᜓ', reading: 'BI/BE · KU/KO', detail: 'Gamitin ang kudlit para matukoy ang patinig sa bawat pantig ng salita.', variant: 'ᜊᜒ', variantReading: 'I / E', example: 'ᜃᜓ', exampleReading: 'U / O' },
+    'build-a-word': { symbol: 'ᜃᜋ', reading: 'KA · MA', detail: 'Ayusin ang mga pantig upang mabuo at mabasa ang salita.', variant: 'ᜋᜒ', variantReading: 'MI / ME', example: 'ᜋᜓ', exampleReading: 'MU / MO' },
+    'word-reading-checkpoint': { symbol: 'ᜊᜆ ᜃᜋ', reading: 'BA-TA · KA-MA', detail: 'Balikan ang pagbasa at pagbuo ng maiikling salita gamit ang mga kilalang karakter.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜃᜓ', exampleReading: 'KU / KO' },
+    'plan-sounds': { symbol: 'ᜊᜌ᜔ᜊᜌᜒᜈ᜔', reading: 'BAYBAYIN', detail: 'Pakinggan at hatiin muna ang salita sa mga tunog bago ito isulat.', variant: 'ᜊ', variantReading: 'BA', example: 'ᜌ', exampleReading: 'YA' },
+    'write-word-from-memory': { symbol: 'ᜃᜋ', reading: 'KA · MA', detail: 'Isulat mula sa memorya ang mga pantig na natutuhan. Ihambing ang sariling sulat sa sanggunian.', variant: 'ᜃ', variantReading: 'KA', example: 'ᜋ', exampleReading: 'MA' },
+    'read-short-phrase': { symbol: 'ᜊᜓᜃᜒᜇ᜔', reading: 'BUKID', detail: 'Basahin ang maiikling parirala nang pantig-pantig at gamitin ang konteksto.', variant: 'ᜊᜓ', variantReading: 'BU / BO', example: 'ᜃᜒ', exampleReading: 'KI / KE' },
+    'write-a-phrase': { symbol: 'ᜊᜆ ᜐ ᜊᜑᜌ᜔', reading: 'BATA SA BAHAY', detail: 'Pag-aralan ang pantig-pantig na baybay ng pariralang “bata sa bahay.”', variant: 'ᜊ', variantReading: 'BA', example: 'ᜐ', exampleReading: 'SA' },
+    'sentence-challenge': { symbol: 'ᜊᜆ ᜀᜌ᜔ ᜋᜊᜁᜆ᜔', reading: 'BATA AY MABAIT', detail: 'Basahin ang maikling pangungusap na “Bata ay mabait” at tukuyin ang mga pantig at pamudpod.', variant: 'ᜀᜌ᜔', variantReading: 'AY', example: 'ᜋᜊᜁᜆ᜔', exampleReading: 'MABAIT' },
+    pamudpod: { symbol: 'ᜊ᜔', reading: 'B (WALANG PATINIG)', detail: 'Ang pamudpod o virama ay maaaring magtanggal sa likas na patinig A ng katinig.', variant: 'ᜃ᜔', variantReading: 'K (WALANG PATINIG)', example: 'ᜇ᜔', exampleReading: 'D/R (WALANG PATINIG)' },
+    'baybayin-through-time': { symbol: 'ᜊᜌ᜔ᜊᜌᜒᜈ᜔', reading: 'BAYBAYIN', detail: 'Pag-aralan ang kasaysayan ng Baybayin at ang paggamit nito sa kasalukuyan.', variant: 'ᜀ', variantReading: 'A', example: 'ᜊ', exampleReading: 'BA' },
+    'read-short-passage': { symbol: 'ᜎᜓᜉ', reading: 'LU-PA', detail: 'Gamitin ang mga tunog at konteksto upang basahin ang magkakaugnay na teksto.', variant: 'ᜎᜓ', variantReading: 'LU / LO', example: 'ᜉ', exampleReading: 'PA' },
+    'decode-mixed-text': { symbol: 'ᜊᜒ ᜃᜓ ᜇ᜔', reading: 'I/E · U/O · PAMUDPOD', detail: 'Kilalanin ang mga katinig, kudlit, at pamudpod sa iisang gawain.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜊᜓ', exampleReading: 'BU / BO' },
+    'final-review': { symbol: 'ᜀ ᜊᜒ ᜃᜓ', reading: 'A · BI/BE · KU/KO', detail: 'Pagsamahin ang pagkilala, pagbasa, pagbuo, at pagsulat sa panghuling pagbalik-aral.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜃᜓ', exampleReading: 'KU / KO' },
+  });
   let session = null;
   let refreshPromise = null;
 
@@ -83,8 +115,10 @@
         saveSession({ ...next, expires_at: Math.floor(Date.now() / 1000) + next.expires_in });
         return readSession();
       }).catch(error => {
-        saveSession(null);
-        localStorage.removeItem(USER_KEY);
+        if (!(error instanceof TypeError)) {
+          saveSession(null);
+          localStorage.removeItem(USER_KEY);
+        }
         throw error;
       }).finally(() => { refreshPromise = null; });
     }
@@ -134,11 +168,28 @@
   async function getUser() {
     const stored = readSession();
     if (!stored?.user?.id) return null;
-    const active = await currentSession();
-    if (!active?.user?.id) return null;
-    const user = await profileFor(active.access_token, active.user.id);
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    return user;
+    const cachedUser = () => {
+      try {
+        const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+        return user?.id === stored.user.id ? user : null;
+      } catch (error) {
+        console.error('Could not read the cached profile', error);
+        return null;
+      }
+    };
+    if (navigator.onLine === false) {
+      return cachedUser();
+    }
+    try {
+      const active = await currentSession();
+      if (!active?.user?.id) return null;
+      const user = await profileFor(active.access_token, active.user.id);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      return user;
+    } catch (error) {
+      if (error instanceof TypeError && cachedUser()) return cachedUser();
+      throw error;
+    }
   }
 
   async function signOut() {
@@ -163,6 +214,9 @@
   }
 
   async function loadCourse() {
+    if (navigator.onLine === false) {
+      throw new Error('Kailangan ng internet upang makita ang aralin at progreso na naka-sync.');
+    }
     const user = await getUser();
     if (!user || user.role !== 'student') throw new Error('Student access is required.');
     const active = await currentSession();
@@ -174,6 +228,32 @@
       request(`/rest/v1/activity_attempts?select=lesson_id,score,correct_answers,total_questions,duration_seconds,created_at&user_id=eq.${encodeURIComponent(user.id)}&order=created_at.desc`, {}, token),
     ]);
     return { user, units, lessons, progress, attempts };
+  }
+
+  function lessonDetails(lessonId) {
+    return LESSON_DETAILS[lessonId] || null;
+  }
+
+  async function changePassword(currentPassword, newPassword) {
+    if (typeof currentPassword !== 'string' || !currentPassword) {
+      throw new Error('Ilagay ang kasalukuyang password para makumpirma ang iyong pagkakakilanlan.');
+    }
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      throw new Error('Password must be at least 8 characters.');
+    }
+    const active = await currentSession();
+    if (!active?.access_token) throw new Error('Sign in to change your password.');
+    const verification = await request('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: JSON.stringify({ email: active.user.email, password: currentPassword }),
+    });
+    if (verification.user?.id !== active.user.id) {
+      throw new Error('Hindi tumutugma ang kasalukuyang password sa naka-sign in na account.');
+    }
+    await request('/auth/v1/user', {
+      method: 'PUT',
+      body: JSON.stringify({ password: newPassword }),
+    }, verification.access_token);
   }
 
   async function loadTeacherData() {
@@ -215,7 +295,9 @@
     currentSession,
     adminAction,
     loadCourse,
+    lessonDetails,
     loadTeacherData,
     recordAttempt,
+    changePassword,
   });
 })();

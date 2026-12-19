@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fil"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sulat Baybayin – Level 3: Trace It</title>
+  <title>Sulat Baybayin – Aralin</title>
   <link rel="stylesheet" href="../shared/fa.css">
   <script src="../shared/supabase-config.js"></script>
   <script src="../shared/supabase-client.js"></script>
@@ -216,6 +216,10 @@
       line-height: 1;
     }
 
+    .char-card-compact .char-card-bg-deco {
+      display: none;
+    }
+
     .char-card-bg-circle {
       position: absolute;
       bottom: -40px;
@@ -263,6 +267,18 @@
       color: var(--navy);
       letter-spacing: 6px;
       margin-bottom: 6px;
+    }
+
+    .char-card-compact .char-display {
+      font-size: clamp(36px, 12vw, 52px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .char-card-compact .char-romanization {
+      font-size: clamp(15px, 4.5vw, 22px);
+      letter-spacing: 1px;
+      overflow-wrap: anywhere;
     }
 
     .char-pronunciation {
@@ -433,6 +449,27 @@
     /* ── STROKE ORDER ── */
     .stroke-section {
       margin-bottom: 16px;
+    }
+
+    .reference-note {
+      padding: 14px;
+      margin: 20px 0;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      color: #374151;
+      background: var(--cream);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .lesson-load-error {
+      margin: 20px 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 12px rgba(26,31,78,.07);
+      line-height: 1.5;
     }
 
     .stroke-section-title {
@@ -934,11 +971,11 @@
         <i class="fas fa-arrow-left"></i>
       </button>
       <div class="top-bar-center">
-        <span class="top-bar-label">Level 3 – Trace It</span>
-        <span class="top-bar-sublabel">ᜆᜇᜓᜃ᜔ ᜀᜈᜆᜐ᜔ 3 · Aralin 1</span>
+        <span class="top-bar-label">Landas ng Pagkatuto</span>
+        <span class="top-bar-sublabel" id="lesson-subtitle">Nilo-load ang aralin…</span>
       </div>
       <div class="step-indicator">
-        <span class="step-text">1 / 4</span>
+        <span class="step-text">1 / 3</span>
       </div>
     </div>
 
@@ -948,18 +985,18 @@
         <div class="progress-step active"></div>
         <div class="progress-step upcoming"></div>
         <div class="progress-step upcoming"></div>
-        <div class="progress-step upcoming"></div>
       </div>
       <div class="progress-step-labels">
         <span class="step-lbl active-lbl">Alamin</span>
-        <span class="step-lbl">Subaybayan</span>
-        <span class="step-lbl">Isulat</span>
-        <span class="step-lbl">Pagsusulit</span>
+        <span class="step-lbl">Magsanay</span>
+        <span class="step-lbl">Pagtatasa</span>
       </div>
     </div>
 
+    <div class="lesson-load-error" id="lesson-load-error" role="status" hidden></div>
+
     <!-- MAIN CONTENT -->
-    <div class="main-content">
+    <div class="main-content" aria-hidden="true" hidden>
 
       <!-- CHARACTER CARD -->
       <div class="char-card">
@@ -977,8 +1014,8 @@
 
         <div class="char-meta-row">
           <div class="char-meta-item">
-            <span class="char-meta-val" style="color:var(--gold);">3</span>
-            <span class="char-meta-lbl">Stroke<br>Order</span>
+            <span class="char-meta-val" style="color:var(--gold);">U+1700</span>
+            <span class="char-meta-lbl">Unicode<br>Code Point</span>
           </div>
           <div class="char-meta-divider"></div>
           <div class="char-meta-item">
@@ -1136,6 +1173,15 @@
               </div>
               <div class="kudlit-tag bottom">↓ Ibaba</div>
             </div>
+            <div class="kudlit-card">
+              <div class="kudlit-card-bg">ᜃ᜔</div>
+              <div class="kudlit-char">ᜃ᜔</div>
+              <div class="kudlit-equals">
+                <div class="kudlit-roman">K (walang patinig)</div>
+                <div class="kudlit-meaning">pamudpod / virama</div>
+              </div>
+              <div class="kudlit-tag bottom">Pamudpod</div>
+            </div>
           </div>
 
           <!-- Kudlit note -->
@@ -1151,9 +1197,7 @@
       <!-- HALIMBAWA TAB -->
       <div class="tab-content" id="content-halimbawa">
 
-        <div class="examples-note">
-          <strong>📝 Mga salitang naglalaman ng ᜃ (ka)</strong> — Pag-aralan ang mga salitang ito upang mas maunawaan ang gamit ng karakterna ito.
-        </div>
+        <div class="examples-note" id="lesson-example-note">Mga pantig at kudlit na kaugnay ng araling ito.</div>
 
         <div class="example-item">
           <div class="example-char-big">ᜃ</div>
@@ -1210,16 +1254,16 @@
     </div>
 
     <!-- BOTTOM CTA -->
-    <div class="bottom-cta">
+    <div class="bottom-cta" aria-hidden="true" hidden>
       <div class="cta-hint">
         <div class="cta-hint-dot"></div>
-        <span class="cta-hint-text">Handa ka na bang subukan ang pagsulat?</span>
+        <span class="cta-hint-text">Ihambing ang iyong sulat sa karakter na sanggunian.</span>
         <div class="cta-hint-dot"></div>
       </div>
       <button class="cta-btn" id="nextBtn">
         <div class="cta-btn-left">
           <span class="cta-btn-label">Susunod</span>
-          <span class="cta-btn-text">Guided Tracing</span>
+          <span class="cta-btn-text">Magsanay sa Pagsulat</span>
         </div>
         <div class="cta-btn-arrow"><i class="fas fa-arrow-right"></i></div>
       </button>
@@ -1237,6 +1281,122 @@
       document.getElementById('tab-' + tab).classList.add('active-tab');
     }
 
+    async function loadLessonContent() {
+      const lessonId = new URLSearchParams(window.location.search).get('lesson');
+      try {
+        if (!lessonId) throw new Error('Pumili ng aralin mula sa learning path upang makita ang nilalaman nito.');
+        const course = await SulatBackend.loadCourse();
+        const lesson = course.lessons.find(item => item.id === lessonId);
+        const details = SulatBackend.lessonDetails(lessonId);
+        if (!lesson || !details) throw new Error('Hindi makita ang nilalaman ng araling ito.');
+
+        document.title = `Sulat Baybayin – ${lesson.title}`;
+        document.querySelector('.top-bar-label').textContent = lesson.title;
+        const unit = course.units.find(item => item.id === lesson.unit_id);
+        document.getElementById('lesson-subtitle').textContent = unit?.title || 'Landas ng Pagkatuto';
+        const primary = document.querySelector('.char-display');
+        primary.textContent = details.symbol;
+        const compactCharacter = [...details.symbol].length > 2;
+        document.querySelector('.char-card').classList.toggle('char-card-compact', compactCharacter);
+        document.querySelector('.char-card-bg-deco').textContent = details.symbol;
+        document.querySelector('.char-romanization').textContent = details.reading;
+        document.querySelector('.char-pronunciation').textContent = details.detail;
+        const codePoint = details.symbol.codePointAt(0)?.toString(16).toUpperCase();
+        document.querySelectorAll('.char-meta-val')[0].textContent = codePoint ? `U+${codePoint}` : '—';
+        document.querySelectorAll('.char-meta-val')[1].textContent = 'Baybayin';
+        const variantExamples = `${details.variant} ${details.example}`;
+        document.querySelectorAll('.char-meta-val')[2].textContent = variantExamples;
+        document.querySelectorAll('.char-meta-val')[2].style.fontSize =
+          [...variantExamples].length > 5 ? '12px' : '20px';
+        document.querySelector('.explanation-heading').textContent = lesson.title;
+        document.querySelectorAll('.explanation-text')[0].textContent = details.detail;
+        document.querySelectorAll('.explanation-text')[1].textContent =
+          `Mga anyo: ${details.variant} (${details.variantReading}) at ${details.example} (${details.exampleReading}).`;
+
+        const strokeSection = document.querySelector('.stroke-section');
+        strokeSection.hidden = true;
+        const note = document.createElement('p');
+        note.className = 'reference-note';
+        note.innerHTML = 'Sanggunian: Ipinapakita rito ang Unicode Tagalog character. <a href="https://www.unicode.org/charts/PDF/U1700.pdf" target="_blank" rel="noopener noreferrer">Tingnan ang Unicode Tagalog block (U+1700–U+171F)</a>. Hindi itinatakda ng Unicode ang iisang pagkakasunod-sunod ng mga stroke; ihambing ang sarili mong sulat sa hugis ng karakter sa susunod na pagsasanay.';
+        strokeSection.before(note);
+
+        document.querySelector('.divider-char').textContent = details.symbol;
+        const baseSymbol = [...details.symbol].find(character => /[\u1700-\u1713]/u.test(character)) || details.symbol;
+        const baseReading = {
+          'ᜊ': 'BA', 'ᜃ': 'KA', 'ᜇ': 'DA / RA', 'ᜄ': 'GA', 'ᜑ': 'HA',
+          'ᜎ': 'LA', 'ᜋ': 'MA', 'ᜈ': 'NA', 'ᜅ': 'NGA', 'ᜉ': 'PA',
+          'ᜐ': 'SA', 'ᜆ': 'TA', 'ᜏ': 'WA', 'ᜌ': 'YA',
+        }[baseSymbol];
+        const kudlitSection = document.querySelector('.kudlit-section');
+        if (!baseReading) {
+          kudlitSection.hidden = true;
+        } else {
+          const stems = baseReading === 'DA / RA' ? ['D', 'R'] : [baseReading.replace(/A$/, '')];
+          const upperReading = stems.length === 2
+            ? `${stems[0]}I / ${stems[0]}E · ${stems[1]}I / ${stems[1]}E`
+            : `${stems[0]}I / ${stems[0]}E`;
+          const lowerReading = stems.length === 2
+            ? `${stems[0]}U / ${stems[0]}O · ${stems[1]}U / ${stems[1]}O`
+            : `${stems[0]}U / ${stems[0]}O`;
+          const variants = [
+            [baseSymbol, baseReading, 'Likas na A kapag walang kudlit'],
+            [`${baseSymbol}ᜒ`, upperReading, 'Kudlit sa itaas: I / E'],
+            [`${baseSymbol}ᜓ`, lowerReading, 'Kudlit sa ibaba: U / O'],
+            [`${baseSymbol}᜔`, `${stems.join('/')} (walang patinig)`, 'Pamudpod / virama'],
+          ];
+          document.querySelectorAll('.kudlit-card').forEach((card, index) => {
+            const [symbol, reading, meaning] = variants[index];
+            card.querySelector('.kudlit-card-bg').textContent = symbol;
+            card.querySelector('.kudlit-char').textContent = symbol;
+            card.querySelector('.kudlit-roman').textContent = reading;
+            card.querySelector('.kudlit-meaning').textContent = meaning;
+          });
+        }
+
+        document.getElementById('lesson-example-note').textContent =
+          `Mga pantig para sa aralin: ${details.symbol} (${details.reading}), ${details.variant} (${details.variantReading}), at ${details.example} (${details.exampleReading}).`;
+        const examples = document.querySelectorAll('.example-item');
+        examples.forEach((example, index) => {
+          if (index > 2) {
+            example.hidden = true;
+            return;
+          }
+          const [symbol, reading, meaning] = [
+            [details.symbol, details.reading, 'Pangunahing halimbawa'],
+            [details.variant, details.variantReading, 'Kudlit sa itaas'],
+            [details.example, details.exampleReading, 'Kudlit sa ibaba'],
+          ][index];
+          example.querySelector('.example-char-big').textContent = symbol;
+          example.querySelector('.example-baybayin-word').textContent = symbol;
+          example.querySelector('.example-roman').textContent = reading;
+          example.querySelector('.example-tagalog').textContent = meaning;
+        });
+        primary.setAttribute('aria-label', `${details.symbol}, ${details.reading}`);
+        const mainContent = document.querySelector('.main-content');
+        mainContent.hidden = false;
+        mainContent.removeAttribute('aria-hidden');
+        const bottomCta = document.querySelector('.bottom-cta');
+        bottomCta.hidden = false;
+        bottomCta.removeAttribute('aria-hidden');
+      } catch (error) {
+        console.error('Could not load lesson content', error);
+        const errorMessage = error.message || 'Kailangan ng koneksyon upang buksan ang aralin.';
+        document.getElementById('lesson-subtitle').textContent = 'Hindi mabuksan ang aralin';
+        document.title = 'Sulat Baybayin – Aralin';
+        const errorPanel = document.getElementById('lesson-load-error');
+        errorPanel.textContent = errorMessage;
+        errorPanel.hidden = false;
+        const mainContent = document.querySelector('.main-content');
+        mainContent.hidden = true;
+        mainContent.setAttribute('aria-hidden', 'true');
+        const bottomCta = document.querySelector('.bottom-cta');
+        bottomCta.hidden = true;
+        bottomCta.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    loadLessonContent();
+
     // Back button
     document.querySelector('.back-btn').addEventListener('click', function() {
       this.style.transform = 'translateX(-4px) scale(0.9)';
@@ -1246,7 +1406,7 @@
       }, 150);
     });
 
-    // Next button -> navigates to Guided Tracing
+    // Practice against the Unicode reference glyph before assessment.
     document.getElementById('nextBtn').addEventListener('click', function(e) {
       if (window.BaybayinApp) BaybayinApp.playSound('click');
       const rect = this.getBoundingClientRect();
@@ -1265,7 +1425,7 @@
       this.style.overflow = 'hidden';
       this.appendChild(ripple);
       setTimeout(() => {
-        window.location.href = `../tracing/index.html${window.location.search}`;
+        window.location.href = `../freehand/index.html${window.location.search}`;
       }, 300);
     });
 

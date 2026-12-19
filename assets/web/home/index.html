@@ -915,11 +915,11 @@
 
       <!-- DAILY CHALLENGE BANNER -->
       <div class="daily-challenge">
-        <div class="challenge-bg-char">ᜃ</div>
+        <div class="challenge-bg-char" id="resume-background-char" aria-hidden="true">ᜃ</div>
         <div class="challenge-bg-pattern"></div>
         <div class="challenge-header">
           <div class="challenge-left">
-            <div class="challenge-char-badge">ᜃ</div>
+            <div class="challenge-char-badge" id="resume-char" aria-hidden="true">ᜃ</div>
             <div class="challenge-info">
               <span class="challenge-label" id="resume-label">IPAGPATULOY ANG PAGKATUTO</span>
               <span class="challenge-title" id="resume-title">Inihahanda ang susunod mong aralin…</span>
@@ -937,14 +937,14 @@
       <!-- QUICK STATS ROW -->
       <div class="quick-stats" style="margin-top:20px;">
         <div class="qs-card">
-          <div class="qs-icon">✓</div>
+          <div class="qs-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
           <div class="qs-val" id="dashboard-xp">—</div>
-          <div class="qs-lbl">Tamang Sagot</div>
+          <div class="qs-lbl">XP Points</div>
         </div>
         <div class="qs-card">
-          <div class="qs-icon">▣</div>
+          <div class="qs-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
           <div class="qs-val" id="dashboard-badges">—</div>
-          <div class="qs-lbl">Pagtatangka</div>
+          <div class="qs-lbl">Badges</div>
         </div>
         <div class="qs-card">
           <div class="qs-icon">🔥</div>
@@ -971,7 +971,7 @@
         <div class="progress-top">
           <div class="level-info">
             <span class="level-label">Kasalukuyang Aralin</span>
-            <div class="level-display" id="current-lesson-label">Aralin 1 <span>/ 30</span></div>
+            <div class="level-display" id="current-lesson-label">Nilo-load…</div>
           </div>
           <div style="width:56px;height:56px;position:relative;">
             <svg width="56" height="56" viewBox="0 0 56 56">
@@ -983,7 +983,7 @@
                   <stop offset="100%" stop-color="#F5C842"></stop>
                 </linearGradient>
               </defs>
-              <text id="course-progress-ring-label" x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">0%</text>
+              <text id="course-progress-ring-label" x="28" y="33" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#1A1F4E">—</text>
             </svg>
           </div>
         </div>
@@ -991,7 +991,7 @@
         <div class="progress-bar-wrap">
           <div class="progress-bar-labels">
             <span class="progress-bar-title">Kabuuang Aralin</span>
-            <span class="progress-bar-pct" id="course-progress-label">0 sa 30 aralin · 0%</span>
+            <span class="progress-bar-pct" id="course-progress-label">Nilo-load ang progreso…</span>
           </div>
           <div class="progress-bar-track">
             <div class="progress-bar-fill"></div>
@@ -1139,6 +1139,7 @@
     let activeLessonHref = null;
 
     function renderResumeCard() {
+      document.querySelector('.daily-challenge').style.display = '';
       const currentLesson = document.querySelector('.current-lesson');
       const title = document.getElementById('resume-title');
       const description = document.getElementById('resume-description');
@@ -1148,7 +1149,13 @@
       const allLessons = courseUnits.flatMap(unit => unit.lessons);
       if (currentLesson) {
         activeLessonHref = currentLesson.href;
-        title.textContent = currentLesson.querySelector('.lesson-title')?.textContent || 'Susunod na aralin';
+        const lessonTitle = currentLesson.querySelector('.lesson-title')?.textContent || 'Susunod na aralin';
+        const lessonId = new URL(currentLesson.href).searchParams.get('lesson');
+        const details = SulatBackend.lessonDetails(lessonId);
+        const lessonSymbol = details?.symbol || 'ᜐ';
+        document.getElementById('resume-char').textContent = lessonSymbol;
+        document.getElementById('resume-background-char').textContent = lessonSymbol;
+        title.textContent = lessonTitle;
         description.textContent = currentLesson.querySelector('.lesson-meta')?.textContent || '';
         meta.textContent = 'Magpatuloy sa susunod na aralin';
         progressLabel.textContent = `${completedLessons} / ${totalLessons} aralin`;
@@ -1156,6 +1163,8 @@
         button.textContent = 'Simulan ang Aralin →';
       } else if (allLessons.length && completedLessons === allLessons.length) {
         activeLessonHref = null;
+        document.getElementById('resume-char').textContent = 'ᜐ';
+        document.getElementById('resume-background-char').textContent = 'ᜐ';
         title.textContent = 'Natapos mo na ang learning path!';
         description.textContent = 'Balikan ang mga natapos na aralin o magsanay sa aklatan.';
         meta.textContent = `${completedLessons} / ${totalLessons} aralin`;
@@ -1164,6 +1173,8 @@
         button.textContent = 'Kurso ay kumpleto';
       } else {
         activeLessonHref = null;
+        document.getElementById('resume-char').textContent = 'ᜐ';
+        document.getElementById('resume-background-char').textContent = 'ᜐ';
         title.textContent = 'Wala pang nailalathalang aralin';
         description.textContent = 'Bumalik kapag may bagong aralin na inilathala.';
         meta.textContent = 'Kurso';
@@ -1215,12 +1226,21 @@
         renderCurrentUser(data.user);
       } catch (error) {
         console.error('Could not load course from Supabase', error);
+        SulatBackend.getUser().then(user => {
+          if (user) renderCurrentUser(user);
+        }).catch(profileError => console.error('Could not load cached student profile', profileError));
+        document.querySelector('.daily-challenge').style.display = 'none';
         document.getElementById('learning-path').innerHTML =
           `<p class="unit-empty-state">${escapeCourseText(error.message || 'Hindi ma-load ang mga aralin. Subukan muli kapag nakakonekta na.')}</p>`;
         document.getElementById('course-summary').textContent = 'Hindi ma-load ang kurso';
         document.getElementById('resume-title').textContent = 'Hindi ma-load ang susunod na aralin';
         document.getElementById('resume-description').textContent = error.message || 'Subukang muli kapag nakakonekta na.';
         document.getElementById('resume-button').disabled = true;
+        document.getElementById('current-lesson-label').textContent = 'Offline';
+        document.getElementById('course-progress-ring-label').textContent = '—';
+        document.getElementById('course-progress-label').textContent =
+          'Kailangan ng internet upang makita ang naka-sync na progreso.';
+        document.getElementById('course-milestones').replaceChildren();
         ['dashboard-xp', 'dashboard-badges', 'dashboard-streak', 'dashboard-lessons'].forEach(id => {
           document.getElementById(id).textContent = '—';
         });
@@ -1251,8 +1271,12 @@
     function renderDashboardStats(data) {
       const attempts = data.attempts || [];
       const correctAnswers = attempts.reduce((sum, attempt) => sum + attempt.correct_answers, 0);
-      document.getElementById('dashboard-xp').textContent = correctAnswers;
-      document.getElementById('dashboard-badges').textContent = attempts.length;
+      const earnedXp = completedLessons * 20 + correctAnswers * 5;
+      const perfectAssessmentBadges = new Set(
+        attempts.filter(attempt => attempt.score === 100).map(attempt => attempt.lesson_id)
+      ).size;
+      document.getElementById('dashboard-xp').textContent = earnedXp.toLocaleString();
+      document.getElementById('dashboard-badges').textContent = perfectAssessmentBadges;
       document.getElementById('dashboard-streak').textContent = calculateLearningStreak(attempts);
       document.getElementById('dashboard-lessons').textContent = completedLessons;
     }

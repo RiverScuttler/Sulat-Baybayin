@@ -13,6 +13,30 @@
       padding: 0;
     }
 
+    .practice-comparison {
+      margin: 0 16px 18px;
+      padding: 16px;
+      border: 1px solid rgba(201,151,43,.35);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .practice-comparison h2 { margin: 0 0 5px; font-size: 15px; color: var(--navy); }
+    .practice-comparison p { margin: 0 0 12px; color: var(--slate); font-size: 12px; line-height: 1.5; }
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .comparison-grid > div {
+      display: grid;
+      min-height: 128px;
+      place-items: center;
+      padding: 10px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #F8FAFC;
+    }
+    .comparison-grid span { align-self: start; color: var(--slate); font-size: 11px; }
+    .comparison-grid strong { font-family: BayFont, serif; font-size: 64px; line-height: 1.2; }
+    .comparison-grid img { max-width: 100%; max-height: 104px; object-fit: contain; }
+
     :root {
       --navy: #1A1F4E;
       --navy-light: #252b6b;
@@ -31,7 +55,7 @@
     }
 
     html, body {
-      width: 430px;
+      width: min(100%, 430px);
       min-height: 932px;
       margin: 0 auto;
       background: #e8e8e8;
@@ -39,7 +63,7 @@
     }
 
     .phone-frame {
-      width: 430px;
+      width: min(100%, 430px);
       min-height: 932px;
       background: var(--cream);
       position: relative;
@@ -793,43 +817,23 @@
           <i class="fas fa-arrow-left"></i>
         </button>
         <div class="header-info">
-          <span class="header-label">Freehand Writing · Antas 3</span>
-          <span class="header-title">Isulat ang <span class="char-highlight">ᜃ</span> (KA)</span>
+          <span class="header-label" id="practice-title">Pagsasanay sa Pagsulat</span>
+          <span class="header-title">Isulat ang <span class="char-highlight" id="practice-glyph">ᜃ</span> <span id="practice-reading">(KA)</span></span>
         </div>
       </div>
       <div class="reference-thumbnail" id="refThumb" title="Tingnan ang karakter">
-        <span class="reference-char">ᜃ</span>
+        <span class="reference-char" id="reference-glyph">ᜃ</span>
         <span class="reference-label">Sanggunian</span>
       </div>
     </div>
 
     <!-- LEVEL PROGRESS STRIP -->
-    <div class="level-strip">
-      <span class="level-strip-label">Antas 3 – Trace It</span>
-      <div class="level-strip-bar">
-        <div class="level-strip-fill" id="levelFill"></div>
-      </div>
-      <span class="level-strip-pct">45%</span>
-    </div>
-
-    <!-- ATTEMPT + MOTIVATIONAL BAR -->
-    <div class="attempt-bar">
-      <div class="attempt-info">
-        <span class="attempt-badge">2nd Attempt</span>
-        <span class="attempt-desc">sa 3 pagkakataon</span>
-      </div>
-      <div class="motivational-text">
-        <span class="moji">💪</span>
-        Kaya mo iyan!
-      </div>
-    </div>
-
     <!-- INSTRUCTION BAND -->
     <div class="instruction-band">
       <div class="instruction-icon">✍️</div>
       <div class="instruction-content">
-        <div class="instruction-main">Isulat ang karakter nang walang gabay</div>
-        <div class="instruction-sub">Gumamit ng iyong daliri o stylus upang isulat ang ᜃ (KA) sa canvas</div>
+        <div class="instruction-main" id="practice-instruction">Isulat ang karakter nang walang gabay</div>
+        <div class="instruction-sub" id="practice-subtitle">Gumamit ng iyong daliri o stylus upang magsanay sa canvas.</div>
       </div>
     </div>
 
@@ -838,7 +842,7 @@
       <!-- TIP STRIP -->
       <div class="tip-strip">
         <span class="tip-icon">💡</span>
-        <span class="tip-text">Tandaan: <strong>ᜃ</strong> ay binibigkas na <strong>"Ka"</strong> — isang patinig na may dalawang linya</span>
+        <span class="tip-text" id="practice-tip">Tingnan ang sanggunian, isulat ang karakter, at ihambing ang hugis.</span>
       </div>
 
       <div class="canvas-container" id="canvasContainer">
@@ -850,7 +854,7 @@
 
         <!-- Hint overlay -->
         <div class="canvas-hint" id="canvasHint">
-          <div class="canvas-hint-char">ᜃ</div>
+          <div class="canvas-hint-char" id="canvas-hint-glyph">ᜃ</div>
           <div class="canvas-hint-text">Simulan ang pagsulat dito<br>Hawakan at igalaw ang daliri mo</div>
         </div>
 
@@ -889,10 +893,19 @@
         I-undo
       </button>
       <button class="ctrl-btn btn-submit" onclick="submitDrawing()">
-        <i class="fas fa-check"></i>
-        Isumite
+        <i class="fas fa-eye"></i>
+        Ihambing
       </button>
     </div>
+
+    <section class="practice-comparison" id="practice-comparison" hidden aria-live="polite">
+      <h2>Paghahambing sa Sanggunian</h2>
+      <p>Ikaw ang magpasya kung ano ang maaari pang pagbutihin. Hindi awtomatikong sinusukat ng app ang katumpakan ng sulat.</p>
+      <div class="comparison-grid">
+        <div><span>Sanggunian</span><strong id="comparison-glyph">ᜃ</strong></div>
+        <div><span>Isinulat mo</span><img id="comparison-image" alt="Larawan ng isinulat mong Baybayin"></div>
+      </div>
+    </section>
 
     <!-- Spacer for nav -->
     <div style="height: 80px; flex-shrink: 0;"></div>
@@ -939,10 +952,10 @@
     <div class="ref-overlay" id="refOverlay">
       <div class="ref-modal">
         <div class="ref-modal-title">Sangguniang Karakter</div>
-        <div class="ref-modal-char">ᜃ</div>
+        <div class="ref-modal-char" id="reference-modal-glyph">ᜃ</div>
         <div class="ref-modal-info">
-          <div class="ref-modal-phonetic">KA — ᜃ</div>
-          <div class="ref-modal-desc">Isa sa mga pangunahing consonant ng Baybayin.<br>Ginagamit para sa tunog na "Ka" sa wikang Filipino.</div>
+          <div class="ref-modal-phonetic" id="reference-modal-reading">KA — ᜃ</div>
+          <div class="ref-modal-desc" id="reference-modal-description">Karakter na sanggunian mula sa araling pinili mo.</div>
         </div>
         <button class="ref-close-btn" onclick="closeRef()">Isara ang Sanggunian</button>
       </div>
@@ -956,6 +969,38 @@
     const ctx = canvas.getContext('2d');
     const container = document.getElementById('canvasContainer');
     const hint = document.getElementById('canvasHint');
+    const practiceParams = new URLSearchParams(window.location.search);
+    const lessonId = practiceParams.get('lesson');
+    const requestedSymbol = practiceParams.get('symbol') || '';
+    const requestedReading = practiceParams.get('reading') || '';
+    const requestedDetail = practiceParams.get('detail') || '';
+    const libraryTarget = /^[\u1700-\u171F\s]{1,40}$/u.test(requestedSymbol) &&
+      requestedReading.length > 0 && requestedReading.length <= 80
+      ? {
+          symbol: requestedSymbol,
+          reading: requestedReading,
+          detail: requestedDetail.slice(0, 240) || 'Karakter na sanggunian mula sa aklatan.',
+        }
+      : null;
+    const practiceDetails = SulatBackend.lessonDetails(lessonId) || libraryTarget || SulatBackend.lessonDetails('ka-sound');
+    if (practiceDetails) {
+      document.title = `Sulat Baybayin – Pagsasanay: ${practiceDetails.reading}`;
+      document.getElementById('practice-title').textContent = lessonId ? 'Pagsasanay sa Aralin' : 'Pagsasanay sa Pagsulat';
+      document.getElementById('practice-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('reference-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('canvas-hint-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('comparison-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('practice-reading').textContent = `(${practiceDetails.reading})`;
+      document.getElementById('practice-subtitle').textContent =
+        `Gumamit ng daliri o stylus upang isulat ang ${practiceDetails.reading} sa canvas.`;
+      document.getElementById('practice-tip').textContent =
+        `Sanggunian: ${practiceDetails.symbol} — ${practiceDetails.detail}`;
+      document.getElementById('reference-modal-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('reference-modal-reading').textContent =
+        `${practiceDetails.reading} — ${practiceDetails.symbol}`;
+      document.getElementById('reference-modal-description').textContent =
+        `${practiceDetails.detail} Unicode character reference ito; hindi nagtatakda ang Unicode ng iisang stroke order.`;
+    }
 
     let isDrawing = false;
     let hasDrawn = false;
@@ -1141,16 +1186,15 @@
         return;
       }
       try {
-        const dataUrl = canvas.toDataURL();
-        sessionStorage.setItem('baybayin_last_drawing', dataUrl);
-        sessionStorage.setItem('baybayin_last_score', '94');
-      } catch (e) {}
-
-      if (window.BaybayinApp) BaybayinApp.playSound('success');
-      showToast('✓ Isinumite! Sinusuri ang iyong sulat...', 'success');
-      setTimeout(() => {
-        window.location.href = `../feedback/index.html${window.location.search}`;
-      }, 900);
+        document.getElementById('comparison-image').src = canvas.toDataURL();
+        document.getElementById('practice-comparison').hidden = false;
+        document.getElementById('practice-comparison').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (window.BaybayinApp) BaybayinApp.playSound('success');
+        showToast('Ihambing ang isinulat mo sa sanggunian sa ibaba.', 'success');
+      } catch (error) {
+        console.error('Could not display the writing comparison', error);
+        showToast('Hindi maipakita ang paghahambing. Subukang muli.', 'error');
+      }
     }
 
     function setColor(el) {

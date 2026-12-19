@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulat Baybayin – Profile at Mga Setting</title>
+  <link rel="stylesheet" href="../shared/fa.css">
+  <link rel="stylesheet" href="../shared/offline.css">
+  <script src="../shared/supabase-config.js"></script>
+  <script src="../shared/supabase-client.js"></script>
+  <script src="../shared/baybayin-app.js"></script>
+  <style>
+    :root {
+      --navy: #1A1F4E;
+      --gold: #C9972B;
+      --cream: #FDF6E3;
+      --slate: #64748B;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e8e8e8;
+      color: var(--navy);
+      font: 16px/1.5 Inter, system-ui, sans-serif;
+    }
+
+    .phone-frame {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: 92px;
+      background: var(--cream);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: max(24px, env(safe-area-inset-top)) 20px 20px;
+      color: white;
+      background: var(--navy);
+    }
+
+    header .avatar {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #F5C842);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    header h1 { margin: 0; font-size: 18px; line-height: 1.25; }
+    header p { margin: 4px 0 0; color: #E2E8F0; font-size: 13px; overflow-wrap: anywhere; }
+
+    main { padding: 18px 16px 24px; }
+
+    .settings-card {
+      margin-bottom: 16px;
+      padding: 18px;
+      border: 1px solid #E5E7EB;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 3px 14px rgba(26, 31, 78, .06);
+    }
+
+    .settings-card h2 { margin: 0 0 5px; font-size: 16px; }
+    .settings-card > p { margin: 0 0 14px; color: var(--slate); font-size: 13px; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      border-top: 1px solid #EEF0F4;
+    }
+
+    .setting-copy { display: grid; gap: 2px; }
+    .setting-copy span { color: var(--slate); font-size: 12px; }
+    .setting-row select { max-width: 140px; min-height: 42px; }
+    input, select, button { font: inherit; }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--navy); }
+
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+    input[type="password"] {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      color: var(--navy);
+      background: #fff;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .primary-button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--navy);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-button:disabled { opacity: .55; cursor: not-allowed; }
+    .form-status { min-height: 20px; margin: 0; color: #166534; font-size: 13px; }
+    .form-status.error { color: #B91C1C; }
+    .offline-help { color: var(--slate); font-size: 12px; }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 20;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      border-top: 1px solid #E5E7EB;
+      background: rgba(255,255,255,.97);
+    }
+    .nav-item {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      width: min(20%, 84px);
+      min-height: 54px;
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 10px;
+    }
+    .nav-item i { margin-top: 4px; font-size: 18px; }
+    .nav-item.active { color: var(--navy); font-weight: 800; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header>
+      <div class="avatar" id="profile-avatar" aria-hidden="true">S</div>
+      <div>
+        <h1 id="profile-name">Profile at Mga Setting</h1>
+        <p id="profile-meta">Mag-aaral</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="settings-card" aria-labelledby="preferences-heading">
+        <h2 id="preferences-heading">Mga Kagustuhan</h2>
+        <p>Naka-save ang mga setting na ito sa device na ito.</p>
+        <div class="setting-row">
+          <label class="setting-copy" for="language-setting">Wika<span>Wika ng interface</span></label>
+          <select id="language-setting">
+            <option value="fil">Filipino</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <label class="setting-row" for="sound-setting">
+          <span class="setting-copy">Mga tunog<span>I-play ang tunog ng feedback</span></span>
+          <input type="checkbox" id="sound-setting">
+        </label>
+        <label class="setting-row" for="motion-setting">
+          <span class="setting-copy">Bawasan ang galaw<span>Limitahan ang animation</span></span>
+          <input type="checkbox" id="motion-setting">
+        </label>
+      </section>
+
+      <section class="settings-card" aria-labelledby="password-heading">
+        <h2 id="password-heading">Palitan ang Password</h2>
+        <p>Kailangan ng internet at ng iyong kasalukuyang password para kumpirmahin ang pagbabago.</p>
+        <form id="password-form">
+          <label for="current-password">Kasalukuyang password
+            <input id="current-password" name="current-password" type="password" autocomplete="current-password" required>
+          </label>
+          <label for="new-password">Bagong password
+            <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label for="confirm-password">Ulitin ang bagong password
+            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <button class="primary-button" id="password-submit" type="submit">I-save ang Bagong Password</button>
+          <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
+          <p class="offline-help" id="offline-help" hidden>Hindi available offline ang pagpapalit ng password.</p>
+        </form>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Pangunahing nabigasyon">
+      <a class="nav-item" href="../home/index.html"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
+      <a class="nav-item" href="../library/index.html"><i class="fas fa-font" aria-hidden="true"></i><span>Karakter</span></a>
+      <a class="nav-item" href="../freehand/index.html"><i class="fas fa-pencil" aria-hidden="true"></i><span>Pagsasanay</span></a>
+      <a class="nav-item" href="../quiz/index.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Pagtatasa</span></a>
+      <a class="nav-item active" href="../profile/index.html" aria-current="page"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
+    </nav>
+  </div>
+
+  <script>
+    const soundSetting = document.getElementById('sound-setting');
+    const motionSetting = document.getElementById('motion-setting');
+    const languageSetting = document.getElementById('language-setting');
+    const passwordSubmit = document.getElementById('password-submit');
+    const offlineHelp = document.getElementById('offline-help');
+
+    soundSetting.checked = localStorage.getItem('baybayin_sound_enabled') !== 'false';
+    motionSetting.checked = localStorage.getItem('baybayin_reduce_motion') === 'true';
+    languageSetting.value = BaybayinApp.getLang();
+
+    soundSetting.addEventListener('change', () => {
+      localStorage.setItem('baybayin_sound_enabled', String(soundSetting.checked));
+    });
+    motionSetting.addEventListener('change', () => {
+      localStorage.setItem('baybayin_reduce_motion', String(motionSetting.checked));
+    });
+    languageSetting.addEventListener('change', () => BaybayinApp.setLang(languageSetting.value));
+
+    function updateNetworkState() {
+      passwordSubmit.disabled = !navigator.onLine;
+      offlineHelp.hidden = navigator.onLine;
+    }
+    window.addEventListener('online', updateNetworkState);
+    window.addEventListener('offline', updateNetworkState);
+    updateNetworkState();
+
+    document.getElementById('password-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const currentPassword = document.getElementById('current-password').value;
+      const newPassword = document.getElementById('new-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const status = document.getElementById('password-status');
+      status.className = 'form-status';
+      status.textContent = '';
+
+      if (newPassword !== confirmPassword) {
+        status.classList.add('error');
+        status.textContent = 'Hindi magkapareho ang bagong password at kumpirmasyon.';
+        return;
+      }
+
+      passwordSubmit.disabled = true;
+      passwordSubmit.textContent = 'Sine-save…';
+      try {
+        await SulatBackend.changePassword(currentPassword, newPassword);
+        status.textContent = 'Matagumpay na napalitan ang password.';
+        event.target.reset();
+      } catch (error) {
+        console.error('Could not update password', error);
+        status.classList.add('error');
+        status.textContent = error.message || 'Hindi napalitan ang password. Subukan muli.';
+      } finally {
+        passwordSubmit.textContent = 'I-save ang Bagong Password';
+        updateNetworkState();
+      }
+    });
+
+    SulatBackend.getUser().then(user => {
+      if (!user) return;
+      document.getElementById('profile-name').textContent = user.name || user.username || 'Mag-aaral';
+      document.getElementById('profile-avatar').textContent =
+        (user.name || user.username || 'S').trim().charAt(0).toUpperCase();
+      const classInfo = [user.grade, user.section].filter(Boolean).join(' · ');
+      document.getElementById('profile-meta').textContent = classInfo || 'Mag-aaral';
+    }).catch(error => console.error('Could not load profile details', error));
+  </script>
+</body>
+</html>
