@@ -192,6 +192,52 @@
       background: var(--white);
     }
 
+    .lesson-activity {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid rgba(201,151,43,.35);
+      border-radius: 18px;
+      background: #FFFCF5;
+    }
+    .lesson-activity-kicker {
+      color: #76520A;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    .lesson-activity h2 { margin: 5px 0 6px; color: var(--navy); font-size: 17px; }
+    .lesson-activity p { color: var(--slate); font-size: 13px; line-height: 1.5; }
+    .lesson-activity-target {
+      display: block;
+      margin: 10px 0;
+      color: var(--navy);
+      font-family: BayFont, serif;
+      font-size: clamp(32px, 12vw, 52px);
+      line-height: 1.3;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .lesson-activity-options { display: grid; gap: 8px; margin-top: 12px; }
+    .lesson-activity-option {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #D6DCE5;
+      border-radius: 11px;
+      background: var(--white);
+      color: var(--navy);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lesson-activity-option:hover { border-color: var(--gold); background: #FFF8E8; }
+    .lesson-activity-option:focus-visible { outline: 3px solid #9A6B0A; outline-offset: 2px; }
+    .lesson-activity-option.correct { border-color: #69A97A; background: #F0FAF2; color: #245D35; }
+    .lesson-activity-feedback { min-height: 20px; margin-top: 10px; font-weight: 700; }
+    .lesson-activity-feedback.success { color: #245D35; }
+    .lesson-activity-feedback.error { color: #813F35; }
+
     /* ── CHARACTER CARD ── */
     .char-card {
       background: var(--cream);
@@ -867,6 +913,13 @@
       box-shadow: 0 4px 16px rgba(201, 151, 43, 0.35);
     }
 
+    .cta-btn:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+      box-shadow: none;
+      transform: none;
+    }
+
     .cta-btn-left {
       display: flex;
       flex-direction: column;
@@ -1245,6 +1298,15 @@
           <div class="example-play-btn"><i class="fas fa-volume-up"></i></div>
         </div>
 
+        <section class="lesson-activity" id="lesson-activity" hidden aria-labelledby="lesson-activity-title">
+          <span class="lesson-activity-kicker" id="lesson-activity-kicker">Gawain</span>
+          <h2 id="lesson-activity-title">Subukan ang natutuhan</h2>
+          <p id="lesson-activity-prompt"></p>
+          <strong class="lesson-activity-target" id="lesson-activity-target" hidden></strong>
+          <div class="lesson-activity-options" id="lesson-activity-options"></div>
+          <p class="lesson-activity-feedback" id="lesson-activity-feedback" role="status" aria-live="polite"></p>
+        </section>
+
       </div>
 
     </div>
@@ -1256,10 +1318,10 @@
         <span class="cta-hint-text">Ihambing ang iyong sulat sa karakter na sanggunian.</span>
         <div class="cta-hint-dot"></div>
       </div>
-      <button class="cta-btn" id="nextBtn">
+      <button class="cta-btn" id="nextBtn" disabled>
         <div class="cta-btn-left">
           <span class="cta-btn-label">Susunod</span>
-          <span class="cta-btn-text">Magsanay sa Pagsulat</span>
+          <span class="cta-btn-text">Kumpletuhin muna ang gawain</span>
         </div>
         <div class="cta-btn-arrow"><i class="fas fa-arrow-right"></i></div>
       </button>
@@ -1367,6 +1429,14 @@
           example.querySelector('.example-roman').textContent = reading;
           example.querySelector('.example-tagalog').textContent = meaning;
         });
+        renderLessonActivity(lesson.activity_type, details);
+        const goesToAssessment = ['discover', 'culture', 'read'].includes(lesson.activity_type);
+        document.querySelector('.cta-btn-text').textContent = goesToAssessment
+          ? 'Magpatuloy sa Pagtatasa'
+          : 'Magsanay sa Pagsulat';
+        document.querySelector('.cta-hint-text').textContent = goesToAssessment
+          ? 'Handa ka na? Ikaw ang magpapasya kung kailan magpapatuloy.'
+          : 'Pagkatapos ng gawain, magsanay muna bago ang pagtatasa.';
         primary.setAttribute('aria-label', `${details.symbol}, ${details.reading}`);
         const mainContent = document.querySelector('.main-content');
         mainContent.hidden = false;
@@ -1391,6 +1461,141 @@
       }
     }
 
+    function renderLessonActivity(activityType, details) {
+      const templates = {
+        discover: { title: 'Tuklasin ang tunog', focus: 'main', mode: 'reveal' },
+        learn: { title: 'Kilalanin ang tunog', focus: 'main', mode: 'reading' },
+        read: { title: 'Basahin ang anyo', focus: 'variant', mode: 'reading' },
+        match: { title: 'Itugma ang anyo at tunog', focus: 'variant', mode: 'glyph' },
+        practice: { title: 'Kilalanin bago magsanay', focus: 'main', mode: 'reading' },
+        review: { title: 'Mabilisang balik-aral', focus: 'example', mode: 'reading' },
+        build: { title: 'Buuin ang tunog', focus: 'main', mode: 'sequence' },
+        write: { title: 'Paghandaan ang pagsulat', focus: 'main', mode: 'reading' },
+        challenge: { title: 'Hamong pagbasa', focus: 'example', mode: 'reading' },
+        culture: { title: 'Tala tungkol sa Baybayin', focus: 'main', mode: 'reveal' },
+        mastery: { title: 'Panghuling balik-aral', focus: 'example', mode: 'reading' },
+      };
+      const config = templates[activityType] || templates.learn;
+      const targets = {
+        main: { symbol: details.symbol, reading: details.reading },
+        variant: { symbol: details.variant, reading: details.variantReading },
+        example: { symbol: details.example, reading: details.exampleReading },
+      };
+      const answer = targets[config.focus];
+      const activity = document.getElementById('lesson-activity');
+      const target = document.getElementById('lesson-activity-target');
+      const prompt = document.getElementById('lesson-activity-prompt');
+      const options = document.getElementById('lesson-activity-options');
+      const feedback = document.getElementById('lesson-activity-feedback');
+      const choices = config.mode === 'glyph'
+        ? [
+            { label: details.symbol, value: details.symbol },
+            { label: details.variant, value: details.variant },
+            { label: details.example, value: details.example },
+          ]
+        : [
+            { label: details.reading, value: details.reading },
+            { label: details.variantReading, value: details.variantReading },
+            { label: details.exampleReading, value: details.exampleReading },
+          ];
+      const uniqueChoices = [...new Map(choices.map(choice => [choice.value, choice])).values()];
+      const questionTarget = config.mode === 'glyph' ? details.variantReading : answer.symbol;
+
+      activity.hidden = false;
+      document.getElementById('lesson-activity-kicker').textContent =
+        String(activityType || 'learn').replace(/[-_]/g, ' ');
+      document.getElementById('lesson-activity-title').textContent = config.title;
+      target.textContent = questionTarget;
+      target.hidden = false;
+      options.replaceChildren();
+      feedback.textContent = '';
+      feedback.className = 'lesson-activity-feedback';
+
+      if (config.mode === 'reveal') {
+        prompt.textContent = details.detail;
+        const acknowledge = document.createElement('button');
+        acknowledge.type = 'button';
+        acknowledge.className = 'lesson-activity-option';
+        acknowledge.textContent = 'Nabasa ko na';
+        acknowledge.addEventListener('click', () => {
+          acknowledge.disabled = true;
+          acknowledge.classList.add('correct');
+          feedback.classList.add('success');
+          feedback.textContent = 'Natapos ang gawain. Maaari ka nang magpatuloy kapag handa ka na.';
+          document.getElementById('nextBtn').disabled = false;
+        });
+        options.append(acknowledge);
+        return;
+      }
+
+      if (config.mode === 'sequence') {
+        prompt.textContent = 'Piliin ang mga pantig sa tamang pagkakasunod upang mabuo ang pagbasa.';
+        const syllables = details.reading.split(/\s*[·-]\s*/).filter(Boolean);
+        const selected = [];
+        const shuffled = [...syllables].reverse();
+        target.textContent = details.symbol;
+        const assembled = document.createElement('p');
+        assembled.className = 'lesson-activity-feedback';
+        assembled.textContent = 'Napiling pantig: —';
+        options.append(assembled);
+        shuffled.forEach(syllable => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'lesson-activity-option';
+          button.textContent = syllable;
+          button.addEventListener('click', () => {
+            if (button.disabled) return;
+            selected.push(syllable);
+            button.disabled = true;
+            assembled.textContent = `Napiling pantig: ${selected.join(' · ')}`;
+            if (selected.length !== syllables.length) return;
+            if (selected.every((value, index) => value === syllables[index])) {
+              button.classList.add('correct');
+              feedback.className = 'lesson-activity-feedback success';
+              feedback.textContent = 'Tama ang pagkakasunod. Maaari ka nang magpatuloy kapag handa ka na.';
+              options.querySelectorAll('button').forEach(option => { option.disabled = true; });
+              document.getElementById('nextBtn').disabled = false;
+              if (window.BaybayinApp) BaybayinApp.playSound('success');
+              return;
+            }
+            feedback.className = 'lesson-activity-feedback error';
+            feedback.textContent = 'Hindi tugma ang ayos. Ayusin muli ang mga pantig.';
+            selected.length = 0;
+            options.querySelectorAll('button').forEach(option => { option.disabled = false; });
+            assembled.textContent = 'Napiling pantig: —';
+          });
+          options.append(button);
+        });
+        return;
+      }
+
+      prompt.textContent = config.mode === 'glyph'
+        ? `Aling karakter ang tumutugma sa tunog na ${details.variantReading}?`
+        : `Ano ang tamang pagbasa sa karakter sa itaas?`;
+      uniqueChoices.forEach(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'lesson-activity-option';
+        button.textContent = choice.label;
+        button.addEventListener('click', () => {
+          const correct = choice.value === (config.mode === 'glyph' ? details.variant : answer.reading);
+          if (!correct) {
+            feedback.className = 'lesson-activity-feedback error';
+            feedback.textContent = 'Hindi pa ito ang tugma. Suriin muli ang karakter at subukan ulit.';
+            if (window.BaybayinApp) BaybayinApp.playSound('error');
+            return;
+          }
+          options.querySelectorAll('button').forEach(option => { option.disabled = true; });
+          button.classList.add('correct');
+          feedback.className = 'lesson-activity-feedback success';
+          feedback.textContent = 'Tama! Maaari ka nang magpatuloy kapag handa ka na.';
+          document.getElementById('nextBtn').disabled = false;
+          if (window.BaybayinApp) BaybayinApp.playSound('success');
+        });
+        options.append(button);
+      });
+    }
+
     loadLessonContent();
 
     // Back button
@@ -1404,6 +1609,7 @@
 
     // Practice against the Unicode reference glyph before assessment.
     document.getElementById('nextBtn').addEventListener('click', function(e) {
+      if (this.disabled) return;
       if (window.BaybayinApp) BaybayinApp.playSound('click');
       const rect = this.getBoundingClientRect();
       const ripple = document.createElement('div');
@@ -1421,7 +1627,11 @@
       this.style.overflow = 'hidden';
       this.appendChild(ripple);
       setTimeout(() => {
-        window.location.href = `../freehand/index.html${window.location.search}`;
+        const activityType = document.getElementById('lesson-activity-kicker').textContent;
+        const goesToAssessment = ['discover', 'culture', 'read'].includes(activityType);
+        window.location.href = goesToAssessment
+          ? `../quiz/index.html${window.location.search}`
+          : `../freehand/index.html${window.location.search}`;
       }, 300);
     });
 

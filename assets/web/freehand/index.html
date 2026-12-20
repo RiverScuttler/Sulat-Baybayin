@@ -34,7 +34,21 @@
       background: #F8FAFC;
     }
     .comparison-grid span { align-self: start; color: var(--slate); font-size: 11px; }
-    .comparison-grid strong { font-family: BayFont, serif; font-size: 64px; line-height: 1.2; }
+    .comparison-grid strong {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      font-family: BayFont, serif;
+      font-size: clamp(32px, 14vw, 64px);
+      line-height: 1.2;
+      text-align: center;
+    }
+    .comparison-reference-reading {
+      align-self: end !important;
+      color: var(--navy) !important;
+      font-size: 12px !important;
+      font-weight: 700;
+      text-align: center;
+    }
     .comparison-grid img { max-width: 100%; max-height: 104px; object-fit: contain; }
     .lesson-next-step {
       display: block;
@@ -923,7 +937,11 @@
       <h2>Paghahambing sa Sanggunian</h2>
       <p>Ikaw ang magpasya kung ano ang maaari pang pagbutihin. Hindi awtomatikong sinusukat ng app ang katumpakan ng sulat.</p>
       <div class="comparison-grid">
-        <div><span>Sanggunian</span><strong id="comparison-glyph">ᜃ</strong></div>
+        <div>
+          <span>Sanggunian</span>
+          <strong id="comparison-glyph">ᜃ</strong>
+          <span class="comparison-reference-reading" id="comparison-reading">KA</span>
+        </div>
         <div><span>Isinulat mo</span><img id="comparison-image" alt="Larawan ng isinulat mong Baybayin"></div>
       </div>
     </section>
@@ -1008,7 +1026,29 @@
           detail: requestedDetail.slice(0, 240) || 'Karakter na sanggunian mula sa aklatan.',
         }
       : null;
-    const practiceDetails = SulatBackend.lessonDetails(lessonId) || libraryTarget || SulatBackend.lessonDetails('ka-sound');
+    const freePracticeTargets = [
+      { symbol: 'ᜊ', reading: 'BA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜃ', reading: 'KA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜇ', reading: 'DA / RA', detail: 'Ang pagbasa ay nakabatay sa salita at bigkas.' },
+      { symbol: 'ᜄ', reading: 'GA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜅ', reading: 'NGA', detail: 'Katinig para sa tunog na NGA.' },
+      { symbol: 'ᜉ', reading: 'PA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜋ', reading: 'MA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜐ', reading: 'SA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜆ', reading: 'TA', detail: 'Katinig na may likas na tunog na A.' },
+      { symbol: 'ᜊᜒ', reading: 'BI / BE', detail: 'Katinig na may kudlit sa itaas.' },
+      { symbol: 'ᜃᜓ', reading: 'KU / KO', detail: 'Katinig na may kudlit sa ibaba.' },
+      { symbol: 'ᜊ᜔', reading: 'B (WALANG PATINIG)', detail: 'Pamudpod o virama pagkatapos ng katinig.' },
+      { symbol: 'ᜊᜆ', reading: 'BA-TA', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+      { symbol: 'ᜃᜋ', reading: 'KA-MA', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+      { symbol: 'ᜊᜓᜃᜒᜇ᜔', reading: 'BU-KID', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+      { symbol: 'ᜊᜑᜌ᜔', reading: 'BA-HAY', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+      { symbol: 'ᜉᜓᜐ', reading: 'PU-SA', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+      { symbol: 'ᜄᜊᜒ', reading: 'GA-BI', detail: 'Basahin ang mga karakter nang pantig-pantig.' },
+    ];
+    const randomPracticeTarget = freePracticeTargets[Math.floor(Math.random() * freePracticeTargets.length)];
+    const practiceDetails = SulatBackend.lessonDetails(lessonId) || libraryTarget ||
+      (!lessonId ? randomPracticeTarget : SulatBackend.lessonDetails('ka-sound'));
     if (practiceDetails) {
       document.title = `Sulat Baybayin – Pagsasanay: ${practiceDetails.reading}`;
       document.getElementById('practice-title').setAttribute(
@@ -1021,6 +1061,9 @@
       document.getElementById('reference-glyph').textContent = practiceDetails.symbol;
       document.getElementById('canvas-hint-glyph').textContent = practiceDetails.symbol;
       document.getElementById('comparison-glyph').textContent = practiceDetails.symbol;
+      document.getElementById('comparison-reading').textContent = practiceDetails.reading;
+      document.getElementById('comparison-image').alt =
+        `Larawan ng isinulat mong Baybayin para sa ${practiceDetails.reading}`;
       document.getElementById('practice-reading').textContent = `(${practiceDetails.reading})`;
       document.getElementById('practice-subtitle').textContent =
         `Gumamit ng daliri o stylus upang isulat ang ${practiceDetails.reading} sa canvas.`;

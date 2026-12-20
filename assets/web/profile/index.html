@@ -122,13 +122,22 @@
       width: 100%;
       min-height: 46px;
       padding: 10px 14px;
-      border: 0;
+      border: 1px solid transparent;
       border-radius: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .secondary-button { background: var(--navy); color: white; }
-    .danger-button { background: #B91C1C; color: white; }
+    .danger-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-color: #E5B6AD;
+      background: #FFF7F2;
+      color: #813F35;
+    }
+    .danger-button:hover { background: #FCECE5; border-color: #D99A8D; }
     .settings-dialog {
       width: min(440px, calc(100vw - 32px));
       max-height: min(85dvh, 720px);
@@ -142,9 +151,21 @@
       box-shadow: 0 20px 60px rgba(15, 23, 42, .28);
     }
     .settings-dialog::backdrop { background: rgba(15, 23, 42, .55); }
-    .dialog-content { padding: 22px; }
-    .dialog-content h2 { margin: 0 0 6px; font-size: 18px; }
-    .dialog-content > p { margin: 0 0 16px; color: var(--slate); font-size: 13px; }
+    .dialog-content { padding: 24px; }
+    .dialog-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border: 1px solid #E5C982;
+      border-radius: 17px;
+      background: #FFF8E8;
+      color: #9B6B13;
+      font-size: 21px;
+    }
+    .dialog-content h2 { margin: 0 0 6px; font-size: 18px; text-align: center; }
+    .dialog-content > p { margin: 0 0 16px; color: var(--slate); font-size: 13px; text-align: center; }
     .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dialog-actions button { min-height: 46px; }
     .cancel-button {
@@ -156,6 +177,24 @@
       font-weight: 700;
       cursor: pointer;
     }
+    #confirm-logout {
+      border-color: #E5C982;
+      background: #FFF4D8;
+      color: #76520E;
+    }
+    #confirm-logout:hover { background: #FCEBC0; }
+    .form-status {
+      min-height: 0;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: #F8FAFC;
+      color: var(--navy);
+    }
+    .form-status[hidden] { display: none; }
+    .form-status:empty { display: none; }
+    .form-status.success { border-color: #A7D7B5; background: #F0FAF2; color: #245D35; }
+    .form-status.error { border-color: #E5B6AD; background: #FFF7F2; color: #813F35; }
 
     .bottom-nav {
       position: fixed;
@@ -227,7 +266,10 @@
 
       <section class="settings-card" aria-labelledby="account-heading">
         <h2 id="account-heading" data-i18n="profile.logout_title">Mag-log out</h2>
-        <button class="danger-button" id="open-logout-dialog" type="button" data-i18n="profile.logout_button">Mag-log out</button>
+        <button class="danger-button" id="open-logout-dialog" type="button">
+          <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
+          <span data-i18n="profile.logout_button">Mag-log out</span>
+        </button>
       </section>
     </main>
 
@@ -264,12 +306,16 @@
 
   <dialog class="settings-dialog" id="logout-dialog" aria-labelledby="logout-dialog-heading">
     <div class="dialog-content">
+      <div class="dialog-icon" aria-hidden="true"><i class="fas fa-arrow-right-from-bracket"></i></div>
       <h2 id="logout-dialog-heading" data-i18n="profile.logout_title">Mag-log out</h2>
       <p data-i18n="profile.logout_description">Sigurado ka bang gusto mong mag-log out sa account na ito?</p>
-      <p class="form-status error" id="logout-status" role="status" aria-live="polite"></p>
+      <p class="form-status error" id="logout-status" role="status" aria-live="polite" hidden></p>
       <div class="dialog-actions">
         <button class="cancel-button" id="cancel-logout" type="button" data-i18n="profile.cancel">Kanselahin</button>
-        <button class="danger-button" id="confirm-logout" type="button" data-i18n="profile.logout_button">Mag-log out</button>
+        <button class="danger-button" id="confirm-logout" type="button">
+          <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
+          <span data-i18n="profile.logout_button">Mag-log out</span>
+        </button>
       </div>
     </div>
   </dialog>
@@ -305,12 +351,17 @@
     });
 
     document.getElementById('open-logout-dialog').addEventListener('click', () => {
-      document.getElementById('logout-status').textContent = '';
+      const logoutStatus = document.getElementById('logout-status');
+      logoutStatus.textContent = '';
+      logoutStatus.hidden = true;
       const confirmButton = document.getElementById('confirm-logout');
       confirmButton.disabled = false;
       delete confirmButton.dataset.continueLogin;
-      confirmButton.removeAttribute('data-i18n-ignore');
-      confirmButton.textContent = BaybayinApp.getLang() === 'en' ? 'Log out' : 'Mag-log out';
+      const confirmIcon = confirmButton.querySelector('i');
+      const confirmLabel = confirmButton.querySelector('span');
+      confirmIcon.className = 'fas fa-arrow-right-from-bracket';
+      confirmLabel.removeAttribute('data-i18n-ignore');
+      confirmLabel.textContent = BaybayinApp.getLang() === 'en' ? 'Log out' : 'Mag-log out';
       logoutDialog.showModal();
     });
     document.getElementById('cancel-logout').addEventListener('click', () => logoutDialog.close());
@@ -333,10 +384,12 @@
         status.textContent = BaybayinApp.getLang() === 'en'
           ? 'Could not complete server sign-out. The saved session has been removed from this device.'
           : 'Hindi makumpleto ang pag-log out sa server. Naalis na ang naka-save na session sa device na ito.';
+        status.hidden = false;
         button.disabled = false;
-        button.textContent = BaybayinApp.getLang() === 'en' ? 'Go to sign in' : 'Pumunta sa pag-sign in';
+        button.querySelector('span').textContent = BaybayinApp.getLang() === 'en' ? 'Go to sign in' : 'Pumunta sa pag-sign in';
+        button.querySelector('i').className = 'fas fa-arrow-right-to-bracket';
         button.dataset.continueLogin = 'true';
-        button.setAttribute('data-i18n-ignore', '');
+        button.querySelector('span').setAttribute('data-i18n-ignore', '');
       }
     });
 
@@ -355,6 +408,7 @@
       const confirmPassword = document.getElementById('confirm-password').value;
       const status = document.getElementById('password-status');
       status.className = 'form-status';
+      status.hidden = true;
       status.textContent = '';
 
       if (newPassword !== confirmPassword) {
@@ -362,6 +416,7 @@
         status.textContent = BaybayinApp.getLang() === 'en'
           ? 'The new password and confirmation do not match.'
           : 'Hindi magkapareho ang bagong password at kumpirmasyon.';
+        status.hidden = false;
         return;
       }
 
@@ -372,6 +427,8 @@
         status.textContent = BaybayinApp.getLang() === 'en'
           ? 'Your password has been changed.'
           : 'Matagumpay na napalitan ang password.';
+        status.classList.add('success');
+        status.hidden = false;
         event.target.reset();
       } catch (error) {
         console.error('Could not update password', error);
@@ -379,6 +436,7 @@
         status.textContent = error.message || (BaybayinApp.getLang() === 'en'
           ? 'Could not change the password. Please try again.'
           : 'Hindi napalitan ang password. Subukan muli.');
+        status.hidden = false;
       } finally {
         passwordSubmit.textContent = BaybayinApp.getLang() === 'en' ? 'Save New Password' : 'I-save ang Bagong Password';
         updateNetworkState();

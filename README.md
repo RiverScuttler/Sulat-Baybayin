@@ -48,6 +48,8 @@ Edit screens in `assets/web/<screen>/index.html`. The shared browser-side Supaba
 
 Student character references, local writing practice, and device preferences remain available offline after the app has been opened and the account has previously signed in on that device. Offline continuation uses the cached session/profile only; it does not store passwords, authenticate a new device, open cloud lessons, change passwords, or save progress. Lessons, assessments, XP/badge totals, and synchronized progress require an internet connection. XP and perfect-score badges are derived from saved lesson completions and assessment attempts.
 
+Learning-path activities now vary by each lesson's seeded activity type; completed lessons can be reopened, and a lesson only advances after the learner completes its activity and explicitly chooses the next step. Standalone writing practice selects from a curated set of characters and short words; lesson-linked practice keeps the lesson's assigned target.
+
 The student profile keeps the language choices labeled **Tagalog** and **English**, opens password changes in a dialog, and asks for confirmation before logging out. Logging out while offline clears the saved session from that device; the remote session can only be revoked when connected.
 
 Baybayin glyphs use Unicode's [Tagalog block chart](https://www.unicode.org/charts/PDF/U1700.pdf) as a character reference. Unicode defines the characters, not a universal handwriting stroke order; writing practice therefore compares a student's drawing visually without claiming an automatic accuracy score.

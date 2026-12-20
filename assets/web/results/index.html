@@ -962,14 +962,7 @@
     .score-ring-path {
       stroke-dasharray: 408;
       stroke-dashoffset: 408;
-      animation: ring-draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      animation-delay: 0.3s;
-    }
-
-    @keyframes ring-draw {
-      to {
-        stroke-dashoffset: 82;
-      }
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
   </style>
 <link rel="stylesheet" href="../shared/offline.css">
@@ -1226,7 +1219,13 @@
       const bDuration = document.querySelector('.breakdown-item:nth-child(3) .breakdown-val');
       if (bDuration) bDuration.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
       const scoreRing = document.querySelector('.score-ring-path');
-      if (scoreRing) scoreRing.style.strokeDashoffset = String(408 * (1 - quizData.correct / quizData.total));
+      if (scoreRing) {
+        const circumference = 408;
+        const scoreRatio = quizData.correct / quizData.total;
+        scoreRing.style.strokeDasharray = String(circumference);
+        scoreRing.style.strokeDashoffset = String(circumference * (1 - scoreRatio));
+        scoreRing.setAttribute('aria-label', `Score: ${Math.round(scoreRatio * 100)}%`);
+      }
       const missedAnswers = quizData.answers.filter(answer => answer.selectedAnswer !== answer.correctAnswer);
       document.getElementById('review-count').textContent = missedAnswers.length;
       const reviewContainer = document.getElementById('review-answers');

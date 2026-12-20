@@ -1094,6 +1094,9 @@
           if (state === 'current') {
             return `<a class="lesson-step current current-lesson" href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}" aria-current="step" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
           }
+          if (state === 'completed') {
+            return `<a class="lesson-step completed" href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
+          }
           return `<div class="lesson-step ${state}" aria-label="${escapeCourseText(ariaLabel)}"${state === 'locked' ? ' aria-disabled="true"' : ''}>${content}</div>`;
         }).join('');
 
