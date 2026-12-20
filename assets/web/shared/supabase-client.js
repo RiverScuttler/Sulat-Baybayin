@@ -195,7 +195,7 @@
   async function signOut() {
     const stored = readSession();
     try {
-      if (stored?.access_token && isConfigured()) {
+      if (stored?.access_token && isConfigured() && navigator.onLine !== false) {
         await request('/auth/v1/logout', { method: 'POST' }, stored.access_token);
       }
     } finally {

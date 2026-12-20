@@ -36,6 +36,27 @@
     .comparison-grid span { align-self: start; color: var(--slate); font-size: 11px; }
     .comparison-grid strong { font-family: BayFont, serif; font-size: 64px; line-height: 1.2; }
     .comparison-grid img { max-width: 100%; max-height: 104px; object-fit: contain; }
+    .lesson-next-step {
+      display: block;
+      margin: 0 16px 18px;
+      padding: 16px;
+      border: 1px solid rgba(201,151,43,.35);
+      border-radius: 16px;
+      background: var(--white);
+    }
+    .lesson-next-step p { margin: 0 0 10px; color: var(--slate); font-size: 13px; }
+    .lesson-next-step button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     :root {
       --navy: #1A1F4E;
@@ -817,7 +838,7 @@
           <i class="fas fa-arrow-left"></i>
         </button>
         <div class="header-info">
-          <span class="header-label" id="practice-title">Pagsasanay sa Pagsulat</span>
+          <span class="header-label" id="practice-title" data-i18n="practice.freehand_title">Pagsasanay sa Pagsulat</span>
           <span class="header-title">Isulat ang <span class="char-highlight" id="practice-glyph">ᜃ</span> <span id="practice-reading">(KA)</span></span>
         </div>
       </div>
@@ -907,8 +928,13 @@
       </div>
     </section>
 
+    <section class="lesson-next-step" id="lesson-next-step" hidden aria-label="Susunod na hakbang">
+      <p data-i18n="practice.next_description">Kapag handa ka na, magpatuloy sa pagtatasa para matapos ang aralin.</p>
+      <button id="continue-to-assessment" type="button" data-i18n="practice.continue_assessment">Magpatuloy sa Pagtatasa</button>
+    </section>
+
     <!-- Spacer for nav -->
-    <div style="height: 80px; flex-shrink: 0;"></div>
+    <div style="height: 24px; flex-shrink: 0;"></div>
 
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
@@ -985,7 +1011,12 @@
     const practiceDetails = SulatBackend.lessonDetails(lessonId) || libraryTarget || SulatBackend.lessonDetails('ka-sound');
     if (practiceDetails) {
       document.title = `Sulat Baybayin – Pagsasanay: ${practiceDetails.reading}`;
-      document.getElementById('practice-title').textContent = lessonId ? 'Pagsasanay sa Aralin' : 'Pagsasanay sa Pagsulat';
+      document.getElementById('practice-title').setAttribute(
+        'data-i18n',
+        lessonId ? 'practice.lesson_title' : 'practice.freehand_title'
+      );
+      document.getElementById('practice-title').textContent =
+        lessonId ? 'Pagsasanay sa Aralin' : 'Pagsasanay sa Pagsulat';
       document.getElementById('practice-glyph').textContent = practiceDetails.symbol;
       document.getElementById('reference-glyph').textContent = practiceDetails.symbol;
       document.getElementById('canvas-hint-glyph').textContent = practiceDetails.symbol;
@@ -1000,6 +1031,12 @@
         `${practiceDetails.reading} — ${practiceDetails.symbol}`;
       document.getElementById('reference-modal-description').textContent =
         `${practiceDetails.detail} Unicode character reference ito; hindi nagtatakda ang Unicode ng iisang stroke order.`;
+    }
+    if (lessonId) {
+      document.getElementById('lesson-next-step').hidden = false;
+      document.getElementById('continue-to-assessment').addEventListener('click', () => {
+        window.location.href = `../quiz/index.html?lesson=${encodeURIComponent(lessonId)}`;
+      });
     }
 
     let isDrawing = false;

@@ -31,7 +31,7 @@
       width: min(100%, 430px);
       min-height: 100vh;
       margin: 0 auto;
-      padding-bottom: 92px;
+      padding-bottom: calc(100px + env(safe-area-inset-bottom));
       background: var(--cream);
     }
 
@@ -85,6 +85,7 @@
 
     .setting-copy { display: grid; gap: 2px; }
     .setting-copy span { color: var(--slate); font-size: 12px; }
+    .setting-copy > span:first-child { color: var(--navy); font-size: 13px; font-weight: 700; }
     .setting-row select { max-width: 140px; min-height: 42px; }
     input, select, button { font: inherit; }
     input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--navy); }
@@ -117,6 +118,44 @@
     .form-status { min-height: 20px; margin: 0; color: #166534; font-size: 13px; }
     .form-status.error { color: #B91C1C; }
     .offline-help { color: var(--slate); font-size: 12px; }
+    .secondary-button, .danger-button {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-button { background: var(--navy); color: white; }
+    .danger-button { background: #B91C1C; color: white; }
+    .settings-dialog {
+      width: min(440px, calc(100vw - 32px));
+      max-height: min(85dvh, 720px);
+      overflow-y: auto;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      color: var(--navy);
+      background: white;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, .28);
+    }
+    .settings-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+    .dialog-content { padding: 22px; }
+    .dialog-content h2 { margin: 0 0 6px; font-size: 18px; }
+    .dialog-content > p { margin: 0 0 16px; color: var(--slate); font-size: 13px; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dialog-actions button { min-height: 46px; }
+    .cancel-button {
+      border: 1px solid #CBD5E1;
+      border-radius: 11px;
+      color: var(--navy);
+      background: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .bottom-nav {
       position: fixed;
@@ -161,42 +200,34 @@
 
     <main>
       <section class="settings-card" aria-labelledby="preferences-heading">
-        <h2 id="preferences-heading">Mga Kagustuhan</h2>
-        <p>Naka-save ang mga setting na ito sa device na ito.</p>
+        <h2 id="preferences-heading" data-i18n="profile.preferences_title">Mga Kagustuhan</h2>
+        <p data-i18n="profile.preferences_description">Naka-save ang mga setting na ito sa device na ito.</p>
         <div class="setting-row">
-          <label class="setting-copy" for="language-setting">Wika<span>Wika ng interface</span></label>
-          <select id="language-setting">
-            <option value="fil">Filipino</option>
+          <label class="setting-copy" for="language-setting"><span data-i18n="profile.language_title">Wika</span><span data-i18n="profile.language_description">Wika ng interface</span></label>
+          <select id="language-setting" data-i18n-ignore>
+            <option value="fil">Tagalog</option>
             <option value="en">English</option>
           </select>
         </div>
         <label class="setting-row" for="sound-setting">
-          <span class="setting-copy">Mga tunog<span>I-play ang tunog ng feedback</span></span>
+          <span class="setting-copy"><span data-i18n="profile.sound_title">Mga tunog</span><span data-i18n="profile.sound_description">I-play ang tunog ng feedback</span></span>
           <input type="checkbox" id="sound-setting">
         </label>
         <label class="setting-row" for="motion-setting">
-          <span class="setting-copy">Bawasan ang galaw<span>Limitahan ang animation</span></span>
+          <span class="setting-copy"><span data-i18n="profile.motion_title">Bawasan ang galaw</span><span data-i18n="profile.motion_description">Limitahan ang animation</span></span>
           <input type="checkbox" id="motion-setting">
         </label>
       </section>
 
       <section class="settings-card" aria-labelledby="password-heading">
-        <h2 id="password-heading">Palitan ang Password</h2>
-        <p>Kailangan ng internet at ng iyong kasalukuyang password para kumpirmahin ang pagbabago.</p>
-        <form id="password-form">
-          <label for="current-password">Kasalukuyang password
-            <input id="current-password" name="current-password" type="password" autocomplete="current-password" required>
-          </label>
-          <label for="new-password">Bagong password
-            <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
-          </label>
-          <label for="confirm-password">Ulitin ang bagong password
-            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
-          </label>
-          <button class="primary-button" id="password-submit" type="submit">I-save ang Bagong Password</button>
-          <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
-          <p class="offline-help" id="offline-help" hidden>Hindi available offline ang pagpapalit ng password.</p>
-        </form>
+        <h2 id="password-heading" data-i18n="profile.password_title">Seguridad</h2>
+        <p data-i18n="profile.password_description">Palitan ang iyong password sa pag-sign in.</p>
+        <button class="secondary-button" id="open-password-dialog" type="button" data-i18n="profile.password_open">Palitan ang Password</button>
+      </section>
+
+      <section class="settings-card" aria-labelledby="account-heading">
+        <h2 id="account-heading" data-i18n="profile.logout_title">Mag-log out</h2>
+        <button class="danger-button" id="open-logout-dialog" type="button" data-i18n="profile.logout_button">Mag-log out</button>
       </section>
     </main>
 
@@ -209,12 +240,48 @@
     </nav>
   </div>
 
+  <dialog class="settings-dialog" id="password-dialog" aria-labelledby="password-dialog-heading">
+    <div class="dialog-content">
+      <h2 id="password-dialog-heading" data-i18n="profile.password_dialog_title">Palitan ang Password</h2>
+      <p data-i18n="profile.password_dialog_description">Kailangan ng internet at ng iyong kasalukuyang password para kumpirmahin ang pagbabago.</p>
+      <form id="password-form">
+        <label for="current-password"><span data-i18n="profile.password_current">Kasalukuyang password</span>
+          <input id="current-password" name="current-password" type="password" autocomplete="current-password" required>
+        </label>
+        <label for="new-password"><span data-i18n="profile.password_new">Bagong password</span>
+          <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label for="confirm-password"><span data-i18n="profile.password_confirm">Ulitin ang bagong password</span>
+          <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <p class="offline-help" id="offline-help" data-i18n="profile.offline_password" hidden>Hindi available offline ang pagpapalit ng password.</p>
+        <button class="primary-button" id="password-submit" type="submit" data-i18n="profile.password_save">I-save ang Bagong Password</button>
+        <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
+        <button class="cancel-button" id="close-password-dialog" type="button" data-i18n="profile.cancel">Kanselahin</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="settings-dialog" id="logout-dialog" aria-labelledby="logout-dialog-heading">
+    <div class="dialog-content">
+      <h2 id="logout-dialog-heading" data-i18n="profile.logout_title">Mag-log out</h2>
+      <p data-i18n="profile.logout_description">Sigurado ka bang gusto mong mag-log out sa account na ito?</p>
+      <p class="form-status error" id="logout-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancel-logout" type="button" data-i18n="profile.cancel">Kanselahin</button>
+        <button class="danger-button" id="confirm-logout" type="button" data-i18n="profile.logout_button">Mag-log out</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     const soundSetting = document.getElementById('sound-setting');
     const motionSetting = document.getElementById('motion-setting');
     const languageSetting = document.getElementById('language-setting');
     const passwordSubmit = document.getElementById('password-submit');
     const offlineHelp = document.getElementById('offline-help');
+    const passwordDialog = document.getElementById('password-dialog');
+    const logoutDialog = document.getElementById('logout-dialog');
 
     soundSetting.checked = localStorage.getItem('baybayin_sound_enabled') !== 'false';
     motionSetting.checked = localStorage.getItem('baybayin_reduce_motion') === 'true';
@@ -227,6 +294,51 @@
       localStorage.setItem('baybayin_reduce_motion', String(motionSetting.checked));
     });
     languageSetting.addEventListener('change', () => BaybayinApp.setLang(languageSetting.value));
+
+    document.getElementById('open-password-dialog').addEventListener('click', () => {
+      passwordDialog.showModal();
+      document.getElementById('current-password').focus();
+    });
+    document.getElementById('close-password-dialog').addEventListener('click', () => passwordDialog.close());
+    passwordDialog.addEventListener('click', event => {
+      if (event.target === passwordDialog) passwordDialog.close();
+    });
+
+    document.getElementById('open-logout-dialog').addEventListener('click', () => {
+      document.getElementById('logout-status').textContent = '';
+      const confirmButton = document.getElementById('confirm-logout');
+      confirmButton.disabled = false;
+      delete confirmButton.dataset.continueLogin;
+      confirmButton.removeAttribute('data-i18n-ignore');
+      confirmButton.textContent = BaybayinApp.getLang() === 'en' ? 'Log out' : 'Mag-log out';
+      logoutDialog.showModal();
+    });
+    document.getElementById('cancel-logout').addEventListener('click', () => logoutDialog.close());
+    logoutDialog.addEventListener('click', event => {
+      if (event.target === logoutDialog) logoutDialog.close();
+    });
+    document.getElementById('confirm-logout').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      if (button.dataset.continueLogin === 'true') {
+        window.location.replace('../login/index.html');
+        return;
+      }
+      const status = document.getElementById('logout-status');
+      button.disabled = true;
+      try {
+        await SulatBackend.signOut();
+        window.location.replace('../login/index.html');
+      } catch (error) {
+        console.error('Could not revoke the remote session during sign-out', error);
+        status.textContent = BaybayinApp.getLang() === 'en'
+          ? 'Could not complete server sign-out. The saved session has been removed from this device.'
+          : 'Hindi makumpleto ang pag-log out sa server. Naalis na ang naka-save na session sa device na ito.';
+        button.disabled = false;
+        button.textContent = BaybayinApp.getLang() === 'en' ? 'Go to sign in' : 'Pumunta sa pag-sign in';
+        button.dataset.continueLogin = 'true';
+        button.setAttribute('data-i18n-ignore', '');
+      }
+    });
 
     function updateNetworkState() {
       passwordSubmit.disabled = !navigator.onLine;
@@ -247,22 +359,28 @@
 
       if (newPassword !== confirmPassword) {
         status.classList.add('error');
-        status.textContent = 'Hindi magkapareho ang bagong password at kumpirmasyon.';
+        status.textContent = BaybayinApp.getLang() === 'en'
+          ? 'The new password and confirmation do not match.'
+          : 'Hindi magkapareho ang bagong password at kumpirmasyon.';
         return;
       }
 
       passwordSubmit.disabled = true;
-      passwordSubmit.textContent = 'Sine-save…';
+      passwordSubmit.textContent = BaybayinApp.getLang() === 'en' ? 'Saving…' : 'Sine-save…';
       try {
         await SulatBackend.changePassword(currentPassword, newPassword);
-        status.textContent = 'Matagumpay na napalitan ang password.';
+        status.textContent = BaybayinApp.getLang() === 'en'
+          ? 'Your password has been changed.'
+          : 'Matagumpay na napalitan ang password.';
         event.target.reset();
       } catch (error) {
         console.error('Could not update password', error);
         status.classList.add('error');
-        status.textContent = error.message || 'Hindi napalitan ang password. Subukan muli.';
+        status.textContent = error.message || (BaybayinApp.getLang() === 'en'
+          ? 'Could not change the password. Please try again.'
+          : 'Hindi napalitan ang password. Subukan muli.');
       } finally {
-        passwordSubmit.textContent = 'I-save ang Bagong Password';
+        passwordSubmit.textContent = BaybayinApp.getLang() === 'en' ? 'Save New Password' : 'I-save ang Bagong Password';
         updateNetworkState();
       }
     });

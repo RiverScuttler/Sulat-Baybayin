@@ -225,6 +225,38 @@
       'lib.sheet_example_title': 'Halimbawang Salita',
       'lib.sheet_practice_btn': 'Magsanay — Practice Now',
 
+      // Student profile and settings
+      'profile.preferences_title': 'Mga Kagustuhan',
+      'profile.preferences_description': 'Naka-save ang mga setting na ito sa device na ito.',
+      'profile.language_title': 'Wika',
+      'profile.language_description': 'Wika ng interface',
+      'profile.sound_title': 'Mga tunog',
+      'profile.sound_description': 'I-play ang tunog ng feedback',
+      'profile.motion_title': 'Bawasan ang galaw',
+      'profile.motion_description': 'Limitahan ang animation',
+      'profile.password_title': 'Seguridad',
+      'profile.password_description': 'Palitan ang iyong password sa pag-sign in.',
+      'profile.password_open': 'Palitan ang Password',
+      'profile.password_dialog_title': 'Palitan ang Password',
+      'profile.password_dialog_description': 'Kailangan ng internet at ng iyong kasalukuyang password para kumpirmahin ang pagbabago.',
+      'profile.password_current': 'Kasalukuyang password',
+      'profile.password_new': 'Bagong password',
+      'profile.password_confirm': 'Ulitin ang bagong password',
+      'profile.password_save': 'I-save ang Bagong Password',
+      'profile.password_saving': 'Sine-save…',
+      'profile.cancel': 'Kanselahin',
+      'profile.offline_password': 'Hindi available offline ang pagpapalit ng password.',
+      'profile.logout_title': 'Mag-log out',
+      'profile.logout_description': 'Sigurado ka bang gusto mong mag-log out sa account na ito?',
+      'profile.logout_button': 'Mag-log out',
+      'profile.logout_error': 'Hindi makumpleto ang pag-log out sa server. Naalis na ang naka-save na session sa device na ito.',
+      'profile.logout_local_success': 'Na-log out ka na sa device na ito.',
+      'profile.go_to_login': 'Pumunta sa pag-sign in',
+      'practice.freehand_title': 'Pagsasanay sa Pagsulat',
+      'practice.lesson_title': 'Pagsasanay sa Aralin',
+      'practice.next_description': 'Kapag handa ka na, magpatuloy sa pagtatasa para matapos ang aralin.',
+      'practice.continue_assessment': 'Magpatuloy sa Pagtatasa',
+
       // Teacher / Admin Dashboard
       'teacher.top_label': 'Guro / Admin Dashboard',
       'teacher.admin_badge': 'Guro / Tagapangasiwa',
@@ -465,6 +497,38 @@
       'lib.sheet_example_title': 'Sample Vocabulary',
       'lib.sheet_practice_btn': 'Practice Now',
 
+      // Student profile and settings
+      'profile.preferences_title': 'Preferences',
+      'profile.preferences_description': 'These settings are saved on this device.',
+      'profile.language_title': 'Language',
+      'profile.language_description': 'Interface language',
+      'profile.sound_title': 'Sounds',
+      'profile.sound_description': 'Play feedback sounds',
+      'profile.motion_title': 'Reduce motion',
+      'profile.motion_description': 'Limit animations',
+      'profile.password_title': 'Security',
+      'profile.password_description': 'Change the password you use to sign in.',
+      'profile.password_open': 'Change Password',
+      'profile.password_dialog_title': 'Change Password',
+      'profile.password_dialog_description': 'An internet connection and your current password are required to confirm this change.',
+      'profile.password_current': 'Current password',
+      'profile.password_new': 'New password',
+      'profile.password_confirm': 'Confirm new password',
+      'profile.password_save': 'Save New Password',
+      'profile.password_saving': 'Saving…',
+      'profile.cancel': 'Cancel',
+      'profile.offline_password': 'Password changes are unavailable offline.',
+      'profile.logout_title': 'Log out',
+      'profile.logout_description': 'Are you sure you want to log out of this account?',
+      'profile.logout_button': 'Log out',
+      'profile.logout_error': 'Could not complete server sign-out. The saved session has been removed from this device.',
+      'profile.logout_local_success': 'You are signed out on this device.',
+      'profile.go_to_login': 'Go to sign in',
+      'practice.freehand_title': 'Freehand Practice',
+      'practice.lesson_title': 'Lesson Practice',
+      'practice.next_description': 'When you are ready, continue to the assessment to complete this lesson.',
+      'practice.continue_assessment': 'Continue to Assessment',
+
       // Teacher / Admin Dashboard
       'teacher.top_label': 'Teacher / Admin Dashboard',
       'teacher.admin_badge': 'Teacher / Administrator',
@@ -667,12 +731,12 @@
       const dict = I18N[lang] || I18N.fil;
 
       // 1. Exact data-i18n attributes
-      document.querySelectorAll('[data-i18n]').forEach(el => {
+      document.querySelectorAll('[data-i18n]:not([data-i18n-ignore])').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) {
           if (el.dataset.i18nHtml === 'true') {
-            el.innerHTML = dict[key];
-          } else {
+            if (el.innerHTML !== dict[key]) el.innerHTML = dict[key];
+          } else if (el.textContent !== dict[key]) {
             el.textContent = dict[key];
           }
         }
@@ -681,7 +745,7 @@
       // 2. Placeholder attributes
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (dict[key]) {
+        if (dict[key] && el.getAttribute('placeholder') !== dict[key]) {
           el.setAttribute('placeholder', dict[key]);
         }
       });
@@ -920,7 +984,7 @@
       let textNode;
       while ((textNode = walker.nextNode())) {
         if (!textNode.textContent.trim()) continue;
-        if (textNode.parentElement?.closest('script, style, [data-i18n], [data-i18n-placeholder]')) continue;
+        if (textNode.parentElement?.closest('script, style, [data-i18n], [data-i18n-placeholder], [data-i18n-ignore]')) continue;
 
         let original = translationTextSources.get(textNode);
         if (!original) {
@@ -931,22 +995,27 @@
         const translated = translateText(original.trim());
         const leading = original.match(/^\s*/)?.[0] || '';
         const trailing = original.match(/\s*$/)?.[0] || '';
-        textNode.textContent = `${leading}${translated}${trailing}`;
+        const nextText = `${leading}${translated}${trailing}`;
+        if (textNode.textContent !== nextText) textNode.textContent = nextText;
       }
 
       // Translate placeholders and accessibility text even when no visible text exists.
       document.querySelectorAll('[placeholder]').forEach(el => {
+        if (el.closest('[data-i18n-ignore]')) return;
         const source = el.dataset.baybayinPlaceholderSource || el.getAttribute('placeholder');
         el.dataset.baybayinPlaceholderSource ||= source;
-        el.setAttribute('placeholder', translateText(source));
+        const translated = translateText(source);
+        if (el.getAttribute('placeholder') !== translated) el.setAttribute('placeholder', translated);
       });
       document.querySelectorAll('[title], [aria-label]').forEach(el => {
+        if (el.closest('[data-i18n-ignore]')) return;
         ['title', 'aria-label'].forEach(attr => {
           if (!el.hasAttribute(attr)) return;
           const sourceAttr = `baybayin${attr === 'aria-label' ? 'Aria' : 'Title'}Source`;
           const source = el.dataset[sourceAttr] || el.getAttribute(attr);
           el.dataset[sourceAttr] ||= source;
-          el.setAttribute(attr, translateText(source));
+          const translated = translateText(source);
+          if (el.getAttribute(attr) !== translated) el.setAttribute(attr, translated);
         });
       });
     },
@@ -1436,6 +1505,10 @@
       BaybayinApp.injectStyles();
       BaybayinApp.injectLanguageToggle();
       BaybayinApp.applyTranslations();
+      document.querySelector('.phone-frame')?.classList.toggle(
+        'has-bottom-nav',
+        Boolean(document.querySelector('.bottom-nav'))
+      );
 
       if (localStorage.getItem('baybayin_reduce_motion') === 'true') {
         const reducedMotionStyle = document.createElement('style');
