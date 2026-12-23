@@ -1342,6 +1342,25 @@
       const requestedLessonId = new URLSearchParams(window.location.search).get('lesson');
       try {
         const course = await SulatBackend.loadCourse();
+        if (navigator.onLine === false || course.offlineCached) {
+          activeLessonId = requestedLessonId || 'offline-flashcards';
+          document.querySelector('.quiz-title').textContent =
+            BaybayinApp.getLang() === 'en' ? 'Offline Flashcards' : 'Offline na Flashcard';
+          questions = shuffle(questionBank);
+          currentMode = 'flash';
+          document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
+          document.getElementById('quiz-question-sub').textContent = 'Baliktarin ang card, saka lumipat sa susunod.';
+          document.getElementById('answer-grid').style.display = 'none';
+          document.querySelector('.score-tracker').hidden = true;
+          document.getElementById('toggle-quiz').className = 'toggle-option';
+          document.getElementById('toggle-flash').className = 'toggle-option active';
+          document.getElementById('quiz-card').style.cursor = 'pointer';
+          document.getElementById('next-btn').textContent = 'Susunod na Flashcard';
+          document.getElementById('next-btn').disabled = false;
+          stopTimer();
+          loadQuestion(0);
+          return;
+        }
         if (!course.lessons.length) throw new Error('Wala pang nailathalang aralin para sa pagtatasa.');
         const orderedLessons = course.units.flatMap(unit =>
           course.lessons
@@ -1369,10 +1388,30 @@
         questions = shuffle([...focusQuestions, ...shuffle(pool).slice(0, 10 - focusQuestions.length)]);
       } catch (error) {
         console.error('Could not prepare assessment', error);
-        document.getElementById('quiz-question').textContent =
-          error.message || 'Kailangan ng koneksyon upang buksan ang araling ito.';
-        document.querySelectorAll('.answer-btn, #next-btn').forEach(button => { button.disabled = true; });
-        return;
+        if (navigator.onLine === false || error instanceof TypeError) {
+          activeLessonId = requestedLessonId || 'offline-flashcards';
+          document.querySelector('.quiz-title').textContent =
+            BaybayinApp.getLang() === 'en' ? 'Offline Flashcards' : 'Offline na Flashcard';
+          questions = shuffle(questionBank);
+          currentMode = 'flash';
+          document.getElementById('quiz-question').textContent = 'Pindutin ang karakter para makita ang sagot';
+          document.getElementById('quiz-question-sub').textContent = 'Baliktarin ang card, saka lumipat sa susunod.';
+          document.getElementById('answer-grid').style.display = 'none';
+          document.querySelector('.score-tracker').hidden = true;
+          document.getElementById('toggle-quiz').className = 'toggle-option';
+          document.getElementById('toggle-flash').className = 'toggle-option active';
+          document.getElementById('quiz-card').style.cursor = 'pointer';
+          document.getElementById('next-btn').textContent = 'Susunod na Flashcard';
+          document.getElementById('next-btn').disabled = false;
+          stopTimer();
+          loadQuestion(0);
+          return;
+        } else {
+          document.getElementById('quiz-question').textContent =
+            error.message || 'Kailangan ng koneksyon upang buksan ang araling ito.';
+          document.querySelectorAll('.answer-btn, #next-btn').forEach(button => { button.disabled = true; });
+          return;
+        }
       }
       loadQuestion(currentQuestion);
       startTimer();
@@ -1637,6 +1676,12 @@
     // Mode switch
     function switchMode(mode) {
       if (!questions.length || mode === currentMode) return;
+      if (mode === 'quiz' && navigator.onLine === false) {
+        BaybayinApp.showOfflineDialog(
+          BaybayinApp.getLang() === 'en' ? 'Quiz assessments' : 'ang pagsusulit'
+        );
+        return;
+      }
       if (mode === 'flash' && correctCount + wrongCount > 0 &&
           !window.confirm('Mawawala ang kasalukuyang puntos kung lilipat sa flashcard. Magpatuloy?')) return;
       if (mode === 'flash') {

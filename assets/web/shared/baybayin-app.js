@@ -606,6 +606,41 @@
         });
     },
 
+    showOfflineDialog(featureName) {
+      const existing = document.getElementById('baybayin-offline-dialog');
+      if (existing) existing.remove();
+      const lang = BaybayinApp.getLang();
+      const title = lang === 'en' ? 'Internet connection needed' : 'Kailangan ng internet';
+      const description = lang === 'en'
+        ? `${featureName || 'This feature'} needs an internet connection to work. Your downloaded lessons, characters, practice, and flashcards are still available.`
+        : `Kailangan ng internet ang ${featureName || 'feature na ito'} upang gumana. Available pa rin ang naka-download na mga aralin, karakter, pagsasanay, at flashcard.`;
+      const dialog = document.createElement('dialog');
+      dialog.id = 'baybayin-offline-dialog';
+      dialog.className = 'baybayin-offline-dialog';
+      dialog.setAttribute('aria-labelledby', 'baybayin-offline-title');
+      dialog.innerHTML = `
+        <div class="baybayin-offline-card">
+          <div class="baybayin-offline-icon" aria-hidden="true"><i class="fas fa-wifi"></i></div>
+          <h2 id="baybayin-offline-title">${title}</h2>
+          <p>${description}</p>
+          <button type="button" id="baybayin-offline-close">${lang === 'en' ? 'Got it' : 'Sige'}</button>
+        </div>`;
+      document.body.appendChild(dialog);
+      dialog.querySelector('#baybayin-offline-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else {
+        dialog.setAttribute('open', '');
+        dialog.style.display = 'grid';
+      }
+    },
+
+    requireOnline(featureName) {
+      if (navigator.onLine !== false) return true;
+      BaybayinApp.showOfflineDialog(featureName);
+      return false;
+    },
+
     // ─────────────────────────────────────────────────────────────
     // 3. SOUND SYNTHESIZER (No external MP3 files needed!)
     // ─────────────────────────────────────────────────────────────
@@ -1268,6 +1303,55 @@
       const style = document.createElement('style');
       style.id = 'baybayinSharedStyles';
       style.textContent = `
+        .baybayin-offline-dialog {
+          width: min(390px, calc(100vw - 32px));
+          max-width: calc(100vw - 32px);
+          margin: auto;
+          padding: 0;
+          border: 0;
+          border-radius: 20px;
+          background: transparent;
+          color: #1A1F4E;
+          box-shadow: 0 20px 60px rgba(15,23,42,.28);
+        }
+        .baybayin-offline-dialog::backdrop { background: rgba(15,23,42,.55); }
+        .baybayin-offline-card {
+          padding: 24px;
+          border: 1px solid #E5C982;
+          border-radius: 20px;
+          background: #FFFDF7;
+          text-align: center;
+        }
+        .baybayin-offline-icon {
+          display: grid;
+          place-items: center;
+          width: 54px;
+          height: 54px;
+          margin: 0 auto 14px;
+          border: 1px solid #E5C982;
+          border-radius: 17px;
+          background: #FFF4D8;
+          color: #76520E;
+          font-size: 20px;
+        }
+        .baybayin-offline-card h2 { margin: 0 0 8px; font-size: 18px; }
+        .baybayin-offline-card p {
+          margin: 0 0 18px;
+          color: #64748B;
+          font-size: 13px;
+          line-height: 1.55;
+        }
+        .baybayin-offline-card button {
+          width: 100%;
+          min-height: 46px;
+          border: 1px solid #E5C982;
+          border-radius: 11px;
+          background: #FFF4D8;
+          color: #76520E;
+          font: 800 14px 'Poppins', sans-serif;
+          cursor: pointer;
+        }
+
         /* ── BILINGUAL TOGGLE BUTTON ── */
         .baybayin-lang-switch-wrap {
           display: inline-flex;
@@ -1515,31 +1599,6 @@
         reducedMotionStyle.textContent = '*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }';
         document.head.appendChild(reducedMotionStyle);
       }
-
-      const networkStatus = document.createElement('div');
-      networkStatus.setAttribute('role', 'status');
-      networkStatus.setAttribute('aria-live', 'polite');
-      networkStatus.textContent = 'Offline: lokal na pagsasanay; hindi mase-save ang progreso.';
-      Object.assign(networkStatus.style, {
-        position: 'fixed',
-        top: 'auto',
-        bottom: 'calc(env(safe-area-inset-bottom, 0px) + 88px)',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: '10000',
-        width: 'min(360px, calc(100vw - 24px))',
-        padding: '7px 12px',
-        borderRadius: '12px',
-        background: '#1e3a8a',
-        color: '#fff',
-        font: '600 11px/1.35 Inter, sans-serif',
-        textAlign: 'center',
-        boxShadow: '0 4px 14px rgba(15, 23, 42, .2)',
-      });
-      networkStatus.hidden = navigator.onLine;
-      document.body.appendChild(networkStatus);
-      window.addEventListener('online', () => { networkStatus.hidden = true; });
-      window.addEventListener('offline', () => { networkStatus.hidden = false; });
 
       const path = window.location.pathname.toLowerCase();
       if (!path.includes('/login/') && !path.includes('/splash/') && !path.includes('/admin/')) {

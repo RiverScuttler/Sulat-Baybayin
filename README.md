@@ -53,3 +53,5 @@ Learning-path activities now vary by each lesson's seeded activity type; complet
 The student profile keeps the language choices labeled **Tagalog** and **English**, opens password changes in a dialog, and asks for confirmation before logging out. Logging out while offline clears the saved session from that device; the remote session can only be revoked when connected.
 
 Baybayin glyphs use Unicode's [Tagalog block chart](https://www.unicode.org/charts/PDF/U1700.pdf) as a character reference. Unicode defines the characters, not a universal handwriting stroke order; writing practice therefore compares a student's drawing visually without claiming an automatic accuracy score.
+
+Offline behavior uses the latest cached course and progress after a successful online load. The dashboard keeps completed and known lessons visible, completed lessons remain reopenable, and flashcards use a local question bank. New lessons, assessments, progress sync, and password changes show a styled connection-required dialog instead of covering the page with a persistent status banner.

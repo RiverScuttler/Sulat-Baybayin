@@ -1339,14 +1339,29 @@
       document.getElementById('tab-' + tab).classList.add('active-tab');
     }
 
+    let lessonCourseIsCached = false;
+
     async function loadLessonContent() {
       const lessonId = new URLSearchParams(window.location.search).get('lesson');
       try {
         if (!lessonId) throw new Error('Pumili ng aralin mula sa learning path upang makita ang nilalaman nito.');
         const course = await SulatBackend.loadCourse();
+        lessonCourseIsCached = Boolean(course.offlineCached);
         const lesson = course.lessons.find(item => item.id === lessonId);
         const details = SulatBackend.lessonDetails(lessonId);
         if (!lesson || !details) throw new Error('Hindi makita ang nilalaman ng araling ito.');
+
+        if (navigator.onLine === false || course.offlineCached) {
+          const completedIds = new Set((course.progress || [])
+            .filter(item => item.completed_at)
+            .map(item => item.lesson_id));
+          if (!completedIds.has(lessonId)) {
+            BaybayinApp.showOfflineDialog(
+              BaybayinApp.getLang() === 'en' ? 'This new lesson' : 'ang bagong araling ito'
+            );
+            throw new Error('Kailangan ng internet upang buksan ang bagong araling ito.');
+          }
+        }
 
         document.title = `Sulat Baybayin – ${lesson.title}`;
         document.querySelector('.top-bar-label').textContent = lesson.title;
@@ -1629,6 +1644,12 @@
       setTimeout(() => {
         const activityType = document.getElementById('lesson-activity-kicker').textContent;
         const goesToAssessment = ['discover', 'culture', 'read'].includes(activityType);
+        if (goesToAssessment && (navigator.onLine === false || lessonCourseIsCached)) {
+          BaybayinApp.showOfflineDialog(
+            BaybayinApp.getLang() === 'en' ? 'Assessments' : 'ang pagtatasa'
+          );
+          return;
+        }
         window.location.href = goesToAssessment
           ? `../quiz/index.html${window.location.search}`
           : `../freehand/index.html${window.location.search}`;

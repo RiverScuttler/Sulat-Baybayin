@@ -4,6 +4,7 @@
   const config = window.SULAT_BAYBAYIN_SUPABASE;
   const SESSION_KEY = 'baybayin_auth_session';
   const USER_KEY = 'baybayin_user';
+  const COURSE_CACHE_KEY = 'baybayin_course_cache';
   const LESSON_DETAILS = Object.freeze({
     'how-baybayin-works': { symbol: 'ᜊ', reading: 'BA', detail: 'Ang katinig na walang kudlit ay may likas na tunog na A. Halimbawa, ang ᜊ ay binabasa bilang BA.', variant: 'ᜊᜒ', variantReading: 'BI / BE', example: 'ᜊᜓ', exampleReading: 'BO / BU' },
     'vowel-characters': { symbol: 'ᜀ ᜁ ᜂ', reading: 'A · I/E · U/O', detail: 'May tatlong patinig na karakter: ᜀ para sa A, ᜁ para sa I/E, at ᜂ para sa U/O.', variant: 'ᜁ', variantReading: 'I / E', example: 'ᜂ', exampleReading: 'U / O' },
@@ -213,21 +214,44 @@
     }, active.access_token);
   }
 
+  function readCourseCache() {
+    try {
+      return JSON.parse(localStorage.getItem(COURSE_CACHE_KEY) || 'null');
+    } catch (error) {
+      console.error('Could not read cached course', error);
+      return null;
+    }
+  }
+
   async function loadCourse() {
+    const cached = readCourseCache();
     if (navigator.onLine === false) {
-      throw new Error('Kailangan ng internet upang makita ang aralin at progreso na naka-sync.');
+      if (cached) return cached;
+      throw new Error('Kailangan ng internet sa unang pag-load ng landas ng pagkatuto.');
     }
     const user = await getUser();
     if (!user || user.role !== 'student') throw new Error('Student access is required.');
     const active = await currentSession();
     const token = active.access_token;
-    const [units, lessons, progress, attempts] = await Promise.all([
-      request('/rest/v1/course_units?select=id,title,description,position&published=eq.true&order=position.asc', {}, token),
-      request('/rest/v1/lessons?select=id,unit_id,title,activity_type,duration_minutes,description,position&published=eq.true&order=position.asc', {}, token),
-      request(`/rest/v1/lesson_progress?select=lesson_id,completed_at,best_score,attempts,updated_at&user_id=eq.${encodeURIComponent(user.id)}`, {}, token),
-      request(`/rest/v1/activity_attempts?select=lesson_id,score,correct_answers,total_questions,duration_seconds,created_at&user_id=eq.${encodeURIComponent(user.id)}&order=created_at.desc`, {}, token),
-    ]);
-    return { user, units, lessons, progress, attempts };
+    let units, lessons, progress, attempts;
+    try {
+      [units, lessons, progress, attempts] = await Promise.all([
+        request('/rest/v1/course_units?select=id,title,description,position&published=eq.true&order=position.asc', {}, token),
+        request('/rest/v1/lessons?select=id,unit_id,title,activity_type,duration_minutes,description,position&published=eq.true&order=position.asc', {}, token),
+        request(`/rest/v1/lesson_progress?select=lesson_id,completed_at,best_score,attempts,updated_at&user_id=eq.${encodeURIComponent(user.id)}`, {}, token),
+        request(`/rest/v1/activity_attempts?select=lesson_id,score,correct_answers,total_questions,duration_seconds,created_at&user_id=eq.${encodeURIComponent(user.id)}&order=created_at.desc`, {}, token),
+      ]);
+    } catch (error) {
+      if (cached) return { ...cached, offlineCached: true };
+      throw error;
+    }
+    const course = { user, units, lessons, progress, attempts };
+    try {
+      localStorage.setItem(COURSE_CACHE_KEY, JSON.stringify(course));
+    } catch (error) {
+      console.error('Could not cache course', error);
+    }
+    return course;
   }
 
   function lessonDetails(lessonId) {

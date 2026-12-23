@@ -1077,7 +1077,20 @@
     }
     if (lessonId) {
       document.getElementById('lesson-next-step').hidden = false;
-      document.getElementById('continue-to-assessment').addEventListener('click', () => {
+      document.getElementById('continue-to-assessment').addEventListener('click', async () => {
+        let courseIsOffline = navigator.onLine === false;
+        try {
+          const course = await SulatBackend.loadCourse();
+          courseIsOffline = courseIsOffline || Boolean(course.offlineCached);
+        } catch (error) {
+          courseIsOffline = true;
+        }
+        if (courseIsOffline) {
+          BaybayinApp.showOfflineDialog(
+            BaybayinApp.getLang() === 'en' ? 'Assessments' : 'ang pagtatasa'
+          );
+          return;
+        }
         window.location.href = `../quiz/index.html?lesson=${encodeURIComponent(lessonId)}`;
       });
     }

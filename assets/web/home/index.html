@@ -1029,13 +1029,13 @@
         </div>
         <span class="nav-label">Karakter</span>
       </a>
-      <a class="nav-item">
+      <a class="nav-item" href="../freehand/index.html">
         <div class="nav-icon-wrap">
           <i class="fas fa-pencil nav-icon"></i>
         </div>
         <span class="nav-label">Pagsasanay</span>
       </a>
-      <a class="nav-item">
+      <a class="nav-item" id="offline-assessment-link" href="#">
         <div class="nav-icon-wrap">
           <i class="fas fa-clipboard-check nav-icon"></i>
         </div>
@@ -1092,7 +1092,10 @@
           const ariaLabel = `Aralin ${number}: ${lesson.title}. ${stateLabel}${state === 'locked' ? '. Tapusin ang naunang aralin para ma-unlock.' : '.'}`;
 
           if (state === 'current') {
-            return `<a class="lesson-step current current-lesson" href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}" aria-current="step" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
+            const offlineAttrs = (navigator.onLine === false || courseIsCached)
+              ? ' href="#" data-offline-new-lesson="true"'
+              : ` href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}"`;
+            return `<a class="lesson-step current current-lesson"${offlineAttrs} aria-current="step" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
           }
           if (state === 'completed') {
             return `<a class="lesson-step completed" href="../lesson/index.html?lesson=${encodeURIComponent(lesson.id)}" aria-label="${escapeCourseText(ariaLabel)}">${content}</a>`;
@@ -1194,11 +1197,13 @@
     }
 
     let courseLoading = false;
+    let courseIsCached = false;
     async function loadCoursePath() {
       if (courseLoading) return;
       courseLoading = true;
       try {
         const data = await SulatBackend.loadCourse();
+        courseIsCached = Boolean(data.offlineCached) || navigator.onLine === false;
         courseUnits = data.units.map(unit => ({
           id: unit.id,
           title: unit.title,
@@ -1301,6 +1306,28 @@
       return streak;
     }
 
+    document.getElementById('offline-assessment-link')?.addEventListener('click', event => {
+      event.preventDefault();
+      if (navigator.onLine === false || courseIsCached) {
+        BaybayinApp.showOfflineDialog(
+          BaybayinApp.getLang() === 'en' ? 'Assessments' : 'ang pagtatasa'
+        );
+      } else {
+        window.location.href = '../quiz/index.html';
+      }
+    });
+
+    document.addEventListener('click', event => {
+      const lessonLink = event.target.closest('[data-offline-new-lesson="true"]');
+      if (!lessonLink) return;
+      event.preventDefault();
+      BaybayinApp.showOfflineDialog(
+        BaybayinApp.getLang() === 'en'
+          ? 'This new lesson'
+          : 'ang bagong araling ito'
+      );
+    });
+
     loadCoursePath();
     window.addEventListener('focus', loadCoursePath);
     document.addEventListener('visibilitychange', () => {
@@ -1325,6 +1352,12 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (window.BaybayinApp) BaybayinApp.playSound('click');
+        if (navigator.onLine === false || courseIsCached) {
+          BaybayinApp.showOfflineDialog(
+            BaybayinApp.getLang() === 'en' ? 'This new lesson' : 'ang bagong araling ito'
+          );
+          return;
+        }
         if (activeLessonHref) window.location.href = activeLessonHref;
       });
     });

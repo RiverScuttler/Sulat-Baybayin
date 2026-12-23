@@ -342,6 +342,12 @@
     languageSetting.addEventListener('change', () => BaybayinApp.setLang(languageSetting.value));
 
     document.getElementById('open-password-dialog').addEventListener('click', () => {
+      if (navigator.onLine === false) {
+        BaybayinApp.showOfflineDialog(
+          BaybayinApp.getLang() === 'en' ? 'Password changes' : 'ang pagpapalit ng password'
+        );
+        return;
+      }
       passwordDialog.showModal();
       document.getElementById('current-password').focus();
     });
