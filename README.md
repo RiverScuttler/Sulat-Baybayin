@@ -55,3 +55,5 @@ The student profile keeps the language choices labeled **Tagalog** and **English
 Baybayin glyphs use Unicode's [Tagalog block chart](https://www.unicode.org/charts/PDF/U1700.pdf) as a character reference. Unicode defines the characters, not a universal handwriting stroke order; writing practice therefore compares a student's drawing visually without claiming an automatic accuracy score.
 
 Offline behavior uses the latest cached course and progress after a successful online load. The dashboard keeps completed and known lessons visible, completed lessons remain reopenable, and flashcards use a local question bank. New lessons, assessments, progress sync, and password changes show a styled connection-required dialog instead of covering the page with a persistent status banner.
+
+Assessment attempts do not complete lessons by themselves. The lesson flow carries an explicit completion context from its activity through writing practice and assessment; only then does the `complete_lesson` database function mark the lesson complete. Apply the migration `202612250001_separate_assessment_attempts_from_lesson_completion.sql` before deploying this behavior.

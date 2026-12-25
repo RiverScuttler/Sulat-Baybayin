@@ -311,6 +311,18 @@
     }, active.access_token);
   }
 
+  async function completeLesson(lessonId) {
+    if (typeof lessonId !== 'string' || !lessonId) {
+      throw new Error('A lesson is required to record completion.');
+    }
+    const active = await currentSession();
+    if (!active?.access_token) throw new Error('Sign in to save lesson completion.');
+    return request('/rest/v1/rpc/complete_lesson', {
+      method: 'POST',
+      body: JSON.stringify({ p_lesson_id: lessonId }),
+    }, active.access_token);
+  }
+
   window.SulatBackend = Object.freeze({
     isConfigured,
     signIn,
@@ -322,6 +334,7 @@
     lessonDetails,
     loadTeacherData,
     recordAttempt,
+    completeLesson,
     changePassword,
   });
 })();

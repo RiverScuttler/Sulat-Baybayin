@@ -92,25 +92,52 @@
 
     form { display: grid; gap: 12px; }
     label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
-    input[type="password"] {
+    .password-field input {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
+      padding-right: 50px;
       border: 1px solid #CBD5E1;
       border-radius: 10px;
       color: var(--navy);
       background: #fff;
+      font: inherit;
+      line-height: 1.5;
     }
+    .password-field {
+      position: relative;
+      display: block;
+    }
+    .password-visibility {
+      position: absolute;
+      top: 50%;
+      right: 2px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #64748B;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .password-visibility:hover { background: #F1F5F9; color: var(--navy); }
     input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
       outline: 3px solid #2563EB;
       outline-offset: 2px;
     }
     .primary-button {
+      width: 100%;
       min-height: 46px;
+      padding: 10px 14px;
       border: 0;
       border-radius: 11px;
       background: var(--navy);
       color: white;
+      font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
@@ -133,9 +160,9 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      border-color: #E5B6AD;
+      border-color: #e84929;
       background: #FFF7F2;
-      color: #813F35;
+      color: #e84929;
     }
     .danger-button:hover { background: #FCECE5; border-color: #D99A8D; }
     .settings-dialog {
@@ -158,10 +185,10 @@
       width: 54px;
       height: 54px;
       margin: 0 auto 14px;
-      border: 1px solid #E5C982;
+      border: 1px solid #e84929;
       border-radius: 17px;
-      background: #FFF8E8;
-      color: #9B6B13;
+      background: #FFF4D8;
+      color: #e84929;
       font-size: 21px;
     }
     .dialog-content h2 { margin: 0 0 6px; font-size: 18px; text-align: center; }
@@ -169,6 +196,9 @@
     .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dialog-actions button { min-height: 46px; }
     .cancel-button {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
       border: 1px solid #CBD5E1;
       border-radius: 11px;
       color: var(--navy);
@@ -178,9 +208,9 @@
       cursor: pointer;
     }
     #confirm-logout {
-      border-color: #E5C982;
+      border-color: #e84929;
       background: #FFF4D8;
-      color: #76520E;
+      color: #e84929;
     }
     #confirm-logout:hover { background: #FCEBC0; }
     .form-status {
@@ -287,15 +317,27 @@
       <h2 id="password-dialog-heading" data-i18n="profile.password_dialog_title">Palitan ang Password</h2>
       <p data-i18n="profile.password_dialog_description">Kailangan ng internet at ng iyong kasalukuyang password para kumpirmahin ang pagbabago.</p>
       <form id="password-form">
-        <label for="current-password"><span data-i18n="profile.password_current">Kasalukuyang password</span>
-          <input id="current-password" name="current-password" type="password" autocomplete="current-password" required>
-        </label>
-        <label for="new-password"><span data-i18n="profile.password_new">Bagong password</span>
-          <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
-        </label>
-        <label for="confirm-password"><span data-i18n="profile.password_confirm">Ulitin ang bagong password</span>
-          <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
-        </label>
+        <div class="password-input-group">
+          <label for="current-password" data-i18n="profile.password_current">Kasalukuyang password</label>
+          <span class="password-field">
+            <input id="current-password" name="current-password" type="password" autocomplete="current-password" required>
+            <button class="password-visibility" type="button" aria-controls="current-password" aria-pressed="false">Show</button>
+          </span>
+        </div>
+        <div class="password-input-group">
+          <label for="new-password" data-i18n="profile.password_new">Bagong password</label>
+          <span class="password-field">
+            <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="password-visibility" type="button" aria-controls="new-password" aria-pressed="false">Show</button>
+          </span>
+        </div>
+        <div class="password-input-group">
+          <label for="confirm-password" data-i18n="profile.password_confirm">Ulitin ang bagong password</label>
+          <span class="password-field">
+            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="password-visibility" type="button" aria-controls="confirm-password" aria-pressed="false">Show</button>
+          </span>
+        </div>
         <p class="offline-help" id="offline-help" data-i18n="profile.offline_password" hidden>Hindi available offline ang pagpapalit ng password.</p>
         <button class="primary-button" id="password-submit" type="submit" data-i18n="profile.password_save">I-save ang Bagong Password</button>
         <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
@@ -332,6 +374,18 @@
     soundSetting.checked = localStorage.getItem('baybayin_sound_enabled') !== 'false';
     motionSetting.checked = localStorage.getItem('baybayin_reduce_motion') === 'true';
     languageSetting.value = BaybayinApp.getLang();
+    const visibilityLabels = () => {
+      document.querySelectorAll('.password-visibility').forEach(button => {
+        const isVisible = button.getAttribute('aria-pressed') === 'true';
+        const label = isVisible
+          ? (BaybayinApp.getLang() === 'en' ? 'Hide' : 'Itago')
+          : (BaybayinApp.getLang() === 'en' ? 'Show' : 'Ipakita');
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.innerHTML = `<i class="fas ${isVisible ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>`;
+      });
+    };
+    visibilityLabels();
 
     soundSetting.addEventListener('change', () => {
       localStorage.setItem('baybayin_sound_enabled', String(soundSetting.checked));
@@ -339,7 +393,10 @@
     motionSetting.addEventListener('change', () => {
       localStorage.setItem('baybayin_reduce_motion', String(motionSetting.checked));
     });
-    languageSetting.addEventListener('change', () => BaybayinApp.setLang(languageSetting.value));
+    languageSetting.addEventListener('change', () => {
+      BaybayinApp.setLang(languageSetting.value);
+      visibilityLabels();
+    });
 
     document.getElementById('open-password-dialog').addEventListener('click', () => {
       if (navigator.onLine === false) {
@@ -352,6 +409,16 @@
       document.getElementById('current-password').focus();
     });
     document.getElementById('close-password-dialog').addEventListener('click', () => passwordDialog.close());
+    document.querySelectorAll('.password-visibility').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.getAttribute('aria-controls'));
+        const isVisible = input.type === 'text';
+        input.type = isVisible ? 'password' : 'text';
+        button.setAttribute('aria-pressed', String(!isVisible));
+        visibilityLabels();
+        input.focus();
+      });
+    });
     passwordDialog.addEventListener('click', event => {
       if (event.target === passwordDialog) passwordDialog.close();
     });

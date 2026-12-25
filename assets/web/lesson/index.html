@@ -1650,9 +1650,12 @@
           );
           return;
         }
+        const lessonParams = new URLSearchParams(window.location.search);
+        lessonParams.set('lessonFlow', '1');
+        const lessonFlowQuery = `?${lessonParams.toString()}`;
         window.location.href = goesToAssessment
-          ? `../quiz/index.html${window.location.search}`
-          : `../freehand/index.html${window.location.search}`;
+          ? `../quiz/index.html${lessonFlowQuery}`
+          : `../freehand/index.html${lessonFlowQuery}`;
       }, 300);
     });
 

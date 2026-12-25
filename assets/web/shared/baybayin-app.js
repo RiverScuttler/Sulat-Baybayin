@@ -1070,10 +1070,13 @@
       const switchWrap = document.createElement('div');
       switchWrap.id = 'baybayinLangSwitch';
       switchWrap.className = 'baybayin-lang-switch-wrap';
+      const targetLanguage = lang === 'fil' ? 'en' : 'fil';
+      const targetFlag = targetLanguage === 'fil' ? '🇵🇭' : '🇺🇸';
+      const targetLabel = targetLanguage === 'fil' ? 'Tagalog' : 'English';
       switchWrap.innerHTML = `
         <button type="button" class="lang-toggle-btn" id="langToggleBtn" title="Switch Language / Magpalit ng Wika">
-          <span class="lang-flag">${lang === 'fil' ? '🇵🇭' : '🇺🇸'}</span>
-          <span class="lang-label" id="langToggleText">${lang === 'fil' ? 'Tagalog' : 'English'}</span>
+          <span class="lang-flag">${targetFlag}</span>
+          <span class="lang-label" id="langToggleText">${targetLabel}</span>
           <i class="fas fa-globe lang-globe-icon"></i>
         </button>
       `;
@@ -1116,8 +1119,9 @@
       const textEl = document.getElementById('langToggleText');
       const btn = document.getElementById('langToggleBtn');
       if (textEl && btn) {
-        const flag = lang === 'fil' ? '🇵🇭' : '🇺🇸';
-        const label = lang === 'fil' ? 'Tagalog' : 'English';
+        const targetLanguage = lang === 'fil' ? 'en' : 'fil';
+        const flag = targetLanguage === 'fil' ? '🇵🇭' : '🇺🇸';
+        const label = targetLanguage === 'fil' ? 'Tagalog' : 'English';
         btn.querySelector('.lang-flag').textContent = flag;
         textEl.textContent = label;
       }

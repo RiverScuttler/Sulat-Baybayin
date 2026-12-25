@@ -948,7 +948,7 @@
 
     <section class="lesson-next-step" id="lesson-next-step" hidden aria-label="Susunod na hakbang">
       <p data-i18n="practice.next_description">Kapag handa ka na, magpatuloy sa pagtatasa para matapos ang aralin.</p>
-      <button id="continue-to-assessment" type="button" data-i18n="practice.continue_assessment">Magpatuloy sa Pagtatasa</button>
+      <button id="continue-to-assessment" type="button" disabled data-i18n="practice.continue_assessment">Magpatuloy sa Pagtatasa</button>
     </section>
 
     <!-- Spacer for nav -->
@@ -1091,7 +1091,9 @@
           );
           return;
         }
-        window.location.href = `../quiz/index.html?lesson=${encodeURIComponent(lessonId)}`;
+        const assessmentParams = new URLSearchParams(window.location.search);
+        assessmentParams.set('lessonFlow', '1');
+        window.location.href = `../quiz/index.html?${assessmentParams.toString()}`;
       });
     }
 
@@ -1281,6 +1283,8 @@
       try {
         document.getElementById('comparison-image').src = canvas.toDataURL();
         document.getElementById('practice-comparison').hidden = false;
+        const continueButton = document.getElementById('continue-to-assessment');
+        if (continueButton) continueButton.disabled = false;
         document.getElementById('practice-comparison').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         if (window.BaybayinApp) BaybayinApp.playSound('success');
         showToast('Ihambing ang isinulat mo sa sanggunian sa ibaba.', 'success');

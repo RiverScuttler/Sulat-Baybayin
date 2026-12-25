@@ -977,6 +977,21 @@
       color: var(--slate);
       margin-bottom: 24px;
     }
+    .lesson-completion-status {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #E5B6AD;
+      border-radius: 11px;
+      background: #FFF7F2;
+      color: #813F35;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .lesson-completion-status.in-progress {
+      border-color: #E5C982;
+      background: #FFF8E8;
+      color: #76520E;
+    }
 
     .result-stats {
       display: flex;
@@ -1210,6 +1225,7 @@
         <span class="result-emoji">🎉</span>
         <div class="result-title">Pagtatasa Tapos!</div>
         <div class="result-sub">Matagumpay mong natapos ang pagsusulit.</div>
+        <p class="lesson-completion-status" id="lesson-completion-status" role="status" aria-live="polite" hidden></p>
         <div class="result-stats">
           <div class="result-stat-box">
             <span class="result-stat-val" id="final-correct">0</span>
@@ -1598,6 +1614,25 @@
             durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
             answers: answerHistory,
           }));
+          if (new URLSearchParams(window.location.search).get('lessonFlow') === '1') {
+            try {
+              await SulatBackend.completeLesson(activeLessonId);
+            } catch (error) {
+              console.error('Assessment saved, but lesson completion was not recorded', error);
+              const status = document.getElementById('lesson-completion-status');
+              status.textContent = BaybayinApp.getLang() === 'en'
+                ? 'Your assessment was saved, but this lesson is still in progress. Reopen the lesson and complete its steps to finish it.'
+                : 'Nai-save ang pagtatasa, ngunit kasalukuyan pa rin ang aralin. Buksan muli ang aralin at kumpletuhin ang mga hakbang nito.';
+              status.hidden = false;
+            }
+          } else {
+            const status = document.getElementById('lesson-completion-status');
+            status.classList.add('in-progress');
+            status.textContent = BaybayinApp.getLang() === 'en'
+              ? 'Assessment saved. This does not complete the lesson; open the lesson and finish its steps to mark it done.'
+              : 'Nai-save ang pagtatasa. Hindi nito kinukumpleto ang aralin; buksan ang aralin at tapusin ang mga hakbang upang makumpleto ito.';
+            status.hidden = false;
+          }
           if (btnRes) {
             btnRes.disabled = false;
             btnRes.textContent = 'Tingnan ang Detalyadong Resulta →';
