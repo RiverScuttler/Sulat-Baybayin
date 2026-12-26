@@ -964,8 +964,35 @@
       stroke-dashoffset: 408;
       transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    html.embedded-lesson-flow,
+    html.embedded-lesson-flow body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--cream);
+    }
+
+    html.embedded-lesson-flow .phone-frame {
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    html.embedded-lesson-flow .top-bar,
+    html.embedded-lesson-flow .bottom-nav {
+      display: none !important;
+    }
+
+    html.embedded-lesson-flow .celebration-header {
+      padding-top: 20px;
+    }
   </style>
 <link rel="stylesheet" href="../shared/offline.css">
+<script>
+  if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+    document.documentElement.classList.add('embedded-lesson-flow');
+  }
+</script>
 </head>
 <body>
   <div class="phone-frame">
@@ -1196,6 +1223,18 @@
         window.location.replace('../home/index.html');
         return;
       }
+      if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+        const primaryAction = document.querySelector('.btn-primary');
+        const icon = primaryAction?.querySelector('i');
+        if (primaryAction && icon) {
+          primaryAction.replaceChildren(
+            icon,
+            document.createTextNode(quizData.lessonCompleted
+              ? (BaybayinApp.getLang() === 'en' ? ' Finish lesson' : ' Tapusin ang aralin')
+              : (BaybayinApp.getLang() === 'en' ? ' Back to practice' : ' Bumalik sa pagsasanay'))
+          );
+        }
+      }
 
       setTimeout(launchConfetti, 400);
       setTimeout(launchConfetti, 1400);
@@ -1272,6 +1311,18 @@
       btn.style.cursor = 'pointer';
       btn.addEventListener('click', () => {
         if (window.BaybayinApp) BaybayinApp.playSound('click');
+        if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+          window.parent.postMessage({
+            type: 'lesson-flow-finished',
+            result: {
+              correct: quizResultData.correct,
+              total: quizResultData.total,
+              scorePct: quizResultData.scorePct,
+              lessonCompleted: quizResultData.lessonCompleted === true,
+            },
+          }, '*');
+          return;
+        }
         window.location.href = '../home/index.html';
       });
     });
@@ -1281,7 +1332,14 @@
       btn.addEventListener('click', () => {
         if (window.BaybayinApp) BaybayinApp.playSound('click');
         if (quizResultData?.lessonId) {
-          window.location.href = `../quiz/index.html?lesson=${encodeURIComponent(quizResultData.lessonId)}`;
+          const embedded = new URLSearchParams(window.location.search).get('embedded') === '1';
+          const lessonFlow = new URLSearchParams(window.location.search).get('lessonFlow') === '1';
+          const params = new URLSearchParams({ lesson: quizResultData.lessonId });
+          if (embedded) {
+            params.set('embedded', '1');
+            params.set('lessonFlow', lessonFlow ? '1' : '0');
+          }
+          window.location.href = `../quiz/index.html?${params}`;
         } else {
           window.location.href = '../home/index.html';
         }

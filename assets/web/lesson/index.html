@@ -30,16 +30,18 @@
     }
 
     html, body {
-      width: 430px;
-      min-height: 932px;
+      width: 100%;
+      min-height: 100dvh;
       margin: 0 auto;
       background: #e8e8e8;
       font-family: BayFont, 'Inter', sans-serif;
     }
 
     .phone-frame {
-      width: 430px;
-      min-height: 932px;
+      width: min(430px, 100%);
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding-bottom: 76px;
       background: var(--white);
       position: relative;
       overflow-x: hidden;
@@ -960,6 +962,270 @@
       background: rgba(26, 31, 78, 0.16);
     }
 
+    .lesson-flow-screen[hidden],
+    .flow-practice[hidden],
+    .flow-complete[hidden] {
+      display: none !important;
+    }
+
+    .lesson-flow-screen {
+      position: fixed;
+      inset: 0 0 76px;
+      z-index: 180;
+      width: min(430px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      box-shadow: 0 0 30px rgba(26,31,78,.16);
+    }
+
+    .flow-header {
+      padding: max(14px, env(safe-area-inset-top)) 18px 14px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flow-back {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 14px;
+      color: var(--white);
+      background: rgba(255,255,255,.12);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .flow-heading { flex: 1; min-width: 0; }
+    .flow-heading strong { display: block; font-size: 15px; }
+    .flow-heading span { color: var(--gold-light); font-size: 12px; }
+
+    .flow-progress {
+      height: 5px;
+      background: rgba(255,255,255,.15);
+      overflow: hidden;
+    }
+
+    .flow-progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width .35s ease;
+    }
+
+    .flow-practice {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px 18px;
+    }
+
+    .flow-step-label {
+      color: #76520A;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .flow-practice h1 {
+      margin: 8px 0 7px;
+      color: var(--navy);
+      font-size: 23px;
+      line-height: 1.2;
+    }
+
+    .flow-description {
+      color: #526074;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .flow-character-card {
+      margin: 20px 0;
+      min-height: 172px;
+      padding: 18px;
+      border: 1px solid rgba(201,151,43,.35);
+      border-radius: 22px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 22px rgba(26,31,78,.06);
+    }
+
+    .flow-character {
+      color: var(--navy);
+      font-family: BayFont, serif;
+      font-size: clamp(42px, 14vw, 64px);
+      line-height: 1.25;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .flow-reading {
+      margin-top: 6px;
+      color: #76520A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-align: center;
+    }
+
+    .flow-audio-button {
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 22px;
+      background: #FFF4D5;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .flow-question {
+      margin: 20px 0 10px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .flow-options { display: grid; gap: 10px; }
+
+    .flow-option {
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 2px solid #D9DFE9;
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .flow-option.glyph-option {
+      font-family: BayFont, serif;
+      font-size: 25px;
+      text-align: center;
+    }
+
+    .flow-option:hover { border-color: var(--gold); background: #FFFCF5; }
+    .flow-option:focus-visible { outline: 3px solid #9A6B0A; outline-offset: 2px; }
+    .flow-option.correct { border-color: #69A97A; background: #F0FAF2; }
+    .flow-option.wrong { border-color: #CB7565; background: #FFF4F1; }
+
+    .flow-feedback {
+      min-height: 24px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .flow-feedback.success { color: #245D35; }
+    .flow-feedback.error { color: #813F35; }
+
+    .flow-footer {
+      padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(26,31,78,.09);
+      background: var(--white);
+    }
+
+    .flow-continue {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(201,151,43,.25);
+    }
+
+    .flow-continue:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+
+    .flow-complete {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 22px 24px;
+      text-align: center;
+    }
+
+    .flow-complete-icon {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #E8F7EC;
+      color: #248044;
+      font-size: 34px;
+    }
+
+    .flow-complete-icon.incomplete {
+      background: #FFF4D5;
+      color: #76520A;
+    }
+
+    .flow-complete h1 { color: var(--navy); font-size: 25px; }
+    .flow-complete p { margin: 10px 0 18px; color: #526074; line-height: 1.55; }
+    .flow-score { color: #76520A; font-size: 18px; font-weight: 850; }
+
+    .flow-score-track {
+      height: 9px;
+      margin: 14px 0 20px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #E8ECF2;
+    }
+
+    .flow-score-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .flow-review {
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .flow-review-item {
+      margin-top: 9px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFF4F1;
+      color: var(--navy);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .flow-review-item strong { display: block; margin-bottom: 3px; }
+    .flow-actions { display: grid; gap: 10px; margin-top: 20px; }
+    .flow-secondary {
+      min-height: 48px;
+      border: 1px solid #D9DFE9;
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
     /* ── DIVIDER ── */
     .section-divider {
       display: flex;
@@ -1315,17 +1581,57 @@
     <div class="bottom-cta" aria-hidden="true" hidden>
       <div class="cta-hint">
         <div class="cta-hint-dot"></div>
-        <span class="cta-hint-text">Ihambing ang iyong sulat sa karakter na sanggunian.</span>
+        <span class="cta-hint-text">Magsanay, makinig, at magbalik-aral bago ang pagsusulit.</span>
         <div class="cta-hint-dot"></div>
       </div>
       <button class="cta-btn" id="nextBtn" disabled>
         <div class="cta-btn-left">
           <span class="cta-btn-label">Susunod</span>
-          <span class="cta-btn-text">Kumpletuhin muna ang gawain</span>
+          <span class="cta-btn-text">Simulan ang pagsasanay at pagsusulit</span>
         </div>
         <div class="cta-btn-arrow"><i class="fas fa-arrow-right"></i></div>
       </button>
     </div>
+
+    <section class="lesson-flow-screen" id="lesson-flow-screen" hidden aria-label="Pagsasanay sa loob ng aralin">
+      <header class="flow-header">
+        <button type="button" class="flow-back" id="flow-back" aria-label="Bumalik sa aralin">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div class="flow-heading">
+          <strong id="flow-lesson-title">Pagsasanay</strong>
+          <span id="flow-step-title">Hakbang 1 sa 3</span>
+        </div>
+      </header>
+      <div class="flow-progress" role="progressbar" aria-label="Pag-usad ng aralin" aria-valuemin="0" aria-valuemax="100">
+        <div class="flow-progress-fill" id="flow-progress-fill"></div>
+      </div>
+
+      <main class="flow-practice" id="flow-practice">
+        <section id="flow-practice-content"></section>
+      </main>
+      <section class="flow-complete" id="flow-complete" hidden>
+        <div class="flow-complete-icon" aria-hidden="true"><i class="fas fa-check"></i></div>
+        <h1 id="flow-complete-title">Tapos na!</h1>
+        <p id="flow-complete-description">Narito ang iyong resulta.</p>
+        <div class="flow-score" id="flow-score"></div>
+        <div class="flow-score-track" role="progressbar" aria-label="Iskor sa pagsusulit" aria-valuemin="0" aria-valuemax="100">
+          <div class="flow-score-fill" id="flow-score-fill"></div>
+        </div>
+        <section class="flow-review" id="flow-review" hidden aria-label="Mga dapat pag-aralan">
+          <h2 id="flow-review-title">Balikan ang mga sagot</h2>
+          <div id="flow-review-items"></div>
+        </section>
+        <div class="flow-actions">
+          <button type="button" class="flow-continue" id="flow-next-lesson">Susunod na aralin</button>
+          <button type="button" class="flow-secondary" id="flow-home">Bumalik sa Home</button>
+        </div>
+      </section>
+
+      <footer class="flow-footer" id="flow-footer">
+        <button type="button" class="flow-continue" id="flow-continue" disabled>Magpatuloy</button>
+      </footer>
+    </section>
 
   </div>
 
@@ -1340,6 +1646,427 @@
     }
 
     let lessonCourseIsCached = false;
+    let activeLessonId = null;
+    let activeLessonTitle = '';
+    let activeLessonDetails = null;
+    let orderedLessons = [];
+    let flowStep = 0;
+    let flowStepComplete = false;
+    let flowMode = 'lesson';
+    let practiceWords = [];
+    let missedWords = [];
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizCorrect = 0;
+    let quizAnswers = [];
+    let quizStartedAt = 0;
+    let lessonCompleted = false;
+    let lessonCompletionRecorded = false;
+
+    const wordBank = [
+      { word: 'bata', spelling: 'ᜊᜆ', syllables: 'BA-TA' },
+      { word: 'bahay', spelling: 'ᜊᜑᜌ᜔', syllables: 'BA-HA-Y' },
+      { word: 'bayan', spelling: 'ᜊᜌᜈ᜔', syllables: 'BA-YA-N' },
+      { word: 'kama', spelling: 'ᜃᜋ', syllables: 'KA-MA' },
+      { word: 'kape', spelling: 'ᜃᜉᜒ', syllables: 'KA-PE' },
+      { word: 'kain', spelling: 'ᜃᜁᜈ᜔', syllables: 'KA-I-N' },
+      { word: 'tala', spelling: 'ᜆᜎ', syllables: 'TA-LA' },
+      { word: 'tasa', spelling: 'ᜆᜐ', syllables: 'TA-SA' },
+      { word: 'tubig', spelling: 'ᜆᜓᜊᜒᜄ᜔', syllables: 'TU-BI-G' },
+      { word: 'buhay', spelling: 'ᜊᜓᜑᜌ᜔', syllables: 'BU-HA-Y' },
+      { word: 'araw', spelling: 'ᜀᜇᜏ᜔', syllables: 'A-RA-W' },
+      { word: 'dahon', spelling: 'ᜇᜑᜓᜈ᜔', syllables: 'DA-HO-N' },
+      { word: 'dila', spelling: 'ᜇᜒᜎ', syllables: 'DI-LA' },
+      { word: 'ngiti', spelling: 'ᜅᜒᜆᜒ', syllables: 'NGI-TI' },
+      { word: 'ibon', spelling: 'ᜁᜊᜓᜈ᜔', syllables: 'I-BO-N' },
+      { word: 'ulo', spelling: 'ᜂᜎᜓ', syllables: 'U-LO' },
+      { word: 'lupa', spelling: 'ᜎᜓᜉ', syllables: 'LU-PA' },
+      { word: 'saging', spelling: 'ᜐᜄᜒᜅ᜔', syllables: 'SA-GI-NG' },
+      { word: 'gatas', spelling: 'ᜄᜆᜐ᜔', syllables: 'GA-TA-S' },
+      { word: 'puno', spelling: 'ᜉᜓᜈᜓ', syllables: 'PU-NO' },
+      { word: 'salita', spelling: 'ᜐᜎᜒᜆ', syllables: 'SA-LI-TA' },
+      { word: 'saya', spelling: 'ᜐᜌ', syllables: 'SA-YA' },
+    ];
+
+    const lessonWordIds = {
+      'how-baybayin-works': ['bata', 'bahay', 'bayan', 'tala', 'lupa'],
+      'vowel-characters': ['araw', 'ibon', 'ulo', 'bahay', 'tubig'],
+      'ta-sound': ['tala', 'tubig', 'bata', 'gatas', 'tasa'],
+      'first-syllables': ['bata', 'bahay', 'bayan', 'saging', 'salita'],
+      'first-sounds-checkpoint': ['araw', 'bata', 'kama', 'tala', 'lupa'],
+      'ba-sound': ['bata', 'bahay', 'bayan', 'ibon', 'saging'],
+      'ka-sound': ['kama', 'kape', 'kain', 'bata', 'saging'],
+      'da-sound': ['dahon', 'dila', 'araw', 'bata', 'tubig'],
+      'nga-sound': ['ngiti', 'saging', 'bayan', 'dahon', 'salita'],
+      'consonant-checkpoint': ['bata', 'kama', 'dahon', 'gatas', 'lupa'],
+      'kudlit-upper': ['kape', 'dila', 'ngiti', 'saging', 'salita'],
+      'kudlit-lower': ['tubig', 'lupa', 'puno', 'ulo', 'buhay'],
+      'place-the-kudlit': ['kape', 'tubig', 'gatas', 'puno', 'dila'],
+      'marked-syllables': ['saging', 'tubig', 'dahon', 'kape', 'lupa'],
+      'vowel-checkpoint': ['araw', 'ibon', 'ulo', 'kape', 'tubig'],
+      'blend-syllables': ['bata', 'kama', 'salita', 'bahay', 'saging'],
+      'first-word': ['bata', 'bahay', 'tala', 'lupa', 'gatas'],
+      'words-with-kudlit': ['saging', 'tubig', 'dahon', 'kape', 'gatas'],
+      'build-a-word': ['kama', 'kape', 'kain', 'salita', 'bata'],
+      'word-reading-checkpoint': ['bata', 'kama', 'bahay', 'salita', 'tubig'],
+      'plan-sounds': ['bayan', 'bahay', 'salita', 'saging', 'araw'],
+      'write-word-from-memory': ['kama', 'bahay', 'bata', 'kape', 'lupa'],
+      'read-short-phrase': ['lupa', 'tubig', 'dahon', 'bayan', 'araw'],
+      'write-a-phrase': ['bata', 'bahay', 'bayan', 'salita', 'tubig'],
+      'sentence-challenge': ['bata', 'bahay', 'bayan', 'salita', 'araw'],
+      'pamudpod': ['bahay', 'bayan', 'tubig', 'araw', 'saging'],
+      'baybayin-through-time': ['bayan', 'bahay', 'salita', 'bata', 'araw'],
+      'read-short-passage': ['lupa', 'dahon', 'tubig', 'bayan', 'araw'],
+      'decode-mixed-text': ['saging', 'tubig', 'bahay', 'bayan', 'gatas'],
+      'final-review': ['bata', 'bahay', 'tubig', 'saging', 'salita'],
+    };
+
+    function selectPracticeWords(lessonId) {
+      const byId = new Map(wordBank.map(word => [word.word, word]));
+      return (lessonWordIds[lessonId] || ['bata', 'bahay', 'tubig', 'lupa', 'salita'])
+        .map(word => byId.get(word))
+        .filter(Boolean);
+    }
+
+    function speakTagalog(word) {
+      if (!('speechSynthesis' in window)) {
+        BaybayinApp.playSound('correct');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = 'fil-PH';
+      utterance.rate = 0.88;
+      utterance.pitch = 1;
+      const voices = window.speechSynthesis.getVoices();
+      utterance.voice = voices.find(voice => /^fil(-|$)/i.test(voice.lang))
+        || voices.find(voice => /^tl(-|$)/i.test(voice.lang))
+        || null;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function flowCopy() {
+      return BaybayinApp.getLang() === 'en'
+        ? {
+            practice: 'PRACTICE', listen: 'Listen and match', listenPrompt: 'Listen to the Tagalog word, then choose its Baybayin spelling.',
+            pair: 'Match word to script', pairPrompt: 'Choose the Tagalog word that matches this Baybayin spelling.',
+            speak: 'Listen, then say it', speakPrompt: 'Listen to the whole Tagalog word and practice saying it aloud.',
+            choose: 'Choose the matching spelling.', listenButton: 'Play Tagalog pronunciation',
+            right: 'Correct! Keep going.', wrong: 'Not quite. Try another answer.',
+            next: 'Continue', quiz: 'Start the quiz', quizTitle: 'Lesson quiz',
+            quizPrompt: 'Listen to the Tagalog word and choose its Baybayin spelling.',
+            question: 'Question', result: 'Your result', perfect: 'Perfect score!', good: 'Well done!',
+            review: 'Review these words', correct: 'Correct', missed: 'To review',
+            retry: 'Try the quiz again', nextLesson: 'Continue to next lesson',
+            noNext: 'You finished the course!', home: 'Go to Home',
+            saveError: 'Your score could not be saved. Check your connection and try the quiz again.',
+            back: 'Back to lesson',
+          }
+        : {
+            practice: 'PAGSASANAY', listen: 'Makinig at itugma', listenPrompt: 'Pakinggan ang salitang Tagalog at piliin ang baybayin nito.',
+            pair: 'Itugma ang salita at sulat', pairPrompt: 'Piliin ang salitang Tagalog na katumbas ng baybayin.',
+            speak: 'Makinig at bigkasin', speakPrompt: 'Pakinggan ang buong salitang Tagalog at sanayin ang pagbigkas nito.',
+            choose: 'Piliin ang katugmang baybayin.', listenButton: 'Pakinggan ang bigkas sa Tagalog',
+            right: 'Tama! Magpatuloy.', wrong: 'Hindi pa. Subukan ang ibang sagot.',
+            next: 'Magpatuloy', quiz: 'Simulan ang pagsusulit', quizTitle: 'Pagsusulit sa aralin',
+            quizPrompt: 'Pakinggan ang salitang Tagalog at piliin ang baybayin nito.',
+            question: 'Tanong', result: 'Iyong resulta', perfect: 'Perpektong marka!', good: 'Mahusay!',
+            review: 'Balikan ang mga salitang ito', correct: 'Tama', missed: 'Pag-aralan muli',
+            retry: 'Ulitin ang pagsusulit', nextLesson: 'Magpatuloy sa susunod na aralin',
+            noNext: 'Natapos mo ang kurso!', home: 'Bumalik sa Home',
+            saveError: 'Hindi na-save ang iyong marka. Suriin ang koneksyon at ulitin ang pagsusulit.',
+            back: 'Bumalik sa aralin',
+          };
+    }
+
+    function lessonWordSet() {
+      const selected = selectPracticeWords(activeLessonId);
+      return selected.length >= 4 ? selected : wordBank.slice(0, 5);
+    }
+
+    function setFlowMode(mode) {
+      flowMode = mode;
+      const practice = document.getElementById('flow-practice');
+      const complete = document.getElementById('flow-complete');
+      const footer = document.getElementById('flow-footer');
+      practice.hidden = mode === 'results';
+      complete.hidden = mode !== 'results';
+      footer.hidden = mode === 'results';
+      document.getElementById('flow-back').hidden = mode === 'results';
+      document.getElementById('flow-progress-fill').style.width =
+        mode === 'practice' ? `${[20, 40, 60][flowStep]}%` : mode === 'quiz' ? '80%' : '100%';
+      document.querySelector('.flow-progress').setAttribute(
+        'aria-valuenow',
+        String(mode === 'practice' ? [20, 40, 60][flowStep] : mode === 'quiz' ? 80 : 100)
+      );
+    }
+
+    function addAudioButton(container, word) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'flow-audio-button';
+      const icon = document.createElement('i');
+      icon.className = 'fas fa-volume-up';
+      icon.setAttribute('aria-hidden', 'true');
+      button.append(icon, ` ${flowCopy().listenButton}`);
+      button.addEventListener('click', () => speakTagalog(word));
+      container.append(button);
+    }
+
+    function choicesFor(word, glyphChoices) {
+      const others = practiceWords.filter(item => item.word !== word.word);
+      const distractors = others.slice(0, 3);
+      return [word, ...distractors].map(item => ({
+        label: glyphChoices ? item.spelling : item.word,
+        value: item.word,
+      })).sort(() => Math.random() - 0.5);
+    }
+
+    function buildOptions(container, word, glyphChoices, onAnswered) {
+      let answered = false;
+      const feedback = document.createElement('p');
+      feedback.className = 'flow-feedback';
+      feedback.setAttribute('role', 'status');
+      feedback.setAttribute('aria-live', 'polite');
+      choicesFor(word, glyphChoices).forEach(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `flow-option${glyphChoices ? ' glyph-option' : ''}`;
+        button.textContent = choice.label;
+        button.addEventListener('click', () => {
+          if (answered) return;
+           if (choice.value !== word.word) {
+             button.classList.add('wrong');
+             feedback.className = 'flow-feedback error';
+             feedback.textContent = flowCopy().wrong;
+             if (!missedWords.includes(word.word)) missedWords.push(word.word);
+             BaybayinApp.playSound('error');
+             return;
+           }
+          answered = true;
+          button.classList.add('correct');
+          container.querySelectorAll('button').forEach(option => { option.disabled = true; });
+          feedback.className = 'flow-feedback success';
+          feedback.textContent = flowCopy().right;
+          onAnswered();
+          BaybayinApp.playSound('success');
+        });
+        container.append(button);
+      });
+      container.append(feedback);
+    }
+
+    function renderPracticeStep() {
+      const copy = flowCopy();
+      const content = document.getElementById('flow-practice-content');
+      const next = document.getElementById('flow-continue');
+      const word = practiceWords[flowStep];
+      setFlowMode('practice');
+      flowStepComplete = false;
+      next.disabled = true;
+      next.textContent = flowStep === 2 ? copy.quiz : copy.next;
+      document.getElementById('flow-step-title').textContent =
+        `${copy.practice} · ${flowStep + 1}/3`;
+      document.getElementById('flow-back').setAttribute('aria-label', copy.back);
+      content.replaceChildren();
+
+      const label = document.createElement('span');
+      label.className = 'flow-step-label';
+      label.textContent = `${copy.practice} · ${flowStep + 1}/3`;
+      const heading = document.createElement('h1');
+      heading.textContent = [copy.listen, copy.pair, copy.speak][flowStep];
+      const prompt = document.createElement('p');
+      prompt.className = 'flow-description';
+      prompt.textContent = [copy.listenPrompt, copy.pairPrompt, copy.speakPrompt][flowStep];
+      const card = document.createElement('div');
+      card.className = 'flow-character-card';
+
+      if (flowStep === 1) {
+        const glyph = document.createElement('span');
+        glyph.className = 'flow-character';
+        glyph.textContent = word.spelling;
+        card.append(glyph);
+      } else {
+        const promptMark = document.createElement('span');
+        promptMark.className = 'flow-character';
+        promptMark.textContent = flowStep === 0 ? '?' : word.spelling;
+        card.append(promptMark);
+      }
+      addAudioButton(card, word.word);
+      content.append(label, heading, prompt, card);
+
+      const question = document.createElement('p');
+      question.className = 'flow-question';
+      question.textContent = flowStep === 1 ? copy.pairPrompt : copy.choose;
+      const options = document.createElement('div');
+      options.className = 'flow-options';
+      buildOptions(options, word, flowStep !== 1, () => {
+        flowStepComplete = true;
+        next.disabled = false;
+      });
+      content.append(question, options);
+    }
+
+    function startLessonQuiz() {
+      quizQuestions = practiceWords.slice().sort(() => Math.random() - 0.5);
+      quizIndex = 0;
+      quizCorrect = 0;
+      quizAnswers = [];
+      quizStartedAt = Date.now();
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const copy = flowCopy();
+      const content = document.getElementById('flow-practice-content');
+      const word = quizQuestions[quizIndex];
+      setFlowMode('quiz');
+      document.getElementById('flow-step-title').textContent =
+        `${copy.question} ${quizIndex + 1}/${quizQuestions.length}`;
+      document.getElementById('flow-back').setAttribute('aria-label', copy.back);
+      const next = document.getElementById('flow-continue');
+      next.disabled = true;
+      next.textContent = quizIndex === quizQuestions.length - 1
+        ? (BaybayinApp.getLang() === 'en' ? 'See my score' : 'Tingnan ang marka')
+        : copy.next;
+      content.replaceChildren();
+      const label = document.createElement('span');
+      label.className = 'flow-step-label';
+      label.textContent = `${copy.quizTitle.toUpperCase()} · ${quizIndex + 1}/${quizQuestions.length}`;
+      const heading = document.createElement('h1');
+      heading.textContent = copy.quizTitle;
+      const prompt = document.createElement('p');
+      prompt.className = 'flow-description';
+      prompt.textContent = copy.quizPrompt;
+      const card = document.createElement('div');
+      card.className = 'flow-character-card';
+      const soundPrompt = document.createElement('span');
+      soundPrompt.className = 'flow-character';
+      soundPrompt.textContent = 'ᜀ';
+      soundPrompt.setAttribute('aria-label', BaybayinApp.getLang() === 'en' ? 'Listen to the word' : 'Pakinggan ang salita');
+      addAudioButton(card, word.word);
+      card.prepend(soundPrompt);
+      const options = document.createElement('div');
+      options.className = 'flow-options';
+      const feedback = document.createElement('p');
+      feedback.className = 'flow-feedback';
+      feedback.setAttribute('role', 'status');
+      feedback.setAttribute('aria-live', 'polite');
+      let answered = false;
+      choicesFor(word, true).forEach(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'flow-option glyph-option';
+        button.textContent = choice.label;
+        button.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const correct = choice.value === word.word;
+          if (correct) {
+            quizCorrect++;
+            button.classList.add('correct');
+            feedback.className = 'flow-feedback success';
+            feedback.textContent = copy.right;
+          } else {
+            button.classList.add('wrong');
+            feedback.className = 'flow-feedback error';
+            feedback.textContent = `${copy.wrong} ${word.word} · ${word.syllables}`;
+            options.querySelectorAll('button').forEach(option => {
+              if (option.textContent === word.spelling) option.classList.add('correct');
+            });
+          }
+          quizAnswers.push({ word, selected: choice.value, correct });
+          options.querySelectorAll('button').forEach(option => { option.disabled = true; });
+          next.disabled = false;
+          BaybayinApp.playSound(correct ? 'success' : 'error');
+        });
+        options.append(button);
+      });
+      content.append(label, heading, prompt, card, options, feedback);
+    }
+
+    async function finishLessonQuiz() {
+      const copy = flowCopy();
+      const total = quizQuestions.length;
+      const scorePct = Math.round(quizCorrect / total * 100);
+      const nextButton = document.getElementById('flow-continue');
+      nextButton.disabled = true;
+      nextButton.textContent = BaybayinApp.getLang() === 'en' ? 'Saving score…' : 'Sine-save ang marka…';
+      try {
+        await SulatBackend.recordAttempt({
+          lessonId: activeLessonId,
+          activityType: 'assessment',
+          score: scorePct,
+          correct: quizCorrect,
+          total,
+          durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
+        });
+        await SulatBackend.completeLesson(activeLessonId);
+        lessonCompleted = true;
+      } catch (error) {
+        console.error('Could not save lesson quiz or completion', error);
+        lessonCompleted = false;
+      }
+      setFlowMode('results');
+      document.getElementById('flow-step-title').textContent = copy.result;
+      const perfected = quizCorrect === total;
+      document.getElementById('flow-complete-title').textContent =
+        perfected ? copy.perfect : scorePct >= 60 ? copy.good : copy.result;
+      document.getElementById('flow-complete-description').textContent =
+        lessonCompleted
+          ? (BaybayinApp.getLang() === 'en'
+            ? 'Lesson progress saved. Review anything you missed, or continue when you’re ready.'
+            : 'Nai-save ang progreso ng aralin. Balikan ang mga mali o magpatuloy kapag handa ka na.')
+          : copy.saveError;
+      document.getElementById('flow-score').textContent =
+        `${copy.correct}: ${quizCorrect}/${total} · ${scorePct}%`;
+      document.getElementById('flow-score-fill').style.width = `${scorePct}%`;
+      document.querySelector('.flow-score-track').setAttribute('aria-valuenow', String(scorePct));
+      const icon = document.querySelector('.flow-complete-icon');
+      icon.classList.toggle('incomplete', !perfected);
+      icon.innerHTML = perfected
+        ? '<i class="fas fa-star" aria-hidden="true"></i>'
+        : '<i class="fas fa-chart-simple" aria-hidden="true"></i>';
+
+      const misses = quizAnswers.filter(answer => !answer.correct);
+      const review = document.getElementById('flow-review');
+      const reviewItems = document.getElementById('flow-review-items');
+      review.hidden = misses.length === 0;
+      reviewItems.replaceChildren();
+      misses.forEach(({ word }) => {
+        const item = document.createElement('div');
+        item.className = 'flow-review-item';
+        const heading = document.createElement('strong');
+        heading.textContent = `${word.word} · ${word.spelling}`;
+        const hint = document.createElement('span');
+        hint.textContent = word.syllables;
+        item.append(heading, hint);
+        reviewItems.append(item);
+      });
+
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'flow-secondary';
+      retry.textContent = copy.retry;
+      retry.addEventListener('click', startLessonQuiz);
+      const actions = document.querySelector('.flow-actions');
+      actions.replaceChildren();
+      actions.append(retry);
+
+      const nextLesson = orderedLessons[orderedLessons.findIndex(lesson => lesson.id === activeLessonId) + 1];
+      const nextLessonButton = document.getElementById('flow-next-lesson');
+      nextLessonButton.hidden = !lessonCompleted || !nextLesson;
+      nextLessonButton.textContent = nextLesson ? copy.nextLesson : copy.noNext;
+      nextLessonButton.disabled = !lessonCompleted;
+      if (nextLesson) actions.prepend(nextLessonButton);
+
+      const home = document.getElementById('flow-home');
+      home.textContent = copy.home;
+      actions.append(home);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.getElementById('flow-score-fill').style.transition = 'none';
+      }
+    }
 
     async function loadLessonContent() {
       const lessonId = new URLSearchParams(window.location.search).get('lesson');
@@ -1350,6 +2077,10 @@
         const lesson = course.lessons.find(item => item.id === lessonId);
         const details = SulatBackend.lessonDetails(lessonId);
         if (!lesson || !details) throw new Error('Hindi makita ang nilalaman ng araling ito.');
+        activeLessonId = lessonId;
+        activeLessonTitle = lesson.title;
+        activeLessonDetails = details;
+        practiceWords = lessonWordSet();
 
         if (navigator.onLine === false || course.offlineCached) {
           const completedIds = new Set((course.progress || [])
@@ -1365,6 +2096,8 @@
 
         document.title = `Sulat Baybayin – ${lesson.title}`;
         document.querySelector('.top-bar-label').textContent = lesson.title;
+        document.getElementById('flow-lesson-title').textContent = lesson.title;
+        document.getElementById('flow-home').textContent = flowCopy().home;
         const unit = course.units.find(item => item.id === lesson.unit_id);
         document.getElementById('lesson-subtitle').textContent = unit?.title || 'Landas ng Pagkatuto';
         const primary = document.querySelector('.char-display');
@@ -1444,21 +2177,22 @@
           example.querySelector('.example-roman').textContent = reading;
           example.querySelector('.example-tagalog').textContent = meaning;
         });
-        renderLessonActivity(lesson.activity_type, details);
-        const goesToAssessment = ['discover', 'culture', 'read'].includes(lesson.activity_type);
-        document.querySelector('.cta-btn-text').textContent = goesToAssessment
-          ? 'Magpatuloy sa Pagtatasa'
-          : 'Magsanay sa Pagsulat';
-        document.querySelector('.cta-hint-text').textContent = goesToAssessment
-          ? 'Handa ka na? Ikaw ang magpapasya kung kailan magpapatuloy.'
-          : 'Pagkatapos ng gawain, magsanay muna bago ang pagtatasa.';
-        primary.setAttribute('aria-label', `${details.symbol}, ${details.reading}`);
+         renderLessonActivity(lesson.activity_type, details);
+         document.querySelector('.cta-btn-text').textContent =
+           BaybayinApp.getLang() === 'en' ? 'Continue to practice' : 'Magpatuloy sa pagsasanay';
+         document.querySelector('.cta-hint-text').textContent =
+           BaybayinApp.getLang() === 'en'
+             ? 'Practice, listen, and review before your assessment.'
+             : 'Magsanay, makinig, at magbalik-aral bago ang pagtatasa.';
+         primary.setAttribute('aria-label', `${details.symbol}, ${details.reading}`);
         const mainContent = document.querySelector('.main-content');
         mainContent.hidden = false;
         mainContent.removeAttribute('aria-hidden');
         const bottomCta = document.querySelector('.bottom-cta');
-        bottomCta.hidden = false;
-        bottomCta.removeAttribute('aria-hidden');
+        if (bottomCta) {
+          bottomCta.hidden = false;
+          bottomCta.removeAttribute('aria-hidden');
+        }
       } catch (error) {
         console.error('Could not load lesson content', error);
         const errorMessage = error.message || 'Kailangan ng koneksyon upang buksan ang aralin.';
@@ -1471,8 +2205,10 @@
         mainContent.hidden = true;
         mainContent.setAttribute('aria-hidden', 'true');
         const bottomCta = document.querySelector('.bottom-cta');
-        bottomCta.hidden = true;
-        bottomCta.setAttribute('aria-hidden', 'true');
+        if (bottomCta) {
+          bottomCta.hidden = true;
+          bottomCta.setAttribute('aria-hidden', 'true');
+        }
       }
     }
 
@@ -1538,7 +2274,7 @@
           feedback.classList.add('success');
           feedback.textContent = 'Natapos ang gawain. Maaari ka nang magpatuloy kapag handa ka na.';
           document.getElementById('nextBtn').disabled = false;
-        });
+                  });
         options.append(acknowledge);
         return;
       }
@@ -1567,10 +2303,10 @@
             if (selected.every((value, index) => value === syllables[index])) {
               button.classList.add('correct');
               feedback.className = 'lesson-activity-feedback success';
-              feedback.textContent = 'Tama ang pagkakasunod. Maaari ka nang magpatuloy kapag handa ka na.';
+               feedback.textContent = 'Tama ang pagkakasunod. Maaari ka nang magpatuloy kapag handa ka na.';
+               document.getElementById('nextBtn').disabled = false;
               options.querySelectorAll('button').forEach(option => { option.disabled = true; });
-              document.getElementById('nextBtn').disabled = false;
-              if (window.BaybayinApp) BaybayinApp.playSound('success');
+                            if (window.BaybayinApp) BaybayinApp.playSound('success');
               return;
             }
             feedback.className = 'lesson-activity-feedback error';
@@ -1605,11 +2341,54 @@
           feedback.className = 'lesson-activity-feedback success';
           feedback.textContent = 'Tama! Maaari ka nang magpatuloy kapag handa ka na.';
           document.getElementById('nextBtn').disabled = false;
-          if (window.BaybayinApp) BaybayinApp.playSound('success');
+                    if (window.BaybayinApp) BaybayinApp.playSound('success');
         });
         options.append(button);
       });
     }
+
+    function startLessonAssessment() {
+      assessmentFrameActive = true;
+      document.getElementById('flow-practice').hidden = true;
+      document.getElementById('flow-footer').hidden = true;
+      document.getElementById('flow-back').hidden = false;
+      const frame = document.getElementById('lesson-assessment-frame');
+      const params = new URLSearchParams({ embedded: '1', lessonFlow: '1' });
+      if (activeLessonId) params.set('lesson', activeLessonId);
+      frame.src = `../quiz/index.html?${params.toString()}`;
+      frame.hidden = false;
+      setFlowMode('quiz');
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'lesson-flow-finished' && assessmentFrameActive) {
+        const r = event.data.result || {};
+        const scorePct = Math.max(0, Math.min(100, r.scorePct || 0));
+        document.getElementById('flow-score').textContent =
+          (r.correct || 0) + ' of ' + (r.total || 0) + ' correct · ' + scorePct.toFixed(0) + '%';
+        document.getElementById('flow-score').textContent +=
+          (r.lessonCompleted ? '  ·  ' + flowCopy().perfect.replace('!', '') : '') ;
+        document.getElementById('flow-review').hidden = true;
+        setFlowMode('results');
+        document.getElementById('flow-score-fill').style.width = scorePct + '%';
+        if (window.BaybayinApp) BaybayinApp.playSound('success');
+        lessonCompleted = true;
+        lessonCompletionRecorded = true;
+        document.getElementById('flow-next-lesson').addEventListener('click', () => {
+          if (window.BaybayinApp) BaybayinApp.playSound('click');
+          const next = orderedLessons.findIndex(l => l.id === activeLessonId) + 1;
+          if (next < orderedLessons.length) {
+            window.location.href = `../lesson/index.html?lesson=${encodeURIComponent(orderedLessons[next].id)}`;
+          } else {
+            window.location.href = '../home/index.html';
+          }
+        }, { once: true });
+        document.getElementById('flow-home').addEventListener('click', () => {
+          if (window.BaybayinApp) BaybayinApp.playSound('click');
+          window.location.href = '../home/index.html';
+        }, { once: true });
+      }
+    });
 
     loadLessonContent();
 
@@ -1622,7 +2401,6 @@
       }, 150);
     });
 
-    // Practice against the Unicode reference glyph before assessment.
     document.getElementById('nextBtn').addEventListener('click', function(e) {
       if (this.disabled) return;
       if (window.BaybayinApp) BaybayinApp.playSound('click');
@@ -1642,21 +2420,56 @@
       this.style.overflow = 'hidden';
       this.appendChild(ripple);
       setTimeout(() => {
-        const activityType = document.getElementById('lesson-activity-kicker').textContent;
-        const goesToAssessment = ['discover', 'culture', 'read'].includes(activityType);
-        if (goesToAssessment && (navigator.onLine === false || lessonCourseIsCached)) {
-          BaybayinApp.showOfflineDialog(
-            BaybayinApp.getLang() === 'en' ? 'Assessments' : 'ang pagtatasa'
-          );
-          return;
-        }
-        const lessonParams = new URLSearchParams(window.location.search);
-        lessonParams.set('lessonFlow', '1');
-        const lessonFlowQuery = `?${lessonParams.toString()}`;
-        window.location.href = goesToAssessment
-          ? `../quiz/index.html${lessonFlowQuery}`
-          : `../freehand/index.html${lessonFlowQuery}`;
+        missedWords = [];
+        flowStep = 0;
+        renderPracticeStep();
+        document.querySelector('.main-content').hidden = true;
+        document.querySelector('.bottom-cta').hidden = true;
+        document.getElementById('lesson-flow-screen').hidden = false;
+        document.getElementById('flow-lesson-title').textContent = activeLessonTitle;
       }, 300);
+    });
+
+    document.getElementById('flow-continue').addEventListener('click', () => {
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      if (flowMode === 'practice') {
+        if (!flowStepComplete) return;
+        if (flowStep < 2) {
+          flowStep++;
+          renderPracticeStep();
+        } else {
+          startLessonQuiz();
+        }
+      } else if (flowMode === 'quiz') {
+        if (quizIndex < quizQuestions.length - 1) {
+          quizIndex++;
+          renderQuizQuestion();
+        } else {
+          finishLessonQuiz();
+        }
+      }
+    });
+
+    document.getElementById('flow-back').addEventListener('click', () => {
+      if (window.BaybayinApp) BaybayinApp.playSound('click');
+      if (flowStep > 0) {
+        flowStep--;
+        renderPracticeStep();
+        return;
+      }
+      document.getElementById('lesson-flow-screen').hidden = true;
+      document.querySelector('.main-content').hidden = false;
+      const bottomCta = document.querySelector('.bottom-cta');
+      if (bottomCta) bottomCta.hidden = false;
+    });
+
+    document.getElementById('flow-home').addEventListener('click', () => {
+      if (!lessonCompletionRecorded) {
+        flowStep = 2;
+        renderPracticeStep();
+        return;
+      }
+      window.location.href = '../home/index.html';
     });
 
     // Kudlit card click feedback & audio

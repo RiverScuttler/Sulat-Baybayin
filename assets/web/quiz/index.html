@@ -1061,8 +1061,35 @@
       border-color: rgba(26,31,78,0.25);
       background: rgba(26,31,78,0.03);
     }
+
+    html.embedded-lesson-flow,
+    html.embedded-lesson-flow body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--cream);
+    }
+
+    html.embedded-lesson-flow .phone-frame {
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    html.embedded-lesson-flow .top-bar,
+    html.embedded-lesson-flow .bottom-nav {
+      display: none !important;
+    }
+
+    html.embedded-lesson-flow .quiz-header-section {
+      padding-top: 16px;
+    }
   </style>
 <link rel="stylesheet" href="../shared/offline.css">
+<script>
+  if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+    document.documentElement.classList.add('embedded-lesson-flow');
+  }
+</script>
 </head>
 <body>
   <div class="phone-frame">
@@ -1356,6 +1383,12 @@
         document.getElementById('quiz-progress-fill').style.width = '0%';
       }, 300);
       const requestedLessonId = new URLSearchParams(window.location.search).get('lesson');
+      if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+        const returnButton = document.getElementById('btnGoToDashboard');
+        if (returnButton) {
+          returnButton.textContent = BaybayinApp.getLang() === 'en' ? 'Back to practice' : 'Bumalik sa pagsasanay';
+        }
+      }
       try {
         const course = await SulatBackend.loadCourse();
         if (navigator.onLine === false || course.offlineCached) {
@@ -1586,13 +1619,19 @@
         if (btnRes) {
           btnRes.onclick = () => {
             if (window.BaybayinApp) BaybayinApp.playSound('click');
-            window.location.href = '../results/index.html';
+            const embedded = new URLSearchParams(window.location.search).get('embedded') === '1';
+            const lessonFlow = new URLSearchParams(window.location.search).get('lessonFlow') === '1';
+            window.location.href = `../results/index.html${embedded ? '?embedded=1&lessonFlow=' + (lessonFlow ? '1' : '0') : ''}`;
           };
         }
 
         if (btnDash) {
           btnDash.onclick = () => {
             if (window.BaybayinApp) BaybayinApp.playSound('click');
+            if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+              window.parent.postMessage({ type: 'lesson-flow-practice' }, '*');
+              return;
+            }
             window.location.href = '../home/index.html';
           };
         }
@@ -1605,7 +1644,7 @@
             total: questions.length,
             durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
           });
-          sessionStorage.setItem('baybayin_last_quiz', JSON.stringify({
+          const savedResult = {
             lessonId: activeLessonId,
             correct: correctCount,
             wrong: wrongCount,
@@ -1613,10 +1652,14 @@
             scorePct,
             durationSeconds: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000)),
             answers: answerHistory,
-          }));
+            lessonCompleted: false,
+          };
+          sessionStorage.setItem('baybayin_last_quiz', JSON.stringify(savedResult));
           if (new URLSearchParams(window.location.search).get('lessonFlow') === '1') {
             try {
               await SulatBackend.completeLesson(activeLessonId);
+              savedResult.lessonCompleted = true;
+              sessionStorage.setItem('baybayin_last_quiz', JSON.stringify(savedResult));
             } catch (error) {
               console.error('Assessment saved, but lesson completion was not recorded', error);
               const status = document.getElementById('lesson-completion-status');
